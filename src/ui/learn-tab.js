@@ -6,7 +6,7 @@ import { fitsParity, isKnown, sortSign, state } from './store.js';
 import { decimal, tr } from './text.js';
 import { algHtml, pictures } from './pictures.js';
 
-let plan = null; // { basis, now, picks, core, start, end }: start and end = time per solve before and after the plan
+let plan = null; // { basis, now, picks, core, start }: start = time per solve before the plan
 
 const noParity = () => state.parity === 'even';
 // What the plan was made for: the known algorithms and the parity filter
@@ -18,7 +18,7 @@ const makePlan = () => {
   return {
     basis: basis(), now, core: coreSize(now, picks),
     // times can be compared only once every case can be solved
-    start: ratings.find(r => !r.lost)?.time, end: ratings.at(-1).time,
+    start: ratings.find(r => !r.lost)?.time,
     picks: picks.map((x, i) => ({ c: CASES[x.alg], place: i + 1, rating: x.rating, before: ratings[i] })),
   };
 };
@@ -34,17 +34,17 @@ const gain = ({ rating, before }) => {
 const pickHtml = x =>
   `<div>${pictures(x.c.top, x.c.bottom).replace('>', ` data-n="${x.place}">`)}`
   + `<label><input type="checkbox" id="o-${x.c.id}" data-c="${x.c.id}" aria-label="${tr('know')}"></label>`
-  + `${algHtml(x.c)}<small><b>${gain(x)}</b>${tr('often', { n: Math.round((noParity() ? 288 : 576) / x.c.weight) })} ${lookName(x.c)}</small></div>`;
+  + `${algHtml(x.c)}<small><b>${gain(x)}</b>${tr('often', { n: Math.round((noParity() ? 288 : 576) / x.c.weight) })} · ${lookName(x.c)}</small></div>`;
 
 const listHtml = picks => `<div class="six">${picks.filter(x => fitsParity(x.c))
   .sort((a, b) => sortSign() * (a.c.moves - b.c.moves)).map(pickHtml).join('')}</div>`;
 
 const draw = () => {
-  const { now, picks, core, start, end } = plan;
+  const { now, picks, core, start } = plan;
   const saved = core && start - picks[core - 1].rating.time;
   $('learn').innerHTML = !picks.length ? `<p>${tr('done')}</p>`
-    : `<p>${tr('road')}</p>${now.lost ? `<p><b>${tr('now')}: ${tr('lost', { n: now.lost })}</b></p>` : ''}`
-      + (saved > 0 ? `<p><b>${tr('core', { n: core, p: percent(saved / (start - end)), t: percent(saved / start) })}</b></p>` : '')
+    : `${now.lost ? `<p><b>${tr('now')}: ${tr('lost', { n: now.lost })}</b></p>` : ''}`
+      + (saved > 0 && state.parity !== 'odd' ? `<p><b>${tr('core', { n: core, t: percent(saved / start) })}</b></p>` : '')
       + (noParity() ? '' : `<p>${tr('csp')}</p>`)
       + `<button id="redo" hidden>${tr('redo')}</button>${listHtml(picks.slice(0, core))}`
       + (core < picks.length ? `<details><summary>${tr('rest', { n: picks.length - core })}</summary>${listHtml(picks.slice(core))}</details>` : '');

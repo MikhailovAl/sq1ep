@@ -6,9 +6,9 @@ import { TURNS, caseAfter } from './combos.js';
 // a break between two algorithms (stop, look again, turn the layers) costs as much as PAUSE moves
 const PAUSE = 4;
 // How long it takes to recognise a layer. It is read by its blocks, edges that already stand between their corners:
-// one swap leaves two blocks, three edges leave one, four edges leave none.
-// H has no blocks either but looks the same from every side.
-const lookAt = p => [0, 1, viewCount(p) === 1 ? 1 : 2, 4][swapCount(p)];
+// one swap leaves two, three edges leave one. H and Z leave none but are told at a glance, O and W by exclusion.
+// Sources are in the README.
+const lookAt = p => [0, 1, viewCount(p) === 4 ? 2 : 1, 4][swapCount(p)];
 export const LOOKS = CASES.map(c => lookAt(c.top) + lookAt(c.bottom));
 
 // before[alg][next] = cases that algorithm alg turns into case next

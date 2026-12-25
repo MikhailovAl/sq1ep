@@ -125,7 +125,6 @@ h2 .ms{color:var(--ink);font-size:22px;font-weight:800;font-variant-numeric:tabu
 .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 48px}
 .how p{margin:0 0 12px;max-width:62ch}
 .how .fig{font-size:23px;line-height:1.2;font-weight:800}
-.how ul{margin:0 0 12px;padding-left:1.4em}
 .how li{padding-left:4px;margin-bottom:4px}
 #ten{display:grid;grid-template-columns:repeat(5,minmax(0,56px));gap:6px;margin-bottom:14px}
 #ten svg{width:100%;height:auto}
