@@ -2,12 +2,12 @@
 import { swapCount } from '../math/layers.js';
 import { CASES } from '../math/cases.js';
 import { $ } from './dom.js';
-import { fitsParity, isKnown, sortSign, state, statusOf } from './store.js';
+import { fitsParity, sortSign, state, statusOf } from './store.js';
 import { tr } from './text.js';
 import { algHtml, caseName, layerPicture, paintBox, pictures, titleHtml } from './pictures.js';
 import { altsHtml } from './alts.js';
 
-// Groups by the number of swaps, 'bottom-top'
+// Groups by the number of swaps, 'bottom-top'. On the page only a line separates them.
 const GROUPS = {};
 for (const c of CASES) (GROUPS[`${swapCount(c.bottom)}-${swapCount(c.top)}`] ??= []).push(c);
 const sections = () => document.querySelectorAll('section[data-g]');
@@ -18,10 +18,8 @@ const card = c => `<article id="${c.id}">${cardHtml(c)}</article>`;
 // After another algorithm was picked. The tick is painted by paintTicks.
 export const redrawCard = c => { $(c.id).innerHTML = cardHtml(c); };
 
-export const listHtml = () => Object.keys(GROUPS).sort().map(key => {
-    const [d, u] = key.split('-').map(Number);
-    return `<section data-g="${key}"><h2>${tr('group', { u, d })}<span>0 / ${GROUPS[key].length}</span></h2><div class="list">${GROUPS[key].map(card).join('')}</div></section>`;
-  }).join('') + '<div id="flat" class="list"></div><p id="none" hidden></p>';
+export const listHtml = () => `<h2 class="vh">${tr('all')}</h2>` + Object.keys(GROUPS).sort().map(key =>
+    `<section data-g="${key}"><div class="list">${GROUPS[key].map(card).join('')}</div></section>`).join('') + '<div id="flat" class="list"></div><p id="none" hidden></p>';
 export const drawList = () => { $('main').innerHTML = listHtml(); };
 
 // the first cell is the solved case: always blue, not one of the 99
@@ -42,10 +40,6 @@ export const paintTicks = () => {
   }
   for (const box of $('tip').querySelectorAll('input')) paintBox(box, CASES.find(c => c.id === box.dataset.c));
   $('hint').hidden = CASES.some(c => statusOf(c) !== 'left') || !['all', 'left'].includes(state.tab);
-  for (const s of sections()) {
-    const group = GROUPS[s.dataset.g];
-    s.querySelector('h2 span').textContent = `${group.filter(isKnown).length} / ${group.length}`;
-  }
 };
 
 // Sorted cards move into one flat list, unsorted ones back into their groups
