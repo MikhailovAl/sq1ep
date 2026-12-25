@@ -41,7 +41,7 @@ export const paintTicks = () => {
     cell.setAttribute('aria-label', `${caseName(c)}. ${tr(status === 'left' ? 'todo' : status)}`);
   }
   for (const box of $('tip').querySelectorAll('input')) paintBox(box, CASES.find(c => c.id === box.dataset.c));
-  $('hint').hidden = CASES.some(c => statusOf(c) !== 'left') || !LIST_TABS.includes(state.tab);
+  $('hint').hidden = CASES.some(c => statusOf(c) !== 'left') || !['all', 'left'].includes(state.tab);
   for (const s of sections()) {
     const group = GROUPS[s.dataset.g];
     s.querySelector('h2 span').textContent = `${group.filter(isKnown).length} / ${group.length}`;
