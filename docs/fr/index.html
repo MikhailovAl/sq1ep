@@ -197,15 +197,21 @@ h2 .ms{color:var(--ink);font-size:22px;font-weight:800;font-variant-numeric:tabu
 .tm svg{width:44px;height:44px}
 .tm b{font-size:20px;font-variant-numeric:tabular-nums}
 #redo{font:500 16px "Golos Text",system-ui,sans-serif;min-height:44px;padding:0 16px;margin-top:16px;border:0;border-radius:6px;background:var(--blue);color:var(--bg);cursor:pointer}
-/* A combo: case, arrow with the algorithm inside, next case, up to the solved puzzle */
-.co{list-style:none;margin:0;padding:16px 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px}
-.co li{display:flex;gap:12px;min-width:0}
-.co a{color:inherit;text-decoration:none}
+/* A combo: case, arrow with the picture of a known algorithm, next case, up to a known one. Known things are blue */
+.co{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 28px;padding:14px 0;border-top:1px solid var(--line)}
+.co ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px}
+.co li{display:flex;gap:12px;align-items:center}
+.co a{color:inherit;text-decoration:none;padding:8px 0}
 .co svg{width:56px;height:56px}
-.arrow{align-self:start;display:flow-root;align-content:center;min-height:56px;width:280px;padding:8px 28px 8px 14px;background:var(--line);font-size:16px;font-weight:500;line-height:1.35;clip-path:polygon(0 0,calc(100% - 20px) 0,100% 50%,calc(100% - 20px) 100%,0 100%)}
-.arrow span{white-space:nowrap}
-.arrow:is(:hover,:focus-visible){background:var(--done)}
-@media(max-width:640px){.co{flex-direction:column}.arrow{flex:1;width:auto}}
+.co .goal{background:var(--done);padding:8px;border-radius:6px}
+.co .arrow{background:var(--done);padding:8px 32px 8px 12px;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%)}
+.co .arrow svg{width:44px;height:44px}
+.co a:is(:hover,:focus-visible){background:var(--line)}
+.brief{flex:0 1 400px}
+.brief summary{list-style:none;display:flex;width:fit-content;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:6px;font-size:15px;font-weight:500;cursor:pointer}
+.brief summary::-webkit-details-marker{display:none}
+.brief[open] summary{background:var(--line)}
+.brief>div{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:0 12px;margin-top:8px}
 
 /* How it works */
 #none{padding:48px 0;font-size:20px}
@@ -585,7 +591,7 @@ const forgetAll = () => {
 // ---- ui/text.js
 // Filled in by the build from data/texts.js. A page of the site has the texts of its own language only and
 // PAGE_LANG is that language. The single-file version has all of them, and PAGE_LANG is -1.
-const LANGS = [["en","English"],["zh","中文"],["de","Deutsch"],["es","Español"],["fr","Français"],["pt","Português"],["pl","Polski"],["ru","Русский"],["uk","Українська"]], TEXT = {"doing":["En cours"],"skip":["Aller aux algorithmes"],"solvedl":["résolue"],"emptydo":["Rien ici pour l’instant. Cliquez une fois sur le carré d’un cas quand vous commencez à l’apprendre."],"faqh":["Questions et réponses"],"q1":["Qu’est-ce que l’EP au Square-1 ?"],"a1":["La dernière étape de la résolution : la permutation des arêtes. Les coins sont déjà en place et un algorithme remet les arêtes des deux couches à leur place."],"q2":["Combien y a-t-il d’algorithmes d’EP ?"],"a2":["99 cas, un algorithme pour chacun : 49 sans parité et 50 avec parité."],"q3":["Faut-il apprendre les 99 ?"],"a3":["Non. 6 algorithmes bien choisis résolvent chaque cas en deux étapes au maximum. En apprendre plus raccourcit la résolution."],"q4":["Qu’est-ce que la parité en EP ?"],"a4":["Il reste un nombre impair d’échanges d’arêtes. Cela arrive dans la moitié des résolutions. Si vous la corrigez pendant la mise en forme (CSP), 49 algorithmes suffisent."],"q5":["Quels algorithmes EP apprendre en premier ?"],"a5":["Sans parité, 5 suffisent : Adj/Adj, Opp/Opp, cw U/cw U, ccw U/ccw U et W/Adj (haut/bas). Ils résolvent les 49 cas, avec deux algorithmes par cas au maximum."],"q6":["Que signifient Adj, Opp, U, Z, H, O et W ?"],"a6":["Ils décrivent le mouvement des arêtes d’une couche. Adj : deux voisines s’échangent. Opp : deux opposées s’échangent. U : trois arêtes tournent, dans le sens horaire (cw) ou antihoraire (ccw). Z : deux paires de voisines s’échangent. H : les deux paires d’opposées s’échangent. O : les quatre tournent en cercle. W : les quatre se déplacent en zigzag. Sur les cartes, la couche du haut vient en premier : Adj / Opp."],"settings":["Réglages"],"colors":["Couleurs : haut et bas"],"cyw":["Haut jaune, bas blanc"],"cwy":["Haut blanc, bas jaune"],"ckw":["Haut noir, bas blanc"],"cwk":["Haut blanc, bas noir"],"notation":["Notation"],"finish":["Rotations après la dernière barre"],"hide":["Masquer"],"show":["Afficher"],"names":["Noms des cas"],"label":["Étiquette [13|26|P|M]"],"lang":["Langue"],"left":["sur {t} algorithmes appris, encore {r}"],"alldone":["Tous les algorithmes sont appris"],"cap":["Colonnes : couche du haut, lignes : couche du bas. Cliquez sur une case de la grille pour voir la situation."],"all":["Tous"],"todo":["À apprendre"],"known":["Appris"],"combo":["Mes combos"],"learn":["Apprentissage optimal"],"parity":["Parité"],"even":["Sans parité"],"order":["Trier par longueur"],"std":["Normal"],"long":["Longs"],"short":["Courts"],"longf":["Les plus longs d’abord"],"shortf":["Les plus courts d’abord"],"legh":["Que signifient les crochets"],"leg1":["slashs : nombre de fois où l’on tourne la moitié droite"],"leg2":["mouvements au total : les slashs plus chaque rotation d’une couche. (3,0) compte pour un, (3,3) pour deux"],"leg3":["parité : le cas demande un nombre impair d’échanges d’arêtes"],"leg4":["couche du milieu : le nombre de slashs est impair, la couche du milieu change donc de forme. Le M entre crochets n’est pas le mouvement M = (1,1) de la notation courte."],"mathh":["Comment ça marche"],"m1h":["D’où viennent les 99 cas"],"m1":["Une couche a 4! = 24 ordres d’arêtes. Beaucoup sont identiques après rotation, il en reste 10. Deux couches donnent 10 × 10 paires, moins celle résolue."],"m2":["La meilleure façon de résoudre chaque cas avec les seuls algorithmes que vous avez appris."],"m3":["Ce qui réduira le plus votre temps moyen d’EP. Comptent la fréquence, la longueur, la facilité à reconnaître le cas et votre solution actuelle."],"code":["Code source sur GitHub"],"coffee":["Offrez-moi un café"],"train":["Entraînement"],"trintro":["Les cas fréquents et vos cas lents sortent plus souvent."],"trnone":["Aucun cas dans cet ensemble. Choisissez-en un autre ou changez le filtre."],"setup":["Faites ces mouvements sur le puzzle résolu"],"go":["Démarrer"],"stop":["Résolu"],"last":["Dernière résolution"],"drop":["Ne pas compter"],"keys":["La barre d’espace marche aussi."],"times":["Vos temps"],"csp":["Parité corrigée au cubeshape (CSP) ? Activez le filtre « Sans parité »."],"wca":["L’auteur sur la WCA"],"reset":["Réinitialiser tout l’appris"],"sure":["Retirer toutes les coches ({n}) ? C’est irréversible. Les temps d’entraînement sont conservés."],"yes":["Oui, réinitialiser"],"no":["Annuler"],"filters":["Filtres"],"anykey":["N’importe quelle touche marche."],"del":["Supprimer"],"delone":["Supprimer les temps de ce cas ({n}) ?"],"clear":["Effacer tout l’entraînement"],"delall":["Supprimer tous les temps d’entraînement ? C’est irréversible."],"timesn":["Moyenne des 5 derniers, les plus lents d’abord. Touchez un cas pour supprimer ses temps"],"share":["Partager mon résultat"],"sharetext":["Je connais {n} des {t} algorithmes EP du Square-1."],"download":["Télécharger l’image"],"copy":["Copier le lien"],"copied":["Lien copié"],"close":["Fermer"],"eggh":["Félicitations !"],"egg":["Ce cas est toujours résolu, vous le connaissiez donc déjà."],"almost":["Plus qu’un petit effort."],"thanksh":["Remerciements"],"thanks":["À celles et ceux qui ont réuni et publié les algorithmes utilisés ici :"],"top":["Couche du haut"],"bottom":["Couche du bas"],"know":["Je connais cet algorithme"],"empty":["Rien ici pour l’instant. Cliquez deux fois sur le carré d’un cas si vous connaissez déjà l’algorithme."],"done":["Tout est appris ici."],"lost":["Cas hors de portée : {n}."],"core":["D’abord ces {n} : l’EP raccourcit de {t} % en moyenne."],"alts":["Autres algorithmes : {n}"],"rest":["Peuvent attendre : {n}"],"gain":["EP −{p} %"],"often":["1 résolution sur {n}"],"look1":["facile à reconnaître"],"look2":["à regarder de près"],"look3":["difficile à reconnaître"],"now":["Maintenant"],"then":["Après celui-ci"],"redo":["Mettre à jour le plan"],"comboempty":["Cochez les algorithmes connus : les combos pour les autres cas s’afficheront ici."],"combointro":["Avant chaque étape, tournez les deux couches comme sur le schéma, puis faites l’algorithme."],"comboh":["Algorithmes par cas : {n}"],"cases":["Cas : {n}"]}, PAGE_LANG = 4;
+const LANGS = [["en","English"],["zh","中文"],["de","Deutsch"],["es","Español"],["fr","Français"],["pt","Português"],["pl","Polski"],["ru","Русский"],["uk","Українська"]], TEXT = {"doing":["En cours"],"skip":["Aller aux algorithmes"],"solvedl":["résolue"],"emptydo":["Rien ici pour l’instant. Cliquez une fois sur le carré d’un cas quand vous commencez à l’apprendre."],"faqh":["Questions et réponses"],"q1":["Qu’est-ce que l’EP au Square-1 ?"],"a1":["La dernière étape de la résolution : la permutation des arêtes. Les coins sont déjà en place et un algorithme remet les arêtes des deux couches à leur place."],"q2":["Combien y a-t-il d’algorithmes d’EP ?"],"a2":["99 cas, un algorithme pour chacun : 49 sans parité et 50 avec parité."],"q3":["Faut-il apprendre les 99 ?"],"a3":["Non. 6 algorithmes bien choisis résolvent chaque cas en deux étapes au maximum. En apprendre plus raccourcit la résolution."],"q4":["Qu’est-ce que la parité en EP ?"],"a4":["Il reste un nombre impair d’échanges d’arêtes. Cela arrive dans la moitié des résolutions. Si vous la corrigez pendant la mise en forme (CSP), 49 algorithmes suffisent."],"q5":["Quels algorithmes EP apprendre en premier ?"],"a5":["Sans parité, 5 suffisent : Adj/Adj, Opp/Opp, cw U/cw U, ccw U/ccw U et W/Adj (haut/bas). Ils résolvent les 49 cas, avec deux algorithmes par cas au maximum."],"q6":["Que signifient Adj, Opp, U, Z, H, O et W ?"],"a6":["Ils décrivent le mouvement des arêtes d’une couche. Adj : deux voisines s’échangent. Opp : deux opposées s’échangent. U : trois arêtes tournent, dans le sens horaire (cw) ou antihoraire (ccw). Z : deux paires de voisines s’échangent. H : les deux paires d’opposées s’échangent. O : les quatre tournent en cercle. W : les quatre se déplacent en zigzag. Sur les cartes, la couche du haut vient en premier : Adj / Opp."],"settings":["Réglages"],"colors":["Couleurs : haut et bas"],"cyw":["Haut jaune, bas blanc"],"cwy":["Haut blanc, bas jaune"],"ckw":["Haut noir, bas blanc"],"cwk":["Haut blanc, bas noir"],"notation":["Notation"],"finish":["Rotations après la dernière barre"],"hide":["Masquer"],"show":["Afficher"],"names":["Noms des cas"],"label":["Étiquette [13|26|P|M]"],"lang":["Langue"],"left":["sur {t} algorithmes appris, encore {r}"],"alldone":["Tous les algorithmes sont appris"],"cap":["Colonnes : couche du haut, lignes : couche du bas. Cliquez sur une case de la grille pour voir la situation."],"all":["Tous"],"todo":["À apprendre"],"known":["Appris"],"combo":["Mes combos"],"learn":["Apprentissage optimal"],"parity":["Parité"],"even":["Sans parité"],"order":["Trier par longueur"],"std":["Normal"],"long":["Longs"],"short":["Courts"],"longf":["Les plus longs d’abord"],"shortf":["Les plus courts d’abord"],"legh":["Que signifient les crochets"],"leg1":["slashs : nombre de fois où l’on tourne la moitié droite"],"leg2":["mouvements au total : les slashs plus chaque rotation d’une couche. (3,0) compte pour un, (3,3) pour deux"],"leg3":["parité : le cas demande un nombre impair d’échanges d’arêtes"],"leg4":["couche du milieu : le nombre de slashs est impair, la couche du milieu change donc de forme. Le M entre crochets n’est pas le mouvement M = (1,1) de la notation courte."],"mathh":["Comment ça marche"],"m1h":["D’où viennent les 99 cas"],"m1":["Une couche a 4! = 24 ordres d’arêtes. Beaucoup sont identiques après rotation, il en reste 10. Deux couches donnent 10 × 10 paires, moins celle résolue."],"m2":["La meilleure façon de résoudre chaque cas avec les seuls algorithmes que vous avez appris."],"m3":["Ce qui réduira le plus votre temps moyen d’EP. Comptent la fréquence, la longueur, la facilité à reconnaître le cas et votre solution actuelle."],"code":["Code source sur GitHub"],"coffee":["Offrez-moi un café"],"train":["Entraînement"],"trintro":["Les cas fréquents et vos cas lents sortent plus souvent."],"trnone":["Aucun cas dans cet ensemble. Choisissez-en un autre ou changez le filtre."],"setup":["Faites ces mouvements sur le puzzle résolu"],"go":["Démarrer"],"stop":["Résolu"],"last":["Dernière résolution"],"drop":["Ne pas compter"],"keys":["La barre d’espace marche aussi."],"times":["Vos temps"],"csp":["Parité corrigée au cubeshape (CSP) ? Activez le filtre « Sans parité »."],"wca":["L’auteur sur la WCA"],"reset":["Réinitialiser tout l’appris"],"sure":["Retirer toutes les coches ({n}) ? C’est irréversible. Les temps d’entraînement sont conservés."],"yes":["Oui, réinitialiser"],"no":["Annuler"],"filters":["Filtres"],"anykey":["N’importe quelle touche marche."],"del":["Supprimer"],"delone":["Supprimer les temps de ce cas ({n}) ?"],"clear":["Effacer tout l’entraînement"],"delall":["Supprimer tous les temps d’entraînement ? C’est irréversible."],"timesn":["Moyenne des 5 derniers, les plus lents d’abord. Touchez un cas pour supprimer ses temps"],"share":["Partager mon résultat"],"sharetext":["Je connais {n} des {t} algorithmes EP du Square-1."],"download":["Télécharger l’image"],"copy":["Copier le lien"],"copied":["Lien copié"],"close":["Fermer"],"eggh":["Félicitations !"],"egg":["Ce cas est toujours résolu, vous le connaissiez donc déjà."],"almost":["Plus qu’un petit effort."],"thanksh":["Remerciements"],"thanks":["À celles et ceux qui ont réuni et publié les algorithmes utilisés ici :"],"top":["Couche du haut"],"bottom":["Couche du bas"],"know":["Je connais cet algorithme"],"empty":["Rien ici pour l’instant. Cliquez deux fois sur le carré d’un cas si vous connaissez déjà l’algorithme."],"done":["Tout est appris ici."],"lost":["Cas hors de portée : {n}."],"core":["D’abord ces {n} : l’EP raccourcit de {t} % en moyenne."],"alts":["Autres algorithmes : {n}"],"rest":["Peuvent attendre : {n}"],"gain":["EP −{p} %"],"often":["1 résolution sur {n}"],"look1":["facile à reconnaître"],"look2":["à regarder de près"],"look3":["difficile à reconnaître"],"now":["Maintenant"],"then":["Après celui-ci"],"redo":["Mettre à jour le plan"],"comboempty":["Cochez les algorithmes connus : les combos pour les autres cas s’afficheront ici."],"brief":["Version courte"],"combointro":["Tournez les deux couches comme sur le schéma, faites l’algorithme connu de la flèche, et ainsi de suite."],"comboh":["Algorithmes par cas : {n}"],"cases":["Cas : {n}"]}, PAGE_LANG = 4;
 
 const findLang = tag => LANGS.findIndex(([code]) => code === (tag || '').slice(0, 2).toLowerCase());
 const firstLang = () => {
@@ -674,9 +680,7 @@ const movesHtml = moves => moves.split(' ').map(x => x === '/' ? x : `<span>${mo
 // The label [slashes|moves|P|M]: P = parity, M = odd number of slashes, so the middle layer changes shape
 const caseLabel = c =>
   `[${[c.slashes, c.moves, ...((swapCount(c.top) + swapCount(c.bottom)) % 2 ? ['P'] : []), ...(c.slashes % 2 ? ['M'] : [])].join('|')}]`;
-// between: another algorithm follows, so there is nothing to realign yet
-const algMoves = (c, between) => movesHtml(state.finish === 'show' && !between && c.finish.some(Boolean) ? `${c.alg} ${c.finish}` : c.alg);
-const algHtml = c => `<div class="al">${algMoves(c)}</div><small class="lb">${caseLabel(c)}</small>`;
+const algHtml = c => `<div class="al">${movesHtml(state.finish === 'show' && c.finish.some(Boolean) ? `${c.alg} ${c.finish}` : c.alg)}</div><small class="lb">${caseLabel(c)}</small>`;
 
 // The case in words: 'Top layer: Adj, Bottom layer: cw U'
 const layerName = type => LAYER_NAMES[type] || tr('solvedl');
@@ -839,15 +843,24 @@ const findCombos = () => {
   });
 };
 
-const SOLVED = [0, 1, 2, 3];
-// A case and the arrow to the next one, with the algorithm inside. Both open a card, like the cells of the map.
-const stepHtml = ({ from, turn: [top, bottom], alg }, i, steps) =>
-  `<li><a href="#${from.id}" data-c="${from.id}" aria-label="${caseName(from)}">${pictures(turnLayer(from.top, top), turnLayer(from.bottom, bottom))}${titleHtml(from)}</a>`
-  + `<a class="arrow" href="#${alg.id}" data-c="${alg.id}"><span class="vh">${caseName(alg)}:</span> ${algMoves(alg, i < steps.length - 1)}</a></li>`;
-const comboHtml = ({ steps }) =>
-  `<ol class="co">${steps.map(stepHtml).join('')}<li>${pictures(SOLVED, SOLVED)}</li></ol>`;
+// A case, turned as needed. Points at its card, like the cells of the map.
+const caseHtml = (c, top, bottom, kind) =>
+  `<a class="${kind}" href="#${c.id}" data-c="${c.id}" aria-label="${caseName(c)}">${pictures(top, bottom)}${titleHtml(c)}</a>`;
+// Only pictures: from the case, by the arrows with known algorithms, to a case that is known itself
+const stepHtml = ({ from, turn: [top, bottom], alg }, i, steps) => {
+  const last = i === steps.length - 1;
+  return `<li>${caseHtml(from, turnLayer(from.top, top), turnLayer(from.bottom, bottom), last ? 'goal' : '')}`
+    + `${last ? '' : caseHtml(alg, alg.top, alg.bottom, 'arrow')}</li>`;
+};
+// The case's own algorithm, on demand and only where it is shorter
+const briefHtml = ({ c, moves }, open) => c.moves >= moves ? '' : `<details class="brief" data-case="${c.id}"${open ? ' open' : ''}><summary>${tr('brief')}</summary>`
+  + `<div><div>${algHtml(c)}</div><label><input type="checkbox" data-c="${c.id}" aria-label="${tr('know')}: ${caseName(c)}"></label></div></details>`;
 
 const drawCombos = combos => {
+  // a tick draws the list anew: what was open and in focus stays so
+  const opened = [...$('combo').querySelectorAll('.brief[open]')].map(x => x.dataset.case);
+  const ticked = $('combo').contains(document.activeElement) && document.activeElement.matches('input') && document.activeElement.dataset.c;
+  const comboHtml = x => `<div class="co"><ol>${x.steps.map(stepHtml).join('')}</ol>${briefHtml(x, opened.includes(x.c.id))}</div>`;
   const unreachable = CASES.filter(c => !isKnown(c) && fitsParity(c)).length - combos.length;
   const byLength = {};
   for (const x of combos) (byLength[x.steps.length] ??= []).push(x);
@@ -858,6 +871,8 @@ const drawCombos = combos => {
   const intro = !anyKnown ? 'comboempty' : !combos.length && !unreachable ? 'done' : 'combointro';
   $('combo').innerHTML = `<h2 class="vh">${tr('combo')}</h2><p>${tr(intro)}</p>${groups}`
     + (anyKnown && unreachable ? `<p>${tr('lost', { n: unreachable })}</p>` : '');
+  for (const box of $('combo').querySelectorAll('input')) paintBox(box, CASES.find(c => c.id === box.dataset.c));
+  if (ticked) $('combo').querySelector(`input[data-c="${ticked}"]`)?.focus({ preventScroll: true });
 };
 
 // ---- math/roadmap.js
@@ -1556,7 +1571,7 @@ $('main').addEventListener('change', e => {
   paint();
   sendTicks();
 });
-for (const id of ['learn', 'tip']) $(id).addEventListener('change', e => { if (e.target.dataset.c) $('k-' + e.target.dataset.c).click(); });
+for (const id of ['learn', 'tip', 'combo']) $(id).addEventListener('change', e => { if (e.target.dataset.c) $('k-' + e.target.dataset.c).click(); });
 // Another algorithm for a case. box: the tab it was picked in
 const pick = (box, { dataset }) => {
   const c = CASES.find(x => x.id === dataset.case);

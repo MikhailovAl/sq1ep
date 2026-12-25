@@ -197,15 +197,21 @@ h2 .ms{color:var(--ink);font-size:22px;font-weight:800;font-variant-numeric:tabu
 .tm svg{width:44px;height:44px}
 .tm b{font-size:20px;font-variant-numeric:tabular-nums}
 #redo{font:500 16px "Golos Text",system-ui,sans-serif;min-height:44px;padding:0 16px;margin-top:16px;border:0;border-radius:6px;background:var(--blue);color:var(--bg);cursor:pointer}
-/* A combo: case, arrow with the algorithm inside, next case, up to the solved puzzle */
-.co{list-style:none;margin:0;padding:16px 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px}
-.co li{display:flex;gap:12px;min-width:0}
-.co a{color:inherit;text-decoration:none}
+/* A combo: case, arrow with the picture of a known algorithm, next case, up to a known one. Known things are blue */
+.co{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 28px;padding:14px 0;border-top:1px solid var(--line)}
+.co ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px}
+.co li{display:flex;gap:12px;align-items:center}
+.co a{color:inherit;text-decoration:none;padding:8px 0}
 .co svg{width:56px;height:56px}
-.arrow{align-self:start;display:flow-root;align-content:center;min-height:56px;width:280px;padding:8px 28px 8px 14px;background:var(--line);font-size:16px;font-weight:500;line-height:1.35;clip-path:polygon(0 0,calc(100% - 20px) 0,100% 50%,calc(100% - 20px) 100%,0 100%)}
-.arrow span{white-space:nowrap}
-.arrow:is(:hover,:focus-visible){background:var(--done)}
-@media(max-width:640px){.co{flex-direction:column}.arrow{flex:1;width:auto}}
+.co .goal{background:var(--done);padding:8px;border-radius:6px}
+.co .arrow{background:var(--done);padding:8px 32px 8px 12px;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%)}
+.co .arrow svg{width:44px;height:44px}
+.co a:is(:hover,:focus-visible){background:var(--line)}
+.brief{flex:0 1 400px}
+.brief summary{list-style:none;display:flex;width:fit-content;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:6px;font-size:15px;font-weight:500;cursor:pointer}
+.brief summary::-webkit-details-marker{display:none}
+.brief[open] summary{background:var(--line)}
+.brief>div{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:0 12px;margin-top:8px}
 
 /* How it works */
 #none{padding:48px 0;font-size:20px}
@@ -585,7 +591,7 @@ const forgetAll = () => {
 // ---- ui/text.js
 // Filled in by the build from data/texts.js. A page of the site has the texts of its own language only and
 // PAGE_LANG is that language. The single-file version has all of them, and PAGE_LANG is -1.
-const LANGS = [["en","English"],["zh","中文"],["de","Deutsch"],["es","Español"],["fr","Français"],["pt","Português"],["pl","Polski"],["ru","Русский"],["uk","Українська"]], TEXT = {"doing":["学习中"],"skip":["跳到公式列表"],"solvedl":["已还原"],"emptydo":["这里还没有内容。开始学习某个情况时，点一次它的方框。"],"faqh":["常见问题"],"q1":["Square-1 的 EP 是什么？"],"a1":["还原的最后一步：棱块排列。此时角块已经归位，用一个公式把上下两层的棱块都放到正确位置。"],"q2":["EP 一共有多少个公式？"],"a2":["共 99 种情况，每种一个公式：49 种无奇偶，50 种有奇偶。"],"q3":["需要全部学完 99 个吗？"],"a3":["不需要。选对 6 个公式，任何情况最多两步即可解决。学得越多，还原越短。"],"q4":["EP 中的奇偶是什么？"],"a4":["剩下奇数次棱块交换，一半的还原会遇到。如果在复形阶段处理奇偶（CSP），49 个公式就够了。"],"q5":["应该先学哪些 EP 公式？"],"a5":["不含奇偶时，5 个就够了：Adj/Adj、Opp/Opp、cw U/cw U、ccw U/ccw U 和 W/Adj（顶层/底层）。它们能解决全部 49 种情况，每种最多用两个公式。"],"q6":["Adj、Opp、U、Z、H、O、W 是什么意思？"],"a6":["它们表示一层中棱块的移动方式。Adj：两个相邻棱块互换。Opp：两个相对棱块互换。U：三个棱块轮换，顺时针（cw）或逆时针（ccw）。Z：两对相邻棱块互换。H：两对相对棱块互换。O：四个棱块依次绕圈。W：四个棱块按之字形轮换。卡片上先写顶层：Adj / Opp。"],"settings":["设置"],"colors":["上下层颜色"],"cyw":["顶黄底白"],"cwy":["顶白底黄"],"ckw":["顶黑底白"],"cwk":["顶白底黑"],"notation":["记号"],"finish":["最后一个斜杠后的转动"],"hide":["隐藏"],"show":["显示"],"names":["情况名称"],"label":["标注 [13|26|P|M]"],"lang":["语言"],"left":["/ {t} 个公式已掌握，还剩 {r} 个"],"alldone":["所有公式都已掌握"],"cap":["列：顶层，行：底层。点击格子可跳转到对应情况。"],"all":["全部"],"todo":["待学"],"known":["已掌握"],"combo":["我的组合"],"learn":["最优学习顺序"],"parity":["奇偶"],"even":["无奇偶"],"order":["按长度排序"],"std":["默认"],"long":["长"],"short":["短"],"longf":["最长优先"],"shortf":["最短优先"],"legh":["方括号的含义"],"leg1":["斜杠数：右半边翻转的次数"],"leg2":["总步数：斜杠数加上每一次层的转动。(3,0) 算一步，(3,3) 算两步"],"leg3":["奇偶：该情况需要奇数次棱块交换"],"leg4":["中层：斜杠数为奇数，因此中层形状会改变。方括号中的 M 不是简写记号里的 M = (1,1)。"],"mathh":["工作原理"],"m1h":["99 种情况从何而来"],"m1":["一层的棱块有 4! = 24 种排列，旋转后相同的算一种，剩 10 种。两层共 10 × 10 种搭配，减去已还原的一种。"],"m2":["只用你已学会的公式，解决每种情况的最佳方法。"],"m3":["最能缩短你 EP 平均时间的公式。考虑出现频率、长度、识别难度和你现在的解法。"],"code":["GitHub 上的源代码"],"coffee":["请我喝杯咖啡"],"train":["练习"],"trintro":["常见的和你较慢的情况出现得更多。"],"trnone":["该组合中没有情况。请选择其他组合或更改筛选。"],"setup":["在已还原的魔方上做这些转动"],"go":["开始"],"stop":["已还原"],"last":["上一次"],"drop":["不计入"],"keys":["也可以按空格键。"],"times":["你的成绩"],"csp":["复形时就处理奇偶（CSP）？请打开“无奇偶”筛选。"],"wca":["作者的 WCA 主页"],"reset":["清除全部已掌握"],"sure":["清除全部勾选（{n}）？此操作无法撤销。练习成绩会保留。"],"yes":["确定清除"],"no":["取消"],"filters":["筛选"],"anykey":["按任意键即可。"],"del":["删除"],"delone":["删除该情况的成绩（{n}）？"],"clear":["清除全部练习"],"delall":["删除全部练习成绩？此操作无法撤销。"],"timesn":["最近 5 次平均，最慢的在前。点击情况可删除其成绩"],"share":["分享你的成果"],"sharetext":["我已掌握 {t} 个 Square-1 EP 公式中的 {n} 个。"],"download":["下载图片"],"copy":["复制链接"],"copied":["链接已复制"],"close":["关闭"],"eggh":["恭喜！"],"egg":["这种情况永远是已还原的，所以你一开始就会了。"],"almost":["只剩一点点了。"],"thanksh":["特别感谢"],"thanks":["感谢收集并发布本站所用公式的各位："],"top":["顶层"],"bottom":["底层"],"know":["我已掌握这个公式"],"empty":["这里还没有内容。如果已经会某个公式，请点两次它的方框。"],"done":["这里的内容都已掌握。"],"lost":["无法解决的情况：{n}。"],"core":["先学这 {n} 个：EP 平均缩短 {t}%。"],"alts":["其他公式：{n}"],"rest":["可以以后再学：{n}"],"gain":["EP −{p}%"],"often":["{n} 次还原出现 1 次"],"look1":["容易识别"],"look2":["需要仔细看"],"look3":["难以识别"],"now":["现在"],"then":["学会后"],"redo":["更新计划"],"comboempty":["勾选你会的公式，这里会显示其他情况的组合解法。"],"combointro":["每一步之前先转动上下层，使其与图一致，再做公式。"],"comboh":["每种情况的公式数：{n}"],"cases":["情况数：{n}"]}, PAGE_LANG = 1;
+const LANGS = [["en","English"],["zh","中文"],["de","Deutsch"],["es","Español"],["fr","Français"],["pt","Português"],["pl","Polski"],["ru","Русский"],["uk","Українська"]], TEXT = {"doing":["学习中"],"skip":["跳到公式列表"],"solvedl":["已还原"],"emptydo":["这里还没有内容。开始学习某个情况时，点一次它的方框。"],"faqh":["常见问题"],"q1":["Square-1 的 EP 是什么？"],"a1":["还原的最后一步：棱块排列。此时角块已经归位，用一个公式把上下两层的棱块都放到正确位置。"],"q2":["EP 一共有多少个公式？"],"a2":["共 99 种情况，每种一个公式：49 种无奇偶，50 种有奇偶。"],"q3":["需要全部学完 99 个吗？"],"a3":["不需要。选对 6 个公式，任何情况最多两步即可解决。学得越多，还原越短。"],"q4":["EP 中的奇偶是什么？"],"a4":["剩下奇数次棱块交换，一半的还原会遇到。如果在复形阶段处理奇偶（CSP），49 个公式就够了。"],"q5":["应该先学哪些 EP 公式？"],"a5":["不含奇偶时，5 个就够了：Adj/Adj、Opp/Opp、cw U/cw U、ccw U/ccw U 和 W/Adj（顶层/底层）。它们能解决全部 49 种情况，每种最多用两个公式。"],"q6":["Adj、Opp、U、Z、H、O、W 是什么意思？"],"a6":["它们表示一层中棱块的移动方式。Adj：两个相邻棱块互换。Opp：两个相对棱块互换。U：三个棱块轮换，顺时针（cw）或逆时针（ccw）。Z：两对相邻棱块互换。H：两对相对棱块互换。O：四个棱块依次绕圈。W：四个棱块按之字形轮换。卡片上先写顶层：Adj / Opp。"],"settings":["设置"],"colors":["上下层颜色"],"cyw":["顶黄底白"],"cwy":["顶白底黄"],"ckw":["顶黑底白"],"cwk":["顶白底黑"],"notation":["记号"],"finish":["最后一个斜杠后的转动"],"hide":["隐藏"],"show":["显示"],"names":["情况名称"],"label":["标注 [13|26|P|M]"],"lang":["语言"],"left":["/ {t} 个公式已掌握，还剩 {r} 个"],"alldone":["所有公式都已掌握"],"cap":["列：顶层，行：底层。点击格子可跳转到对应情况。"],"all":["全部"],"todo":["待学"],"known":["已掌握"],"combo":["我的组合"],"learn":["最优学习顺序"],"parity":["奇偶"],"even":["无奇偶"],"order":["按长度排序"],"std":["默认"],"long":["长"],"short":["短"],"longf":["最长优先"],"shortf":["最短优先"],"legh":["方括号的含义"],"leg1":["斜杠数：右半边翻转的次数"],"leg2":["总步数：斜杠数加上每一次层的转动。(3,0) 算一步，(3,3) 算两步"],"leg3":["奇偶：该情况需要奇数次棱块交换"],"leg4":["中层：斜杠数为奇数，因此中层形状会改变。方括号中的 M 不是简写记号里的 M = (1,1)。"],"mathh":["工作原理"],"m1h":["99 种情况从何而来"],"m1":["一层的棱块有 4! = 24 种排列，旋转后相同的算一种，剩 10 种。两层共 10 × 10 种搭配，减去已还原的一种。"],"m2":["只用你已学会的公式，解决每种情况的最佳方法。"],"m3":["最能缩短你 EP 平均时间的公式。考虑出现频率、长度、识别难度和你现在的解法。"],"code":["GitHub 上的源代码"],"coffee":["请我喝杯咖啡"],"train":["练习"],"trintro":["常见的和你较慢的情况出现得更多。"],"trnone":["该组合中没有情况。请选择其他组合或更改筛选。"],"setup":["在已还原的魔方上做这些转动"],"go":["开始"],"stop":["已还原"],"last":["上一次"],"drop":["不计入"],"keys":["也可以按空格键。"],"times":["你的成绩"],"csp":["复形时就处理奇偶（CSP）？请打开“无奇偶”筛选。"],"wca":["作者的 WCA 主页"],"reset":["清除全部已掌握"],"sure":["清除全部勾选（{n}）？此操作无法撤销。练习成绩会保留。"],"yes":["确定清除"],"no":["取消"],"filters":["筛选"],"anykey":["按任意键即可。"],"del":["删除"],"delone":["删除该情况的成绩（{n}）？"],"clear":["清除全部练习"],"delall":["删除全部练习成绩？此操作无法撤销。"],"timesn":["最近 5 次平均，最慢的在前。点击情况可删除其成绩"],"share":["分享你的成果"],"sharetext":["我已掌握 {t} 个 Square-1 EP 公式中的 {n} 个。"],"download":["下载图片"],"copy":["复制链接"],"copied":["链接已复制"],"close":["关闭"],"eggh":["恭喜！"],"egg":["这种情况永远是已还原的，所以你一开始就会了。"],"almost":["只剩一点点了。"],"thanksh":["特别感谢"],"thanks":["感谢收集并发布本站所用公式的各位："],"top":["顶层"],"bottom":["底层"],"know":["我已掌握这个公式"],"empty":["这里还没有内容。如果已经会某个公式，请点两次它的方框。"],"done":["这里的内容都已掌握。"],"lost":["无法解决的情况：{n}。"],"core":["先学这 {n} 个：EP 平均缩短 {t}%。"],"alts":["其他公式：{n}"],"rest":["可以以后再学：{n}"],"gain":["EP −{p}%"],"often":["{n} 次还原出现 1 次"],"look1":["容易识别"],"look2":["需要仔细看"],"look3":["难以识别"],"now":["现在"],"then":["学会后"],"redo":["更新计划"],"comboempty":["勾选你会的公式，这里会显示其他情况的组合解法。"],"brief":["简短版"],"combointro":["转动上下层使其与图一致，做箭头中已会的公式，依此继续。"],"comboh":["每种情况的公式数：{n}"],"cases":["情况数：{n}"]}, PAGE_LANG = 1;
 
 const findLang = tag => LANGS.findIndex(([code]) => code === (tag || '').slice(0, 2).toLowerCase());
 const firstLang = () => {
@@ -674,9 +680,7 @@ const movesHtml = moves => moves.split(' ').map(x => x === '/' ? x : `<span>${mo
 // The label [slashes|moves|P|M]: P = parity, M = odd number of slashes, so the middle layer changes shape
 const caseLabel = c =>
   `[${[c.slashes, c.moves, ...((swapCount(c.top) + swapCount(c.bottom)) % 2 ? ['P'] : []), ...(c.slashes % 2 ? ['M'] : [])].join('|')}]`;
-// between: another algorithm follows, so there is nothing to realign yet
-const algMoves = (c, between) => movesHtml(state.finish === 'show' && !between && c.finish.some(Boolean) ? `${c.alg} ${c.finish}` : c.alg);
-const algHtml = c => `<div class="al">${algMoves(c)}</div><small class="lb">${caseLabel(c)}</small>`;
+const algHtml = c => `<div class="al">${movesHtml(state.finish === 'show' && c.finish.some(Boolean) ? `${c.alg} ${c.finish}` : c.alg)}</div><small class="lb">${caseLabel(c)}</small>`;
 
 // The case in words: 'Top layer: Adj, Bottom layer: cw U'
 const layerName = type => LAYER_NAMES[type] || tr('solvedl');
@@ -839,15 +843,24 @@ const findCombos = () => {
   });
 };
 
-const SOLVED = [0, 1, 2, 3];
-// A case and the arrow to the next one, with the algorithm inside. Both open a card, like the cells of the map.
-const stepHtml = ({ from, turn: [top, bottom], alg }, i, steps) =>
-  `<li><a href="#${from.id}" data-c="${from.id}" aria-label="${caseName(from)}">${pictures(turnLayer(from.top, top), turnLayer(from.bottom, bottom))}${titleHtml(from)}</a>`
-  + `<a class="arrow" href="#${alg.id}" data-c="${alg.id}"><span class="vh">${caseName(alg)}:</span> ${algMoves(alg, i < steps.length - 1)}</a></li>`;
-const comboHtml = ({ steps }) =>
-  `<ol class="co">${steps.map(stepHtml).join('')}<li>${pictures(SOLVED, SOLVED)}</li></ol>`;
+// A case, turned as needed. Points at its card, like the cells of the map.
+const caseHtml = (c, top, bottom, kind) =>
+  `<a class="${kind}" href="#${c.id}" data-c="${c.id}" aria-label="${caseName(c)}">${pictures(top, bottom)}${titleHtml(c)}</a>`;
+// Only pictures: from the case, by the arrows with known algorithms, to a case that is known itself
+const stepHtml = ({ from, turn: [top, bottom], alg }, i, steps) => {
+  const last = i === steps.length - 1;
+  return `<li>${caseHtml(from, turnLayer(from.top, top), turnLayer(from.bottom, bottom), last ? 'goal' : '')}`
+    + `${last ? '' : caseHtml(alg, alg.top, alg.bottom, 'arrow')}</li>`;
+};
+// The case's own algorithm, on demand and only where it is shorter
+const briefHtml = ({ c, moves }, open) => c.moves >= moves ? '' : `<details class="brief" data-case="${c.id}"${open ? ' open' : ''}><summary>${tr('brief')}</summary>`
+  + `<div><div>${algHtml(c)}</div><label><input type="checkbox" data-c="${c.id}" aria-label="${tr('know')}: ${caseName(c)}"></label></div></details>`;
 
 const drawCombos = combos => {
+  // a tick draws the list anew: what was open and in focus stays so
+  const opened = [...$('combo').querySelectorAll('.brief[open]')].map(x => x.dataset.case);
+  const ticked = $('combo').contains(document.activeElement) && document.activeElement.matches('input') && document.activeElement.dataset.c;
+  const comboHtml = x => `<div class="co"><ol>${x.steps.map(stepHtml).join('')}</ol>${briefHtml(x, opened.includes(x.c.id))}</div>`;
   const unreachable = CASES.filter(c => !isKnown(c) && fitsParity(c)).length - combos.length;
   const byLength = {};
   for (const x of combos) (byLength[x.steps.length] ??= []).push(x);
@@ -858,6 +871,8 @@ const drawCombos = combos => {
   const intro = !anyKnown ? 'comboempty' : !combos.length && !unreachable ? 'done' : 'combointro';
   $('combo').innerHTML = `<h2 class="vh">${tr('combo')}</h2><p>${tr(intro)}</p>${groups}`
     + (anyKnown && unreachable ? `<p>${tr('lost', { n: unreachable })}</p>` : '');
+  for (const box of $('combo').querySelectorAll('input')) paintBox(box, CASES.find(c => c.id === box.dataset.c));
+  if (ticked) $('combo').querySelector(`input[data-c="${ticked}"]`)?.focus({ preventScroll: true });
 };
 
 // ---- math/roadmap.js
@@ -1556,7 +1571,7 @@ $('main').addEventListener('change', e => {
   paint();
   sendTicks();
 });
-for (const id of ['learn', 'tip']) $(id).addEventListener('change', e => { if (e.target.dataset.c) $('k-' + e.target.dataset.c).click(); });
+for (const id of ['learn', 'tip', 'combo']) $(id).addEventListener('change', e => { if (e.target.dataset.c) $('k-' + e.target.dataset.c).click(); });
 // Another algorithm for a case. box: the tab it was picked in
 const pick = (box, { dataset }) => {
   const c = CASES.find(x => x.id === dataset.case);

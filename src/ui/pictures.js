@@ -41,9 +41,7 @@ export const movesHtml = moves => moves.split(' ').map(x => x === '/' ? x : `<sp
 // The label [slashes|moves|P|M]: P = parity, M = odd number of slashes, so the middle layer changes shape
 export const caseLabel = c =>
   `[${[c.slashes, c.moves, ...((swapCount(c.top) + swapCount(c.bottom)) % 2 ? ['P'] : []), ...(c.slashes % 2 ? ['M'] : [])].join('|')}]`;
-// between: another algorithm follows, so there is nothing to realign yet
-export const algMoves = (c, between) => movesHtml(state.finish === 'show' && !between && c.finish.some(Boolean) ? `${c.alg} ${c.finish}` : c.alg);
-export const algHtml = c => `<div class="al">${algMoves(c)}</div><small class="lb">${caseLabel(c)}</small>`;
+export const algHtml = c => `<div class="al">${movesHtml(state.finish === 'show' && c.finish.some(Boolean) ? `${c.alg} ${c.finish}` : c.alg)}</div><small class="lb">${caseLabel(c)}</small>`;
 
 // The case in words: 'Top layer: Adj, Bottom layer: cw U'
 const layerName = type => LAYER_NAMES[type] || tr('solvedl');

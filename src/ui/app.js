@@ -93,7 +93,7 @@ $('main').addEventListener('change', e => {
   paint();
   sendTicks();
 });
-for (const id of ['learn', 'tip']) $(id).addEventListener('change', e => { if (e.target.dataset.c) $('k-' + e.target.dataset.c).click(); });
+for (const id of ['learn', 'tip', 'combo']) $(id).addEventListener('change', e => { if (e.target.dataset.c) $('k-' + e.target.dataset.c).click(); });
 // Another algorithm for a case. box: the tab it was picked in
 const pick = (box, { dataset }) => {
   const c = CASES.find(x => x.id === dataset.case);

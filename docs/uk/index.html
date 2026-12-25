@@ -198,15 +198,21 @@ h2 .ms{color:var(--ink);font-size:22px;font-weight:800;font-variant-numeric:tabu
 .tm svg{width:44px;height:44px}
 .tm b{font-size:20px;font-variant-numeric:tabular-nums}
 #redo{font:500 16px "Golos Text",system-ui,sans-serif;min-height:44px;padding:0 16px;margin-top:16px;border:0;border-radius:6px;background:var(--blue);color:var(--bg);cursor:pointer}
-/* A combo: case, arrow with the algorithm inside, next case, up to the solved puzzle */
-.co{list-style:none;margin:0;padding:16px 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px}
-.co li{display:flex;gap:12px;min-width:0}
-.co a{color:inherit;text-decoration:none}
+/* A combo: case, arrow with the picture of a known algorithm, next case, up to a known one. Known things are blue */
+.co{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 28px;padding:14px 0;border-top:1px solid var(--line)}
+.co ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px}
+.co li{display:flex;gap:12px;align-items:center}
+.co a{color:inherit;text-decoration:none;padding:8px 0}
 .co svg{width:56px;height:56px}
-.arrow{align-self:start;display:flow-root;align-content:center;min-height:56px;width:280px;padding:8px 28px 8px 14px;background:var(--line);font-size:16px;font-weight:500;line-height:1.35;clip-path:polygon(0 0,calc(100% - 20px) 0,100% 50%,calc(100% - 20px) 100%,0 100%)}
-.arrow span{white-space:nowrap}
-.arrow:is(:hover,:focus-visible){background:var(--done)}
-@media(max-width:640px){.co{flex-direction:column}.arrow{flex:1;width:auto}}
+.co .goal{background:var(--done);padding:8px;border-radius:6px}
+.co .arrow{background:var(--done);padding:8px 32px 8px 12px;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%)}
+.co .arrow svg{width:44px;height:44px}
+.co a:is(:hover,:focus-visible){background:var(--line)}
+.brief{flex:0 1 400px}
+.brief summary{list-style:none;display:flex;width:fit-content;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:6px;font-size:15px;font-weight:500;cursor:pointer}
+.brief summary::-webkit-details-marker{display:none}
+.brief[open] summary{background:var(--line)}
+.brief>div{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:0 12px;margin-top:8px}
 
 /* How it works */
 #none{padding:48px 0;font-size:20px}
@@ -586,7 +592,7 @@ const forgetAll = () => {
 // ---- ui/text.js
 // Filled in by the build from data/texts.js. A page of the site has the texts of its own language only and
 // PAGE_LANG is that language. The single-file version has all of them, and PAGE_LANG is -1.
-const LANGS = [["en","English"],["zh","中文"],["de","Deutsch"],["es","Español"],["fr","Français"],["pt","Português"],["pl","Polski"],["ru","Русский"],["uk","Українська"]], TEXT = {"doing":["У процесі"],"skip":["Перейти до алгоритмів"],"solvedl":["зібраний"],"emptydo":["Тут поки порожньо. Натисни на квадратик випадку один раз, коли починаєш його вчити."],"faqh":["Запитання й відповіді"],"q1":["Що таке EP у Square-1?"],"a1":["Останній етап збирання: перестановка ребер. Кути вже на місцях, і один алгоритм розставляє ребра обох шарів."],"q2":["Скільки всього алгоритмів EP?"],"a2":["99 випадків, по одному алгоритму на кожен: 49 без паритету і 50 з паритетом."],"q3":["Чи треба вчити всі 99?"],"a3":["Ні. 6 вдало вибраних алгоритмів розв’язують будь-який випадок щонайбільше за два кроки. Що більше алгоритмів, то коротша збірка."],"q4":["Що таке паритет в EP?"],"a4":["Лишилася непарна кількість обмінів ребер. Так буває в половині збірок. Якщо прибирати паритет на формі куба (CSP), вистачить 49 алгоритмів."],"q5":["Які алгоритми EP вчити першими?"],"a5":["Без паритету вистачить 5: Adj/Adj, Opp/Opp, cw U/cw U, ccw U/ccw U і W/Adj (верх/низ). Вони розв’язують усі 49 випадків, щонайбільше два алгоритми на випадок."],"q6":["Що означають Adj, Opp, U, Z, H, O і W?"],"a6":["Це назви того, що роблять ребра одного шару. Adj: міняються два сусідні. Opp: міняються два протилежні. U: три ребра йдуть по колу, за годинниковою стрілкою (cw) або проти (ccw). Z: міняються дві пари сусідніх. H: міняються обидві пари протилежних. O: усі чотири йдуть по колу. W: усі чотири йдуть зигзагом. На картках спочатку верхній шар: Adj / Opp."],"settings":["Налаштування"],"colors":["Кольори шарів: верх і низ"],"cyw":["Верх жовтий, низ білий"],"cwy":["Верх білий, низ жовтий"],"ckw":["Верх чорний, низ білий"],"cwk":["Верх білий, низ чорний"],"notation":["Запис ходів"],"finish":["Довороти після останнього слеша"],"hide":["Сховати"],"show":["Показати"],"names":["Назви випадків"],"label":["Підпис [13|26|P|M]"],"lang":["Мова"],"left":["із {t} алгоритмів вивчено, залишилося {r}"],"alldone":["Усі алгоритми вивчено"],"cap":["Стовпці: верхній шар, рядки: нижній шар. Натисни на клітинку, щоб перейти до випадку."],"all":["Усі"],"todo":["Вчити"],"known":["Знаю"],"combo":["Мої зв’язки"],"learn":["Що вчити далі"],"parity":["Паритет"],"even":["Без паритету"],"order":["Порядок за довжиною"],"std":["Звичайний"],"long":["Довгі"],"short":["Короткі"],"longf":["Спочатку довгі"],"shortf":["Спочатку короткі"],"legh":["Що означають квадратні дужки"],"leg1":["слеші: скільки разів повертається права половина"],"leg2":["усього рухів: слеші плюс кожен поворот шару. (3,0) це один рух, (3,3) це два"],"leg3":["паритет: у випадку непарна кількість обмінів ребер"],"leg4":["середній шар: кількість слешів непарна, тому середній шар змінює форму. Це не хід M = (1,1) з короткого запису."],"mathh":["Як це працює"],"m1h":["Звідки беруться 99 випадків"],"m1":["У шару 4! = 24 розташування ребер. Багато збігаються після повороту, лишається 10. Два шари дають 10 × 10 пар, мінус складена."],"m2":["Як оптимально розв’язати кожен випадок, знаючи лише вивчені алгоритми."],"m3":["Що найбільше скоротить середній час на EP. Враховуються частота, довжина, легкість розпізнавання і те, як ти розв’язуєш випадок зараз."],"code":["Вихідний код на GitHub"],"coffee":["Пригостити автора кавою"],"train":["Тренування"],"trintro":["Часті й повільні випадки трапляються частіше."],"trnone":["У цьому наборі немає випадків. Вибери інший або зміни фільтр."],"setup":["Зроби ці рухи на зібраній головоломці"],"go":["Старт"],"stop":["Готово"],"last":["Попередня збірка"],"drop":["Не зараховувати"],"keys":["Можна натискати пробіл."],"times":["Твій час"],"csp":["Прибираєш паритет на формі куба (CSP)? Увімкни фільтр «Без паритету»."],"wca":["Автор на WCA"],"reset":["Скинути все вивчене"],"sure":["Зняти всі позначки ({n})? Скасувати це не можна. Час тренувань залишиться."],"yes":["Так, скинути"],"no":["Скасувати"],"filters":["Фільтри"],"anykey":["Підійде будь-яка клавіша."],"del":["Видалити"],"delone":["Видалити заміри цього випадку ({n})?"],"clear":["Очистити всю практику"],"delall":["Видалити всі заміри? Скасувати це не можна."],"timesn":["Середнє за останні 5, спочатку повільні. Натисни на випадок, щоб видалити його заміри"],"share":["Поділитися результатом"],"sharetext":["Я знаю {n} з {t} алгоритмів EP для Square-1."],"download":["Завантажити картинку"],"copy":["Скопіювати посилання"],"copied":["Посилання скопійовано"],"close":["Закрити"],"eggh":["Вітаю!"],"egg":["Цей випадок завжди зібраний, тож ти знаєш його наперед."],"almost":["Залишилося трішечки."],"thanksh":["Особлива подяка"],"thanks":["Усім, хто зібрав і опублікував алгоритми, які тут використано:"],"top":["Верхній шар"],"bottom":["Нижній шар"],"know":["Я знаю цей алгоритм"],"empty":["Тут поки порожньо. Натисни на квадратик випадку двічі, якщо вже знаєш алгоритм."],"done":["Тут усе вивчено."],"lost":["Поки не розв’язується випадків: {n}."],"core":["Спочатку ці {n}: EP стане коротшим у середньому на {t}%."],"alts":["Інші алгоритми: {n}"],"rest":["Можна відкласти: {n}"],"gain":["EP −{p}%"],"often":["1 збірка з {n}"],"look1":["упізнати легко"],"look2":["треба придивитися"],"look3":["упізнати важко"],"now":["Зараз"],"then":["Після нього"],"redo":["Оновити план"],"comboempty":["Познач алгоритми, які знаєш, і тут з’являться зв’язки для решти випадків."],"combointro":["Перед кожним кроком поверни обидва шари як на схемі, потім роби алгоритм."],"comboh":["Алгоритмів на випадок: {n}"],"cases":["Випадків: {n}"]}, PAGE_LANG = 8;
+const LANGS = [["en","English"],["zh","中文"],["de","Deutsch"],["es","Español"],["fr","Français"],["pt","Português"],["pl","Polski"],["ru","Русский"],["uk","Українська"]], TEXT = {"doing":["У процесі"],"skip":["Перейти до алгоритмів"],"solvedl":["зібраний"],"emptydo":["Тут поки порожньо. Натисни на квадратик випадку один раз, коли починаєш його вчити."],"faqh":["Запитання й відповіді"],"q1":["Що таке EP у Square-1?"],"a1":["Останній етап збирання: перестановка ребер. Кути вже на місцях, і один алгоритм розставляє ребра обох шарів."],"q2":["Скільки всього алгоритмів EP?"],"a2":["99 випадків, по одному алгоритму на кожен: 49 без паритету і 50 з паритетом."],"q3":["Чи треба вчити всі 99?"],"a3":["Ні. 6 вдало вибраних алгоритмів розв’язують будь-який випадок щонайбільше за два кроки. Що більше алгоритмів, то коротша збірка."],"q4":["Що таке паритет в EP?"],"a4":["Лишилася непарна кількість обмінів ребер. Так буває в половині збірок. Якщо прибирати паритет на формі куба (CSP), вистачить 49 алгоритмів."],"q5":["Які алгоритми EP вчити першими?"],"a5":["Без паритету вистачить 5: Adj/Adj, Opp/Opp, cw U/cw U, ccw U/ccw U і W/Adj (верх/низ). Вони розв’язують усі 49 випадків, щонайбільше два алгоритми на випадок."],"q6":["Що означають Adj, Opp, U, Z, H, O і W?"],"a6":["Це назви того, що роблять ребра одного шару. Adj: міняються два сусідні. Opp: міняються два протилежні. U: три ребра йдуть по колу, за годинниковою стрілкою (cw) або проти (ccw). Z: міняються дві пари сусідніх. H: міняються обидві пари протилежних. O: усі чотири йдуть по колу. W: усі чотири йдуть зигзагом. На картках спочатку верхній шар: Adj / Opp."],"settings":["Налаштування"],"colors":["Кольори шарів: верх і низ"],"cyw":["Верх жовтий, низ білий"],"cwy":["Верх білий, низ жовтий"],"ckw":["Верх чорний, низ білий"],"cwk":["Верх білий, низ чорний"],"notation":["Запис ходів"],"finish":["Довороти після останнього слеша"],"hide":["Сховати"],"show":["Показати"],"names":["Назви випадків"],"label":["Підпис [13|26|P|M]"],"lang":["Мова"],"left":["із {t} алгоритмів вивчено, залишилося {r}"],"alldone":["Усі алгоритми вивчено"],"cap":["Стовпці: верхній шар, рядки: нижній шар. Натисни на клітинку, щоб перейти до випадку."],"all":["Усі"],"todo":["Вчити"],"known":["Знаю"],"combo":["Мої зв’язки"],"learn":["Що вчити далі"],"parity":["Паритет"],"even":["Без паритету"],"order":["Порядок за довжиною"],"std":["Звичайний"],"long":["Довгі"],"short":["Короткі"],"longf":["Спочатку довгі"],"shortf":["Спочатку короткі"],"legh":["Що означають квадратні дужки"],"leg1":["слеші: скільки разів повертається права половина"],"leg2":["усього рухів: слеші плюс кожен поворот шару. (3,0) це один рух, (3,3) це два"],"leg3":["паритет: у випадку непарна кількість обмінів ребер"],"leg4":["середній шар: кількість слешів непарна, тому середній шар змінює форму. Це не хід M = (1,1) з короткого запису."],"mathh":["Як це працює"],"m1h":["Звідки беруться 99 випадків"],"m1":["У шару 4! = 24 розташування ребер. Багато збігаються після повороту, лишається 10. Два шари дають 10 × 10 пар, мінус складена."],"m2":["Як оптимально розв’язати кожен випадок, знаючи лише вивчені алгоритми."],"m3":["Що найбільше скоротить середній час на EP. Враховуються частота, довжина, легкість розпізнавання і те, як ти розв’язуєш випадок зараз."],"code":["Вихідний код на GitHub"],"coffee":["Пригостити автора кавою"],"train":["Тренування"],"trintro":["Часті й повільні випадки трапляються частіше."],"trnone":["У цьому наборі немає випадків. Вибери інший або зміни фільтр."],"setup":["Зроби ці рухи на зібраній головоломці"],"go":["Старт"],"stop":["Готово"],"last":["Попередня збірка"],"drop":["Не зараховувати"],"keys":["Можна натискати пробіл."],"times":["Твій час"],"csp":["Прибираєш паритет на формі куба (CSP)? Увімкни фільтр «Без паритету»."],"wca":["Автор на WCA"],"reset":["Скинути все вивчене"],"sure":["Зняти всі позначки ({n})? Скасувати це не можна. Час тренувань залишиться."],"yes":["Так, скинути"],"no":["Скасувати"],"filters":["Фільтри"],"anykey":["Підійде будь-яка клавіша."],"del":["Видалити"],"delone":["Видалити заміри цього випадку ({n})?"],"clear":["Очистити всю практику"],"delall":["Видалити всі заміри? Скасувати це не можна."],"timesn":["Середнє за останні 5, спочатку повільні. Натисни на випадок, щоб видалити його заміри"],"share":["Поділитися результатом"],"sharetext":["Я знаю {n} з {t} алгоритмів EP для Square-1."],"download":["Завантажити картинку"],"copy":["Скопіювати посилання"],"copied":["Посилання скопійовано"],"close":["Закрити"],"eggh":["Вітаю!"],"egg":["Цей випадок завжди зібраний, тож ти знаєш його наперед."],"almost":["Залишилося трішечки."],"thanksh":["Особлива подяка"],"thanks":["Усім, хто зібрав і опублікував алгоритми, які тут використано:"],"top":["Верхній шар"],"bottom":["Нижній шар"],"know":["Я знаю цей алгоритм"],"empty":["Тут поки порожньо. Натисни на квадратик випадку двічі, якщо вже знаєш алгоритм."],"done":["Тут усе вивчено."],"lost":["Поки не розв’язується випадків: {n}."],"core":["Спочатку ці {n}: EP стане коротшим у середньому на {t}%."],"alts":["Інші алгоритми: {n}"],"rest":["Можна відкласти: {n}"],"gain":["EP −{p}%"],"often":["1 збірка з {n}"],"look1":["упізнати легко"],"look2":["треба придивитися"],"look3":["упізнати важко"],"now":["Зараз"],"then":["Після нього"],"redo":["Оновити план"],"comboempty":["Познач алгоритми, які знаєш, і тут з’являться зв’язки для решти випадків."],"brief":["Коротка версія"],"combointro":["Поверни обидва шари як на картинці, зроби знайомий алгоритм зі стрілки, і так далі."],"comboh":["Алгоритмів на випадок: {n}"],"cases":["Випадків: {n}"]}, PAGE_LANG = 8;
 
 const findLang = tag => LANGS.findIndex(([code]) => code === (tag || '').slice(0, 2).toLowerCase());
 const firstLang = () => {
@@ -675,9 +681,7 @@ const movesHtml = moves => moves.split(' ').map(x => x === '/' ? x : `<span>${mo
 // The label [slashes|moves|P|M]: P = parity, M = odd number of slashes, so the middle layer changes shape
 const caseLabel = c =>
   `[${[c.slashes, c.moves, ...((swapCount(c.top) + swapCount(c.bottom)) % 2 ? ['P'] : []), ...(c.slashes % 2 ? ['M'] : [])].join('|')}]`;
-// between: another algorithm follows, so there is nothing to realign yet
-const algMoves = (c, between) => movesHtml(state.finish === 'show' && !between && c.finish.some(Boolean) ? `${c.alg} ${c.finish}` : c.alg);
-const algHtml = c => `<div class="al">${algMoves(c)}</div><small class="lb">${caseLabel(c)}</small>`;
+const algHtml = c => `<div class="al">${movesHtml(state.finish === 'show' && c.finish.some(Boolean) ? `${c.alg} ${c.finish}` : c.alg)}</div><small class="lb">${caseLabel(c)}</small>`;
 
 // The case in words: 'Top layer: Adj, Bottom layer: cw U'
 const layerName = type => LAYER_NAMES[type] || tr('solvedl');
@@ -840,15 +844,24 @@ const findCombos = () => {
   });
 };
 
-const SOLVED = [0, 1, 2, 3];
-// A case and the arrow to the next one, with the algorithm inside. Both open a card, like the cells of the map.
-const stepHtml = ({ from, turn: [top, bottom], alg }, i, steps) =>
-  `<li><a href="#${from.id}" data-c="${from.id}" aria-label="${caseName(from)}">${pictures(turnLayer(from.top, top), turnLayer(from.bottom, bottom))}${titleHtml(from)}</a>`
-  + `<a class="arrow" href="#${alg.id}" data-c="${alg.id}"><span class="vh">${caseName(alg)}:</span> ${algMoves(alg, i < steps.length - 1)}</a></li>`;
-const comboHtml = ({ steps }) =>
-  `<ol class="co">${steps.map(stepHtml).join('')}<li>${pictures(SOLVED, SOLVED)}</li></ol>`;
+// A case, turned as needed. Points at its card, like the cells of the map.
+const caseHtml = (c, top, bottom, kind) =>
+  `<a class="${kind}" href="#${c.id}" data-c="${c.id}" aria-label="${caseName(c)}">${pictures(top, bottom)}${titleHtml(c)}</a>`;
+// Only pictures: from the case, by the arrows with known algorithms, to a case that is known itself
+const stepHtml = ({ from, turn: [top, bottom], alg }, i, steps) => {
+  const last = i === steps.length - 1;
+  return `<li>${caseHtml(from, turnLayer(from.top, top), turnLayer(from.bottom, bottom), last ? 'goal' : '')}`
+    + `${last ? '' : caseHtml(alg, alg.top, alg.bottom, 'arrow')}</li>`;
+};
+// The case's own algorithm, on demand and only where it is shorter
+const briefHtml = ({ c, moves }, open) => c.moves >= moves ? '' : `<details class="brief" data-case="${c.id}"${open ? ' open' : ''}><summary>${tr('brief')}</summary>`
+  + `<div><div>${algHtml(c)}</div><label><input type="checkbox" data-c="${c.id}" aria-label="${tr('know')}: ${caseName(c)}"></label></div></details>`;
 
 const drawCombos = combos => {
+  // a tick draws the list anew: what was open and in focus stays so
+  const opened = [...$('combo').querySelectorAll('.brief[open]')].map(x => x.dataset.case);
+  const ticked = $('combo').contains(document.activeElement) && document.activeElement.matches('input') && document.activeElement.dataset.c;
+  const comboHtml = x => `<div class="co"><ol>${x.steps.map(stepHtml).join('')}</ol>${briefHtml(x, opened.includes(x.c.id))}</div>`;
   const unreachable = CASES.filter(c => !isKnown(c) && fitsParity(c)).length - combos.length;
   const byLength = {};
   for (const x of combos) (byLength[x.steps.length] ??= []).push(x);
@@ -859,6 +872,8 @@ const drawCombos = combos => {
   const intro = !anyKnown ? 'comboempty' : !combos.length && !unreachable ? 'done' : 'combointro';
   $('combo').innerHTML = `<h2 class="vh">${tr('combo')}</h2><p>${tr(intro)}</p>${groups}`
     + (anyKnown && unreachable ? `<p>${tr('lost', { n: unreachable })}</p>` : '');
+  for (const box of $('combo').querySelectorAll('input')) paintBox(box, CASES.find(c => c.id === box.dataset.c));
+  if (ticked) $('combo').querySelector(`input[data-c="${ticked}"]`)?.focus({ preventScroll: true });
 };
 
 // ---- math/roadmap.js
@@ -1557,7 +1572,7 @@ $('main').addEventListener('change', e => {
   paint();
   sendTicks();
 });
-for (const id of ['learn', 'tip']) $(id).addEventListener('change', e => { if (e.target.dataset.c) $('k-' + e.target.dataset.c).click(); });
+for (const id of ['learn', 'tip', 'combo']) $(id).addEventListener('change', e => { if (e.target.dataset.c) $('k-' + e.target.dataset.c).click(); });
 // Another algorithm for a case. box: the tab it was picked in
 const pick = (box, { dataset }) => {
   const c = CASES.find(x => x.id === dataset.case);
