@@ -28,9 +28,10 @@ const drawResult = known => {
   const step = (WIDTH - 2 * MARGIN + GAP) / 10, size = step - GAP;
   g.strokeStyle = '#111';
   g.lineWidth = 5;
-  for (const c of CASES) {
+  // the first cell is the solved case, blue as on the page
+  for (const c of [{ row: 0, col: 0 }, ...CASES]) {
     const x = MARGIN + c.col * step, y = 290 + c.row * step;
-    g.fillStyle = known.includes(c) ? '#0b3fd6' : '#ffe500';
+    g.fillStyle = !c.id || known.includes(c) ? '#0b3fd6' : '#ffe500';
     g.beginPath();
     g.roundRect(x + 2.5, y + 2.5, size - 5, size - 5, 5);
     g.fill();

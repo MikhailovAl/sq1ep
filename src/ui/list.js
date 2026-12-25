@@ -23,7 +23,8 @@ export const drawList = () => {
 };
 
 export const drawMap = () => {
-  $('map').innerHTML = '<i></i>' + CASES.map(c =>
+  // the first cell is the solved case: always blue, not one of the 99
+  $('map').innerHTML = `<button id="egg" class="on" aria-label="${tr('case', { a: 1, b: 1 })}"></button>` + CASES.map(c =>
     `<a href="#${c.id}" id="m-${c.id}" aria-label="${tr('case', { a: c.row + 1, b: c.col + 1 })}"></a>`).join('');
 };
 

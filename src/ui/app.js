@@ -47,6 +47,12 @@ const scrollToList = () => {
   if (scrollY > top) scrollTo(0, top);
 };
 
+// Easter egg: the cell of the solved case
+const showEgg = () => {
+  $('eggtext').textContent = [tr('egg'), !CASES.every(isKnown) && tr('almost')].filter(Boolean).join(' ');
+  $('eggcard').showModal();
+};
+
 const redraw = () => {
   forgetHeight();
   translatePage();
@@ -65,6 +71,8 @@ setupLanguages($('lang'), redraw);
 setupFilterMenu();
 setupPractice();
 setupShare();
+$('eggclose').addEventListener('click', () => $('eggcard').close());
+$('eggcard').addEventListener('click', e => { if (e.target === $('eggcard')) $('eggcard').close(); });
 setupReset(() => { paint(); showTab(); sendTicks(); });
 
 $('main').addEventListener('change', e => {
@@ -81,6 +89,7 @@ onButton($('par'), b => { setParity(b.dataset.p); paint(); showTab(); scrollToLi
 onButton($('order'), b => { setSort(b.dataset.o); sortList(); showTab(); scrollToList(); });
 // a link to a card that is filtered out shows all cards first
 for (const id of ['map', 'combo']) $(id).addEventListener('click', e => {
+  if (e.target.id === 'egg') return showEgg();
   const link = e.target.closest('a');
   if (!link || !$(link.hash.slice(1)).hidden) return;
   setTab('all');
