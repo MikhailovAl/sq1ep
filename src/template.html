@@ -26,16 +26,20 @@ h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 auto 0 0;font-weight:
 .cap{font-size:14px;margin:8px 0 0}
 #flat{padding-top:24px}
 nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:2px solid var(--ink)}
-nav .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;padding-block:8px}
+nav .in{display:flex;justify-content:space-between;gap:12px;padding-block:8px;position:relative}
 nav button{font:500 16px "Golos Text",system-ui,sans-serif;min-height:44px;padding:0 12px;border:0;border-radius:6px;background:none;color:inherit;cursor:pointer;flex:none;white-space:nowrap}
 nav b{font-weight:400;font-size:14px;opacity:.75;margin-left:4px}
-#tabs{display:flex;overflow-x:auto;scrollbar-width:none;max-width:100%}#tabs::-webkit-scrollbar{display:none}
+#tabs{display:flex;overflow-x:auto;scrollbar-width:none;flex:1}#tabs::-webkit-scrollbar{display:none}
 #tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.opts{display:flex;gap:8px}
-.opts>div{display:flex;border:1px solid var(--line);border-radius:8px;padding:2px}
+#filt{flex:none}#filt summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;max-width:46vw;padding:0 12px;border:1px solid var(--line);border-radius:6px;font-weight:500;cursor:pointer}#filt summary::-webkit-details-marker{display:none}
+#filt summary::after{content:"";flex:none;width:7px;height:7px;border:solid;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}#filt[open] summary::after{transform:translateY(2px) rotate(225deg)}
+#picked{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#filt.on summary{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+.opts{position:absolute;right:max(4vw,16px);top:calc(100% - 2px);max-width:calc(100vw - 32px);display:grid;gap:6px;padding:14px;background:var(--bg);border:2px solid var(--ink);border-radius:8px}
+.opts>b{font-size:14px;font-weight:500;margin:0;opacity:1}.opts>div+b{margin-top:8px}
+.opts>div{display:flex;border:1px solid var(--line);border-radius:8px;padding:2px}.opts button{flex:1 0 auto}
 .opts button{font-size:15px;min-height:38px;padding:0 10px}
 .opts button[aria-pressed=true]{background:var(--line)}
-@media(max-width:480px){.bar{gap:8px 14px}.bar a{order:1;padding:10px 0}.bar a.cof{padding:10px 12px}.bar h1{font-size:26px}#tabs button{padding:0 9px;font-size:15px}.opts{width:100%;justify-content:space-between;gap:6px;overflow-x:auto;scrollbar-width:none}.opts>div{flex:none}.opts button{font-size:14px;padding:0 6px;min-height:40px}}
+@media(max-width:480px){.bar{gap:8px 14px}.bar a{order:1;padding:10px 0}.bar a.cof{padding:10px 12px}.bar h1{font-size:26px}#tabs button{padding:0 9px;font-size:15px}.opts button{font-size:15px;padding:0 9px;min-height:42px}#filt summary{padding:0 10px;font-size:15px}}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 h2{font-size:22px;line-height:1.25;margin:40px 0 8px;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}
 h2 span{font-size:16px;font-weight:400;color:var(--dim)}
@@ -75,6 +79,8 @@ a.cof{display:inline-block;background:#111;color:#fff;font-weight:500;text-decor
 .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 48px}.how p{margin:0 0 12px;max-width:62ch}.how .fig{font-size:23px;line-height:1.2;font-weight:800}.how ol{margin:0 0 12px;padding-left:1.4em;font-weight:500}.how li{padding-left:4px;margin-bottom:4px}
 #ten{display:grid;grid-template-columns:repeat(5,minmax(0,56px));gap:6px;margin-bottom:14px}#ten svg{width:100%;height:auto}
 @media(max-width:1000px){.how{grid-template-columns:repeat(2,minmax(0,1fr))}.how>div:last-child{grid-column:1/-1}}@media(max-width:640px){.how{grid-template-columns:minmax(0,1fr)}}
+#wipe{grid-column:1/-1;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}#wipe button{font:500 16px "Golos Text",system-ui,sans-serif;min-height:44px;padding:0 16px;margin-right:8px;border:1px solid var(--line);border-radius:6px;background:none;color:inherit;cursor:pointer}
+#wipe .red{background:#c8102e;border-color:#c8102e;color:#fff}#wipe .red:disabled{opacity:.4;cursor:default}
 footer{padding-block:32px 48px}footer a{color:var(--blue)}
 footer .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:8px 48px}
 footer p{max-width:68ch;margin:0 0 10px}h3{font-size:18px;line-height:1.3;margin:16px 0 8px}
@@ -86,7 +92,7 @@ footer p{max-width:68ch;margin:0 0 10px}h3{font-size:18px;line-height:1.3;margin
 <header><div class="in"><div class="bar"><h1>Square-1: EP</h1><a href="#math" data-t="mathh"></a><a class="cof" href="https://ko-fi.com/mikhailov_al" target="_blank" rel="noopener"><span data-t="coffee"></span> <span aria-hidden="true">↗</span></a><select id="lang" data-a="lang"></select></div><div><div id="n">0</div><p id="left"></p><p id="save" role="status"></p></div>
 <div><div id="map"></div><p class="cap" data-t="cap"></p></div></div></header>
 <nav><div class="in"><div id="tabs"><button data-f="all"><span data-t="all"></span><b></b></button><button data-f="left"><span data-t="todo"></span><b></b></button><button data-f="known"><span data-t="known"></span><b></b></button><button data-f="combo"><span data-t="combo"></span><b></b></button><button data-f="learn"><span data-t="learn"></span></button><button data-f="train"><span data-t="train"></span></button></div>
-<div class="opts"><div id="par" role="group" data-a="parity"><button data-p="" data-t="all"></button><button data-p="odd" data-t="parity"></button><button data-p="even" data-t="even"></button></div><div id="order" role="group" data-a="order"><button data-o="std" data-t="std"></button><button data-o="long" data-t="long" data-a="longf"></button><button data-o="short" data-t="short" data-a="shortf"></button></div></div></div></nav>
+<details id="filt"><summary><span id="picked"></span></summary><div class="opts"><b data-t="parity"></b><div id="par" role="group" data-a="parity"><button data-p="" data-t="all"></button><button data-p="odd" data-t="parity"></button><button data-p="even" data-t="even"></button></div><b data-t="order"></b><div id="order" role="group" data-a="order"><button data-o="std" data-t="std"></button><button data-o="long" data-t="long" data-a="longf"></button><button data-o="short" data-t="short" data-a="shortf"></button></div></div></details></div></nav>
 <main class="in" id="main"></main>
 <div class="in" id="combo" hidden></div>
 <div class="in" id="learn" hidden></div>
@@ -97,7 +103,7 @@ footer p{max-width:68ch;margin:0 0 10px}h3{font-size:18px;line-height:1.3;margin
 <div><h3 data-t="learn"></h3><p data-t="m3"></p><p data-t="m3a"></p><ol><li data-t="r1"></li><li data-t="r2"></li><li data-t="r3"></li></ol><p data-t="m3b"></p></div>
 </div></div></section>
 <footer><div class="in"><div><h3 data-t="legh"></h3><p class="ex">[13|26|P|M]</p><dl><dt>13</dt><dd data-t="leg1"></dd><dt>26</dt><dd data-t="leg2"></dd><dt>P</dt><dd data-t="leg3"></dd><dt>M</dt><dd data-t="leg4"></dd></dl></div>
-<div><h3 data-t="endh"></h3><p data-t="end"></p><h3 data-t="howh"></h3><p data-t="how1"></p><p data-t="how2"></p><p data-t="src"></p><p><a href="https://github.com/MikhailovAl/sq1ep" data-t="code"></a></p><p><span data-t="wca"></span>: <a href="https://www.worldcubeassociation.org/persons/2013MIKH01" target="_blank" rel="noopener">2013MIKH01</a></p><p><a class="cof" href="https://ko-fi.com/mikhailov_al" target="_blank" rel="noopener"><span data-t="coffee"></span> <span aria-hidden="true">↗</span></a></p></div></div></footer>
+<div><h3 data-t="endh"></h3><p data-t="end"></p><h3 data-t="howh"></h3><p data-t="how1"></p><p data-t="how2"></p><p data-t="src"></p><p><a href="https://github.com/MikhailovAl/sq1ep" data-t="code"></a></p><p><span data-t="wca"></span>: <a href="https://www.worldcubeassociation.org/persons/2013MIKH01" target="_blank" rel="noopener">2013MIKH01</a></p><p><a class="cof" href="https://ko-fi.com/mikhailov_al" target="_blank" rel="noopener"><span data-t="coffee"></span> <span aria-hidden="true">↗</span></a></p></div><div id="wipe"><button id="reset" class="red" data-t="reset"></button><div id="ask" role="group" hidden><p id="sure"></p><button id="yes" class="red" data-t="yes"></button><button id="no" data-t="no"></button></div></div></div></footer>
 <script>
 {
 // [PDF row, PDF column, top (back, right, front, left), bottom (front, right, back, left), algorithm, layer turns that would finish it]; layers are already turned to the algorithm's starting position
@@ -139,12 +145,12 @@ const read=(k,z)=>{try{return JSON.parse(localStorage.getItem(k))??z}catch{retur
 let known=read('ep-known',{}),pend=read('ep-pend',{}),f=[read('ep-filter','all')].map(x=>x==='opt'?'learn':x)[0],o=read('ep-order','std'),par=read('ep-parity',''),col=null,busy=false;
 let said='';const say=k=>{said=k;$('save').textContent=k&&tr(k)};
 const paint=()=>{let n=0;for(const c of D){const i=id(c),on=!!known[i];n+=on;$('k-'+i).checked=on;$(i).classList.toggle('on',on);$('m-'+i).classList.toggle('on',on)}
- const r=D.length-n;$('n').textContent=n;
+ const r=D.length-n;$('n').textContent=n;$('reset').disabled=!n;
  $('left').textContent=r?tr('left',{t:D.length,r}):tr('alldone');
  const b=$('tabs').querySelectorAll('b');const P=D.filter(fits),pn=P.filter(c=>known[id(c)]).length;const W=ways();[P.length,P.length-pn,pn,W.length].forEach((x,i)=>b[i].textContent=x);if(f==='combo')combos(W);ticks();
  for(const s of document.querySelectorAll('section[data-g]')){const a=G[s.dataset.g];s.querySelector('h2 span').textContent=a.filter(x=>known[id(x.c)]).length+' / '+a.length}};
 // filters apply when a tab is picked: a ticked row stays put, so a stray click can be undone
-const filter=()=>{let any=0;const own=f==='combo'||f==='learn'||f==='train';$('train').hidden=f!=='train';if(f==='train')train();else{cancelAnimationFrame(raf);if(q?.s)q=null}$('combo').hidden=f!=='combo';$('learn').hidden=f!=='learn';if(f==='combo')combos(ways());if(f==='learn')learn();for(const s of document.querySelectorAll('section[data-g]')){let v=0;for(const{c}of G[s.dataset.g]){const on=!!known[id(c)],show=!own&&fits(c)&&(f==='all'||(f==='known')===on);$(id(c)).hidden=!show;v+=show}s.hidden=!v||o!=='std';any+=v}
+const filter=()=>{picked();let any=0;const own=f==='combo'||f==='learn'||f==='train';$('train').hidden=f!=='train';if(f==='train')train();else{cancelAnimationFrame(raf);if(q?.s)q=null}$('combo').hidden=f!=='combo';$('learn').hidden=f!=='learn';if(f==='combo')combos(ways());if(f==='learn')learn();for(const s of document.querySelectorAll('section[data-g]')){let v=0;for(const{c}of G[s.dataset.g]){const on=!!known[id(c)],show=!own&&fits(c)&&(f==='all'||(f==='known')===on);$(id(c)).hidden=!show;v+=show}s.hidden=!v||o!=='std';any+=v}
  $('none').hidden=!!any||own;$('none').textContent=tr(f==='known'?'empty':'done');
  for(const b of $('par').children)b.setAttribute('aria-pressed',b.dataset.p===par);
  for(const b of $('tabs').children){b.setAttribute('aria-pressed',b.dataset.f===f);if(b.dataset.f===f)$('tabs').scrollLeft=b.offsetLeft-$('tabs').offsetLeft-60}};
@@ -250,20 +256,29 @@ const hit=()=>{if(!q)return;const now=performance.now(),k=id(D[q.c]);
  train();$('hit')?.focus({preventScroll:true})};
 $('train').addEventListener('click',e=>{if(e.target.id==='hit')hit();else if(e.target.id==='skip'){const k=id(D[q.c]);times[k].pop();if(!times[k].length)delete times[k];keep('ep-times',times);q.off=1;train()}});
 for(const ev of['keydown','keyup'])addEventListener(ev,e=>{if(e.code!=='Space'||f!=='train'||!q||e.target.closest('select,input,a,nav,#skip'))return;e.preventDefault();if(ev==='keydown'&&!e.repeat)hit()});
-const order=()=>{const k=o==='short'?-1:1;if(o!=='std')$('flat').append(...[...D].sort((a,b)=>{const x=len(a),y=len(b);return k*(y[0]-x[0]||y[1]-x[1])}).map(c=>$(id(c))));
+// the button names what is switched on, so an active filter is never hidden
+const picked=()=>{const a=[par&&tr(par==='odd'?'parity':'even'),o!=='std'&&tr(o)].filter(Boolean);$('picked').textContent=a.join(', ')||tr('filters');$('filt').classList.toggle('on',!!a.length);$('filt').firstElementChild.setAttribute('aria-label',[tr('filters'),...a].join(', '))};
+addEventListener('click',e=>{if(!$('filt').contains(e.target))$('filt').open=false});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('filt').open){$('filt').open=false;$('filt').firstElementChild.focus()}});
+const order=()=>{picked();const k=o==='short'?-1:1;if(o!=='std')$('flat').append(...[...D].sort((a,b)=>{const x=len(a),y=len(b);return k*(y[0]-x[0]||y[1]-x[1])}).map(c=>$(id(c))));
  else for(const s of document.querySelectorAll('section[data-g]'))s.querySelector('.list').append(...G[s.dataset.g].map(x=>$(id(x.c))));
  $('flat').hidden=o==='std';for(const b of $('order').children)b.setAttribute('aria-pressed',b.dataset.o===o)};
 const toList=()=>{const y=$('main').offsetTop-document.querySelector('nav').offsetHeight;if(scrollY>y)scrollTo(0,y)};
 const flush=async()=>{if(!col||busy)return;busy=true;try{let k;while((k=Object.keys(pend)[0])){const v=pend[k];say('saving');await col.doc(k).set({known:v});if(pend[k]===v)delete pend[k];keep('ep-pend',pend)}say('saved')}catch{say('fail')}busy=false};
-$('main').addEventListener('change',e=>{const a=e.target.closest('article');if(!a)return;const v=e.target.checked;if(v)known[a.id]=true;else delete known[a.id];pend[a.id]=v;keep('ep-known',known);keep('ep-pend',pend);paint();flush()});
+$('main').addEventListener('change',e=>{const a=e.target.closest('article');if(!a)return;const v=e.target.checked;if(v)known[a.id]=true;else delete known[a.id];pend[a.id]=v;navigator.storage?.persist?.().catch(()=>{});keep('ep-known',known);keep('ep-pend',pend);paint();flush()});
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;f=b.dataset.f;keep('ep-filter',f);filter();toList()});
 $('par').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;par=b.dataset.p;keep('ep-parity',par);paint();filter();toList()});
 $('order').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;o=b.dataset.o;keep('ep-order',o);order();filter();toList()});
 $('learn').addEventListener('click',e=>{if(e.target.id==='redo'){learn();toList()}});
 $('learn').addEventListener('change',e=>{if(e.target.dataset.c)$('k-'+e.target.dataset.c).click()});
 for(const m of['map','combo'])$(m).addEventListener('click',e=>{const a=e.target.closest('a');if(a&&$(a.hash.slice(1)).hidden){f='all';par='';keep('ep-filter',f);keep('ep-parity',par);paint();filter()}});
+// reset asks first, in the page itself: confirm() is blocked in some embeds
+const ask=on=>{$('ask').hidden=!on;$('reset').hidden=on;if(on)$('sure').textContent=tr('sure',{n:Object.keys(known).length})};
+$('reset').addEventListener('click',()=>{ask(true);$('no').focus()});
+$('no').addEventListener('click',()=>{ask(false);$('reset').focus()});
+$('yes').addEventListener('click',()=>{for(const k in known)pend[k]=false;known={};keep('ep-known',known);keep('ep-pend',pend);ask(false);paint();filter();flush()});
 const pad=new ResizeObserver(()=>document.documentElement.style.scrollPaddingTop=document.querySelector('nav').offsetHeight+4+'px');pad.observe(document.querySelector('nav'));
-const speak=()=>{texts();$('ten').innerHTML=D.filter(c=>c[0]===2).map(c=>pic(cycles(c[2],0),0)).join('');say(said);order();paint();filter()};
+const speak=()=>{texts();ask(false);$('ten').innerHTML=D.filter(c=>c[0]===2).map(c=>pic(cycles(c[2],0),0)).join('');say(said);order();paint();filter()};
 $('lang').addEventListener('change',e=>{lg=+e.target.value;try{localStorage.setItem('ep-lang',LANGS[lg][0])}catch{}speak()});
 speak();
 (async()=>{try{const db=await window.claude?.use('db'),user=db&&await window.claude.use('user'),me=user&&await user.id();
