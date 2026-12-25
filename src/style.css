@@ -35,7 +35,10 @@ nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:2px solid
 nav .in{display:flex;justify-content:space-between;gap:12px;padding-block:8px;position:relative}
 nav button{font:500 16px "Golos Text",system-ui,sans-serif;min-height:44px;padding:0 12px;border:0;border-radius:6px;background:none;color:inherit;cursor:pointer;flex:none;white-space:nowrap}
 nav b{font-weight:400;font-size:14px;opacity:.75;margin-left:4px}
-#tabs,#tabs div{display:flex}
+#tabs{display:flex}
+#cur{display:none;align-items:center;gap:4px;background:var(--ink);color:var(--bg)}
+#cur::after{content:"";flex:none;width:7px;height:7px;margin-left:8px;border:solid;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+#cur[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
 #tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 #filt{flex:none}
 #filt svg{display:none;width:22px;height:22px;stroke:currentColor;stroke-width:2;stroke-linecap:round}
@@ -52,30 +55,18 @@ nav b{font-weight:400;font-size:14px;opacity:.75;margin-left:4px}
 .opts button{flex:1 0 auto}
 .opts button{font-size:15px;min-height:38px;padding:0 10px}
 .opts button[aria-pressed=true]{background:var(--line)}
-/* No room for one row: the four lists with their filters, and the three tools under them */
+/* No room for one row: one button with the open tab, the others in a menu under it */
 @media(max-width:1080px){
-  nav .in{flex-wrap:wrap;gap:4px 8px;padding-block:6px}
-  #tabs{display:contents}
-  #tabs div{flex:1;border:1px solid var(--line);border-radius:8px;padding:2px}
-  #tabs div+div{order:1;flex:1 0 100%}
-  #tabs button{flex:1 1 auto;min-height:42px;padding:0 6px}
+  #cur{display:flex}
+  #tabs{display:none;position:absolute;left:max(4vw,16px);top:calc(100% - 2px);min-width:240px;max-width:calc(100vw - 32px);padding:6px;background:var(--bg);border:2px solid var(--ink);border-radius:8px}
+  #cur[aria-expanded=true]+#tabs{display:grid}
+  #tabs button{text-align:left}
+  #tabs [data-f=combo]{margin-top:13px}
+  #tabs [data-f=combo]::before{content:"";position:absolute;left:6px;right:6px;margin-top:-17px;border-top:1px solid var(--line)}
 }
 @media(max-width:640px){
-  #tabs button{white-space:normal;font-size:14px;line-height:1.15;padding:0 4px}
-  #tabs div:first-child b{display:block;margin:0;font-size:12px}
   #picked,#filt summary::after{display:none}
   #filt svg{display:block}
-  #filt summary{min-height:48px;padding:0 12px}
-}
-@media(max-width:400px){
-  nav .in{padding-inline:8px;column-gap:4px}
-  #tabs button{font-size:13px;padding:0 2px}
-  #tabs button:lang(es),#tabs button:lang(pt),#tabs button:lang(pl){font-size:12px}
-  #filt summary{padding:0 10px}
-}
-@media(max-width:350px){
-  #tabs button:lang(fr){font-size:12px}
-  #tabs button:lang(es),#tabs button:lang(pt){font-size:11px}
 }
 @media(max-width:480px){
   .bar{gap:8px}

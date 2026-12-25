@@ -8,6 +8,7 @@ import { pickAlg } from './alts.js';
 import { drawCombos, findCombos } from './combos-tab.js';
 import { mapCardHtml, paintPlanTicks, redrawPlan, showPlan } from './learn-tab.js';
 import { forgetHeight, leavePractice, setupPractice, showPractice } from './practice-tab.js';
+import { paintCurrentTab, setupTabMenu } from './tab-menu.js';
 import { paintFilterMenu, setupMenu } from './filter-menu.js';
 import { hideTip, setupTip, showTip } from './tip.js';
 import { setupEdges } from './edges.js';
@@ -30,6 +31,7 @@ const paint = () => {
   const shown = CASES.filter(fitsParity), combos = findCombos();
   const counts = [shown.length, ...['left', 'doing', 'known'].map(x => shown.filter(c => statusOf(c) === x).length), combos.length];
   $('tabs').querySelectorAll('b').forEach((b, i) => { b.textContent = counts[i]; });
+  if ($('tabs').querySelector('[aria-pressed=true]')) paintCurrentTab();
   if (state.tab === 'combo') drawCombos(combos);
 };
 
@@ -43,6 +45,7 @@ const showTab = () => {
   paintTicks();
   paintFilterMenu();
   press($('tabs'), b => b.dataset.f === tab);
+  paintCurrentTab();
 };
 
 const scrollToList = () => {
@@ -77,6 +80,7 @@ const redraw = () => {
 
 setupLanguages($('lang'), () => { drawPage(); redraw(); });
 for (const id of ['filt', 'lang', 'set']) setupMenu($(id));
+setupTabMenu();
 setupSettings(() => { drawList(); redraw(); });
 setupPractice();
 setupShare();
