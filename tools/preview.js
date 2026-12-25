@@ -60,8 +60,9 @@ const PICTURES = [
   ...texts.list.map((lang, i) => [lang[0], 1200, 630, 1, () => linkCard(lang, i)]),
   ['icon', 180, 180, 1, () => `<style>body{margin:0}svg{display:block;width:180px;height:180px}</style>${fs.readFileSync(path.join(OUT, 'icon.svg'), 'utf8')}`],
   ['github', 1280, 640, 1, () => githubCard],
+  // only the yellow header, it looks the same in both themes; 566 is its height at this width
+  ['readme/page', 1200, 566, 1.5, () => screenshot('light', 'all')],
   ...['light', 'dark'].flatMap(theme => [
-    [`readme/page-${theme}`, 1200, 780, 1.5, () => screenshot(theme, 'all')],
     [`readme/learn-${theme}`, 400, 640, 2, () => screenshot(theme, 'learn', TO_LIST)],
     [`readme/combos-${theme}`, 400, 640, 2, () => screenshot(theme, 'combo', TO_LIST)],
     [`readme/practice-${theme}`, 400, 640, 2, () => screenshot(theme, 'train', TO_LIST)],

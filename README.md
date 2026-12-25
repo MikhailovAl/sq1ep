@@ -6,7 +6,7 @@ A free tracker and trainer for all 99 edge permutation (EP) algorithms of the Sq
 
 [English](https://mikhailoval.github.io/sq1ep/?lang=en) · [中文](https://mikhailoval.github.io/sq1ep/zh/) · [Deutsch](https://mikhailoval.github.io/sq1ep/de/) · [Español](https://mikhailoval.github.io/sq1ep/es/) · [Français](https://mikhailoval.github.io/sq1ep/fr/) · [Português](https://mikhailoval.github.io/sq1ep/pt/) · [Polski](https://mikhailoval.github.io/sq1ep/pl/) · [Русский](https://mikhailoval.github.io/sq1ep/ru/) · [Українська](https://mikhailoval.github.io/sq1ep/uk/)
 
-<a href="https://mikhailoval.github.io/sq1ep/"><picture><source media="(prefers-color-scheme: dark)" srcset="preview/readme/page-dark.png"><img src="preview/readme/page-light.png" width="100%" alt="The start page: 30 of 99 algorithms known, and a 10 by 10 map of the cases"></picture></a>
+<a href="https://mikhailoval.github.io/sq1ep/"><img src="preview/readme/page.png" width="100%" alt="The start page: 30 of 99 algorithms known, and a 10 by 10 map of the cases"></a>
 
 ## What it does
 
