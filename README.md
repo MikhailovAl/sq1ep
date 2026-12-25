@@ -66,7 +66,7 @@ Six old ideas do all the work:
 
 Write what is wrong with one layer as a permutation $p$ of its 4 edges: the edge at position $i$ has to go to $p(i)$. There are $4! = 24$ of them.
 
-Turning the whole layer by a quarter, $r$, changes $p$ into $r\,p\,r^{-1}$. To the solver this is the same case seen from another side. The number of cases that remain different is the average number of permutations that a turn leaves unchanged:
+Turning the whole layer by a quarter, $r$, changes $p$ into $r p r^{-1}$. To the solver this is the same case seen from another side. The number of cases that remain different is the average number of permutations that a turn leaves unchanged:
 
 ```math
 \frac{1}{|G|}\sum_{g \in G} |X^g| = \frac{24 + 4 + 8 + 4}{4} = 10
@@ -144,7 +144,7 @@ a^{*} = \arg\min_{a \notin K} E[T_{K \cup \{a\}}]
 
 While some cases cannot be solved at all, making them solvable comes first. The algorithms that together give 80% of the possible saving are shown at once, the rest are folded. If you fix parity during cubeshape (CSP), choose "No parity": the 50 parity cases get weight 0, and the plan covers the other 49.
 
-This is a greedy method. Each step is the best single step, but the whole order is not guaranteed to be the best possible. George Nemhauser, Laurence Wolsey and Marshall Fisher proved in 1978 that for one class of problems (submodular ones) such a choice reaches at least $1 - 1/e \approx 63\%$ of the best result. It has not been checked whether this problem belongs to that class, so no such promise is made here.
+This is a greedy method. Each step is the best single step, but the whole order is not guaranteed to be the best possible. George Nemhauser, Laurence Wolsey and Marshall Fisher proved in 1978 that for one class of problems (submodular ones) such a choice reaches at least $1 - 1/e$, about 63%, of the best result. It has not been checked whether this problem belongs to that class, so no such promise is made here.
 
 For comparison, the smallest set that solves every case in at most two algorithms has **6** algorithms. An exhaustive search found none with 5 or fewer. That search is not part of this repository. It is a relative of set covering, one of the 21 problems that Richard Karp proved NP-complete in 1972: no fast method is known for the general case, but 99 cases are few enough to check.
 
