@@ -4,7 +4,7 @@
 <meta name="description" content="All 99 Square-1 EP algorithms: tick the ones you know, solve the rest by combining them, and see what to learn next.">
 <meta property="og:title" content="Square-1 EP"><meta property="og:description" content="Track all 99 Square-1 EP algorithms, combine the ones you know, and see what to learn next."><meta property="og:type" content="website"><meta property="og:url" content="https://mikhailoval.github.io/sq1ep/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffe500' stroke='%23111' stroke-width='3' d='M2 2h28v28H2z'/%3E%3Cpath stroke='%23111' stroke-width='2.5' d='M12 2l8 28M20 2l-8 28M2 12l28 8M2 20l28-8'/%3E%3C/svg%3E">
-<meta name="claude:search" content="Square-1 edge permutation (EP) algorithm tracker: 99 cases with top and bottom layer diagrams, arrows and algorithms. Tick the ones you know, see how many are left, and follow progress on a 10 by 10 map. Sort by algorithm length either way and filter by parity. My combos chains known algorithms to solve the other cases, and Optimal learning ranks what to learn next. A cubing algorithm checklist and trainer sheet.">
+<meta name="claude:search" content="Square-1 edge permutation (EP) algorithm tracker: 99 cases with top and bottom layer diagrams, arrows and algorithms. Tick the ones you know, see how many are left, and follow progress on a 10 by 10 map. Sort by algorithm length either way and filter by parity. A practice tab times recognition and execution. My combos chains known algorithms to solve the other cases, and Optimal learning ranks what to learn next. A cubing algorithm checklist and trainer sheet.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#141414);--ink:light-dark(#111,#f2f2f2);--dim:light-dark(#5c5c5c,#a8a8a8);--line:light-dark(#d9d9d9,#383838);--blue:light-dark(#0b3fd6,#7ea2ff);--done:light-dark(#eef2ff,#1b2342);--y:#ffe500}
@@ -35,7 +35,7 @@ nav b{font-weight:400;font-size:14px;opacity:.75;margin-left:4px}
 .opts>div{display:flex;border:1px solid var(--line);border-radius:8px;padding:2px}
 .opts button{font-size:15px;min-height:38px;padding:0 10px}
 .opts button[aria-pressed=true]{background:var(--line)}
-@media(max-width:480px){.bar a{order:1;padding:0}.bar h1{font-size:26px}#tabs button{padding:0 9px;font-size:15px}.opts{width:100%;justify-content:space-between;gap:6px;overflow-x:auto;scrollbar-width:none}.opts>div{flex:none}.opts button{font-size:14px;padding:0 6px;min-height:40px}}
+@media(max-width:480px){.bar{gap:8px 14px}.bar a{order:1;padding:10px 0}.bar a.cof{padding:10px 12px}.bar h1{font-size:26px}#tabs button{padding:0 9px;font-size:15px}.opts{width:100%;justify-content:space-between;gap:6px;overflow-x:auto;scrollbar-width:none}.opts>div{flex:none}.opts button{font-size:14px;padding:0 6px;min-height:40px}}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 h2{font-size:22px;line-height:1.25;margin:40px 0 8px;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}
 h2 span{font-size:16px;font-weight:400;color:var(--dim)}
@@ -52,10 +52,17 @@ input{appearance:none;width:30px;height:30px;margin:0;border:2px solid var(--ink
 input:checked{background:var(--blue);border-color:var(--blue)}
 input:checked::after{content:"";width:8px;height:15px;border:solid var(--bg);border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
 [hidden]{display:none!important}
-#combo>p,#learn>p{max-width:68ch;margin:28px 0 0}
+#combo>p,#learn>p,#train>p{max-width:68ch;margin:28px 0 0}
 .six{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 28px;margin-top:20px}
 .six>div{display:grid;grid-template-columns:minmax(0,1fr) 48px;border-top:1px solid var(--line);padding:14px 0}.six .al,.six small{grid-column:1/-1}.six .al{margin-top:6px}.six small b{display:block;margin-top:6px;color:var(--ink)}
 .six .pics{align-items:center}.six .pics::before{content:attr(data-n);font-size:22px;font-weight:700;min-width:1.7em}
+a.cof{display:inline-block;background:#111;color:#fff;font-weight:500;text-decoration:none;padding:10px 14px;border-radius:6px;min-height:44px}footer a.cof{background:var(--y);color:#111;border:2px solid #111;padding:8px 12px}
+#train>.setup{font-size:20px;line-height:1.5;font-weight:500;margin:4px 0 18px}.setup span{white-space:nowrap}
+#clock{font-size:clamp(64px,14vw,120px);line-height:1;font-weight:800;font-variant-numeric:tabular-nums;margin:8px 0 16px}
+#hit{font:700 20px "Golos Text",system-ui,sans-serif;min-height:72px;width:min(100%,420px);border:0;border-radius:8px;background:var(--blue);color:var(--bg);cursor:pointer;touch-action:manipulation}
+#skip{font:500 16px "Golos Text",system-ui,sans-serif;min-height:44px;padding:0 14px;margin:8px 8px 0 0;border:1px solid var(--line);border-radius:6px;background:none;color:inherit;cursor:pointer}
+.res{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:0 0 20px}.res dl{grid-template-columns:auto auto;gap:2px 14px}.res dd{font-variant-numeric:tabular-nums}
+.tm{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0 28px}.tm>div{display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);padding:10px 0}.tm svg{width:44px;height:44px}.tm b{font-size:20px;font-variant-numeric:tabular-nums}
 #redo{font:500 16px "Golos Text",system-ui,sans-serif;min-height:44px;padding:0 16px;margin-top:16px;border:0;border-radius:6px;background:var(--blue);color:var(--bg);cursor:pointer}
 .co{border-top:1px solid var(--line);padding:16px 0}
 .co ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px 28px}
@@ -76,23 +83,24 @@ footer p{max-width:68ch;margin:0 0 10px}h3{font-size:18px;line-height:1.3;margin
 @media(max-width:700px){header .in{grid-template-columns:minmax(0,1fr)}#map{max-width:400px}}
 @media(max-width:480px){article{grid-template-columns:minmax(0,1fr) 48px;padding-inline:0}.txt{grid-column:1/-1;grid-row:2}}
 </style></head><body>
-<header><div class="in"><div class="bar"><h1>Square-1: EP</h1><a href="#math" data-t="mathh"></a><select id="lang" data-a="lang"></select></div><div><div id="n">0</div><p id="left"></p><p id="save" role="status"></p></div>
+<header><div class="in"><div class="bar"><h1>Square-1: EP</h1><a href="#math" data-t="mathh"></a><a class="cof" href="https://ko-fi.com/mikhailov_al" target="_blank" rel="noopener"><span data-t="coffee"></span> <span aria-hidden="true">↗</span></a><select id="lang" data-a="lang"></select></div><div><div id="n">0</div><p id="left"></p><p id="save" role="status"></p></div>
 <div><div id="map"></div><p class="cap" data-t="cap"></p></div></div></header>
-<nav><div class="in"><div id="tabs"><button data-f="all"><span data-t="all"></span><b></b></button><button data-f="left"><span data-t="todo"></span><b></b></button><button data-f="known"><span data-t="known"></span><b></b></button><button data-f="combo"><span data-t="combo"></span><b></b></button><button data-f="learn"><span data-t="learn"></span></button></div>
+<nav><div class="in"><div id="tabs"><button data-f="all"><span data-t="all"></span><b></b></button><button data-f="left"><span data-t="todo"></span><b></b></button><button data-f="known"><span data-t="known"></span><b></b></button><button data-f="combo"><span data-t="combo"></span><b></b></button><button data-f="learn"><span data-t="learn"></span></button><button data-f="train"><span data-t="train"></span></button></div>
 <div class="opts"><div id="par" role="group" data-a="parity"><button data-p="" data-t="all"></button><button data-p="odd" data-t="parity"></button><button data-p="even" data-t="even"></button></div><div id="order" role="group" data-a="order"><button data-o="std" data-t="std"></button><button data-o="long" data-t="long" data-a="longf"></button><button data-o="short" data-t="short" data-a="shortf"></button></div></div></div></nav>
 <main class="in" id="main"></main>
 <div class="in" id="combo" hidden></div>
 <div class="in" id="learn" hidden></div>
+<div class="in" id="train" hidden></div>
 <section id="math"><div class="in"><h2 data-t="mathh"></h2><div class="how">
 <div><h3 data-t="m1h"></h3><p class="fig">10 × 10 − 1 = 99</p><div id="ten"></div><p data-t="m1"></p></div>
 <div><h3 data-t="combo"></h3><p class="fig">99 × 16 × 99 = 156&nbsp;816</p><p data-t="m2"></p><p data-t="m2b"></p></div>
 <div><h3 data-t="learn"></h3><p data-t="m3"></p><p data-t="m3a"></p><ol><li data-t="r1"></li><li data-t="r2"></li><li data-t="r3"></li></ol><p data-t="m3b"></p></div>
 </div></div></section>
 <footer><div class="in"><div><h3 data-t="legh"></h3><p class="ex">[13|26|P|M]</p><dl><dt>13</dt><dd data-t="leg1"></dd><dt>26</dt><dd data-t="leg2"></dd><dt>P</dt><dd data-t="leg3"></dd><dt>M</dt><dd data-t="leg4"></dd></dl></div>
-<div><h3 data-t="endh"></h3><p data-t="end"></p><h3 data-t="howh"></h3><p data-t="how1"></p><p data-t="how2"></p><p data-t="src"></p><p><a href="https://github.com/MikhailovAl/sq1ep" data-t="code"></a></p></div></div></footer>
+<div><h3 data-t="endh"></h3><p data-t="end"></p><h3 data-t="howh"></h3><p data-t="how1"></p><p data-t="how2"></p><p data-t="src"></p><p><a href="https://github.com/MikhailovAl/sq1ep" data-t="code"></a></p><p><span data-t="wca"></span>: <a href="https://www.worldcubeassociation.org/persons/2013MIKH01" target="_blank" rel="noopener">2013MIKH01</a></p><p><a class="cof" href="https://ko-fi.com/mikhailov_al" target="_blank" rel="noopener"><span data-t="coffee"></span> <span aria-hidden="true">↗</span></a></p></div></div></footer>
 <script>
 {
-// [PDF row, PDF column, top (back, right, front, left), bottom (front, right, back, left), algorithm, correction]; layers are already turned to the algorithm's starting position
+// [PDF row, PDF column, top (back, right, front, left), bottom (front, right, back, left), algorithm, layer turns that would finish it]; layers are already turned to the algorithm's starting position
 const D=[
 /*DATA*/
 ];
@@ -115,7 +123,7 @@ const sw=cy=>cy.reduce((n,c)=>n+c.length-1,0);
 const odd=c=>(sw(cycles(c[2],0))+sw(cycles(c[3],1)))%2===1,fits=c=>!par||(par==='odd')===odd(c);
 const G={};
 for(const c of D){const u=cycles(c[2],0),d=cycles(c[3],1),k=sw(d)+'-'+sw(u);(G[k]??=[]).push({c,u,d})}
-const show=c=>{const t=c[4].split(' ');return t.map(x=>x==='/'?'/':`<span>(${x.replace(/-/g,'−')})</span>`).join(' ')};
+const show=c=>moves(c[4]),moves=s=>{const t=s.split(' ');return t.map(x=>x==='/'?'/':`<span>(${x.replace(/-/g,'−')})</span>`).join(' ')};
 // [slashes|moves|P|M]: P = parity, M = odd number of slashes, so the middle layer changes shape
 const meta=c=>{const t=c[4].split(' '),n=t.filter(x=>x==='/').length,m=n+t.reduce((s,x)=>s+(x==='/'?0:x.split(',').filter(y=>+y).length),0);return'['+[n,m,...(odd(c)?['P']:[]),...(n%2?['M']:[])].join('|')+']'};
 const card=({c,u,d})=>{const nm=[...u.map(x=>[x,0]),...d.map(x=>[x,1])].map(([x,l])=>'('+x.map(p=>NAME[l][p]).join(' ')+')').join(' ');
@@ -136,7 +144,7 @@ const paint=()=>{let n=0;for(const c of D){const i=id(c),on=!!known[i];n+=on;$('
  const b=$('tabs').querySelectorAll('b');const P=D.filter(fits),pn=P.filter(c=>known[id(c)]).length;const W=ways();[P.length,P.length-pn,pn,W.length].forEach((x,i)=>b[i].textContent=x);if(f==='combo')combos(W);ticks();
  for(const s of document.querySelectorAll('section[data-g]')){const a=G[s.dataset.g];s.querySelector('h2 span').textContent=a.filter(x=>known[id(x.c)]).length+' / '+a.length}};
 // filters apply when a tab is picked: a ticked row stays put, so a stray click can be undone
-const filter=()=>{let any=0;const own=f==='combo'||f==='learn';$('combo').hidden=f!=='combo';$('learn').hidden=f!=='learn';if(f==='combo')combos(ways());if(f==='learn')learn();for(const s of document.querySelectorAll('section[data-g]')){let v=0;for(const{c}of G[s.dataset.g]){const on=!!known[id(c)],show=!own&&fits(c)&&(f==='all'||(f==='known')===on);$(id(c)).hidden=!show;v+=show}s.hidden=!v||o!=='std';any+=v}
+const filter=()=>{let any=0;const own=f==='combo'||f==='learn'||f==='train';$('train').hidden=f!=='train';if(f==='train')train();else{cancelAnimationFrame(raf);if(q?.s)q=null}$('combo').hidden=f!=='combo';$('learn').hidden=f!=='learn';if(f==='combo')combos(ways());if(f==='learn')learn();for(const s of document.querySelectorAll('section[data-g]')){let v=0;for(const{c}of G[s.dataset.g]){const on=!!known[id(c)],show=!own&&fits(c)&&(f==='all'||(f==='known')===on);$(id(c)).hidden=!show;v+=show}s.hidden=!v||o!=='std';any+=v}
  $('none').hidden=!!any||own;$('none').textContent=tr(f==='known'?'empty':'done');
  for(const b of $('par').children)b.setAttribute('aria-pressed',b.dataset.p===par);
  for(const b of $('tabs').children){b.setAttribute('aria-pressed',b.dataset.f===f);if(b.dataset.f===f)$('tabs').scrollLeft=b.offsetLeft-$('tabs').offsetLeft-60}};
@@ -160,38 +168,55 @@ const plan=ks=>{const N=D.length,tr=table(),best=[];for(const k of ks)best[k]={n
 let PR=null;
 const pairs=()=>{if(PR)return PR;const N=D.length,tr=table();PR=Array.from({length:N},()=>Array.from({length:N},()=>[]));
  for(let c=0;c<N;c++)for(let k=0;k<N;k++){const s=new Set();for(let t=0;t<16;t++){const x=tr[(c*16+t)*N+k];if(x>=0)s.add(x)}for(const x of s)PR[k][x].push(c)}return PR};
-// lost = unreachable cases, steps = algorithms over all cases, cost = moves over all cases
-const score=b=>{const s={lost:0,far:0,steps:0,cost:0};D.forEach((_,i)=>{const w=b[i];if(!w)s.lost++;else{s.steps+=w.n;s.cost+=w.cost;if(w.n>2)s.far++}});s.avg=s.cost/Math.max(1,D.length-s.lost);return s};
-const better=(a,b)=>!b||(a.lost-b.lost||a.steps-b.steps||a.cost-b.cost)<0;
+// lost, far = unreachable cases and cases with 3+ algorithms; lw, steps, cost = weighted sums of unreachable cases, algorithms, moves
+// Every sum is weighted by how often a case comes up: a layer picture stands for 1, 2 or 4 of the 24 edge orders.
+const kinds=p=>new Set([0,1,2,3].map(k=>turn(p,k).join())).size,FREQ=D.map((c,i)=>kinds(PT[i])*kinds(PB[i]));
+const score=(b,W)=>{const s={lost:0,lw:0,far:0,steps:0,cost:0};let all=0;D.forEach((_,i)=>{const w=b[i],m=W[i];if(!m)return;if(!w){s.lost++;s.lw+=m}else{all+=m;s.steps+=m*w.n;s.cost+=m*w.cost;if(w.n>2)s.far++}});s.avg=s.cost/Math.max(1,all);return s};
+const better=(a,b)=>!b||(a.lw-b.lw||a.steps-b.steps||a.cost-b.cost)<0;
 // Yields the current score, then the best next algorithm again and again
-const roadmap=function*(ks){const N=D.length,pr=pairs(),L=D.map(c=>len(c)[0]),set=[...ks],one=new Uint8Array(N),two=new Float64Array(N).fill(Infinity);
+// W[i] = weight of case i; cases with weight 0 are neither counted nor suggested
+const roadmap=function*(ks,W=FREQ){const goal=W.filter(Boolean).length+ks.filter(k=>!W[k]).length,sum=W.reduce((a,b)=>a+b,0);const N=D.length,pr=pairs(),L=D.map(c=>len(c)[0]),set=[...ks],one=new Uint8Array(N),two=new Float64Array(N).fill(Infinity);
  const add=(x,f)=>{for(const k of[...set,x]){const v=L[x]+L[k];for(const c of pr[x][k])f(c,v);if(k!==x)for(const c of pr[k][x])f(c,v)}};
  const seed=[...set];set.length=0;for(const x of seed){add(x,(c,v)=>{if(v<two[c])two[c]=v});set.push(x);one[x]=1}
- yield score(plan(set));
- while(set.length<N){let pick=null,ps=null;
-  let open=0,steps=0,cost=0;for(let c=0;c<N;c++)if(one[c]){steps++;cost+=L[c]}else if(two[c]<Infinity){steps+=2;cost+=two[c]}else open++;
-  for(let x=0;x<N;x++){if(one[x])continue;let s;const d=new Map();add(x,(c,v)=>{if(c!==x&&!one[c]&&v<(d.get(c)??two[c]))d.set(c,v)});
-   let left=open-(two[x]===Infinity);for(const c of d.keys())if(two[c]===Infinity)left--;
-   if(left)s=score(plan([...set,x]));
-   else{s={lost:0,far:0,steps:steps+1-(two[x]<Infinity?2:0),cost:cost+L[x]-(two[x]<Infinity?two[x]:0)};for(const[c,v]of d){if(two[c]===Infinity){s.steps+=2;s.cost+=v}else s.cost+=v-two[c]}s.avg=s.cost/N}
+ yield score(plan(set),W);
+ while(set.length<goal){let pick=null,ps=null;
+  let open=0,steps=0,cost=0;for(let c=0;c<N;c++)if(one[c]){steps+=W[c];cost+=W[c]*L[c]}else if(two[c]<Infinity){steps+=2*W[c];cost+=W[c]*two[c]}else open+=W[c];
+  for(let x=0;x<N;x++){if(one[x]||!W[x])continue;let s;const d=new Map();add(x,(c,v)=>{if(c!==x&&W[c]&&!one[c]&&v<(d.get(c)??two[c]))d.set(c,v)});
+   let left=open-(two[x]===Infinity?W[x]:0);for(const c of d.keys())if(two[c]===Infinity)left-=W[c];
+   if(left)s=score(plan([...set,x]),W);
+   else{s={lost:0,lw:0,far:0,steps:steps+W[x]*(two[x]<Infinity?-1:1),cost:cost+W[x]*(L[x]-(two[x]<Infinity?two[x]:0))};for(const[c,v]of d){if(two[c]===Infinity){s.steps+=2*W[c];s.cost+=W[c]*v}else s.cost+=W[c]*(v-two[c])}s.avg=s.cost/sum}
    if(better(s,ps)){ps=s;pick=x}}
   add(pick,(c,v)=>{if(v<two[c])two[c]=v});set.push(pick);one[pick]=1;yield{k:pick,s:ps}}};
+// Practice setup: moves that turn a solved puzzle into case c. The way back uses two other algorithms, so it does not give the case away.
+const near=(p,q)=>[0,1,2,3].find(k=>turn(p,k).join()===q.join());
+const setup=(c,rnd=Math.random)=>{const N=D.length,tr=table(),L=[];
+ for(let t=0;t<16;t++)for(let k=0;k<N;k++){const x=tr[(c*16+t)*N+k];if(x>=0&&x!==c&&k!==c)L.push([len(D[k])[0]+len(D[x])[0],t,k,x])}
+ L.sort((a,b)=>a[0]-b[0]);const[,t,k,x]=L[Math.floor(rnd()*Math.min(8,L.length))];
+ const a=[t%4,t>>2],b=[near(apply(turn(PT[c],a[0]),PT[k]),PT[x]),near(apply(turn(PB[c],a[1]),PB[k]),PB[x])];
+ const alg=i=>[...D[i][4].split(' ').map(m=>m==='/'?m:m.split(',').map(Number)),D[i][5]];
+ // forward: turn, algorithm, turn, algorithm, turn back; then undo it all and finish with a random turn of each layer
+ const way=[a.map(v=>3*v),...alg(k),b.map(v=>3*v),...alg(x),a.map((v,i)=>-3*(v+b[i]))].reverse().map(m=>m==='/'?m:m.map(v=>-v));
+ way.push([3*Math.floor(rnd()*4),3*Math.floor(rnd()*4)]);
+ const out=[];let u=0,d=0;const fix=v=>{v=((v%12)+12)%12;return v>6?v-12:v};
+ const put=()=>{u=fix(u);d=fix(d);if(u||d)out.push(u+','+d);u=d=0};
+ for(const m of way)if(m==='/'){put();if(out.at(-1)!=='/')out.push('/');else{out.pop();if(out.length&&out.at(-1)!=='/')[u,d]=out.pop().split(',').map(Number)}}else{u+=m[0];d+=m[1]}
+ put();return out.join(' ')};
 /*END*/
 const duo=(a,b)=>`<div class="pics">${pic(cyc(a),0)}${pic(cyc(b),1)}</div>`;
 const ways=()=>{const ks=D.map((c,i)=>i).filter(i=>known[id(D[i])]),b=plan(ks);return D.map((c,i)=>({c,i,w:b[i]})).filter(x=>!known[id(x.c)]&&x.w&&fits(x.c)).map(x=>({...x,b}))};
 const comboCard=({c,i,w,b})=>{const li=[];for(let x=i,s=w;s;x=s.next,s=b[x]){const last=s.next<0,k=D[s.k];
   li.push(`<li><b>${li.length?(last?tr('s3'):tr('s2')):tr('s1')}</b>${duo(turn(PT[x],s.t%4),turn(PB[x],s.t>>2))}<div class="al">${show(k)}</div><small>${meta(k)}</small>${last?'':`<small class="use">${tr('algfor')} ${duo(PT[s.k],PB[s.k])}</small>`}</li>`);if(last)break}
  return`<div class="co"><ol>${li.join('')}</ol><small>${tr('total',{a:w.cost,b:len(c)[0]})} <a href="#${id(c)}">${tr('direct')}</a></small></div>`};
-const mark=()=>[...D].filter(c=>known[id(c)]).map(id).join();
+const mark=()=>D.filter(c=>known[id(c)]).map(id).join()+(par==='even'?'|even':'');
 let road=null,job=0;
 const phrase=s=>[s.lost&&tr('lost',{n:s.lost}),s.far&&tr('far',{n:s.far}),!s.lost&&!s.far&&tr('two'),s.avg&&tr('avg',{n:s.avg.toLocaleString(LANGS[lg][0],{minimumFractionDigits:1,maximumFractionDigits:1})})].filter(Boolean).join(' ');
 const drawRoad=()=>{const k=o==='short'?1:o==='long'?-1:0,L=road.list.map((x,i)=>({...x,i})).filter(x=>fits(D[x.k])).sort((a,b)=>k*(len(D[a.k])[0]-len(D[b.k])[0]));
  $('learn').innerHTML=!road.list.length&&road.done?`<p>${tr('done')}</p>`:
- `<p>${tr('road')}</p><p><b>${tr('now')}</b><br>${phrase(road.now)}</p><button id="redo" hidden>${tr('redo')}</button><div class="six">`
+ `<p>${tr('road')}</p><p><b>${tr('now')}</b><br>${phrase(road.now)}</p>${par==='even'?'':`<p>${tr('csp')}</p>`}<button id="redo" hidden>${tr('redo')}</button><div class="six">`
  +L.map(x=>`<div><div class="pics" data-n="${x.i+1}">${pic(cyc(PT[x.k]),0)}${pic(cyc(PB[x.k]),1)}</div><label><input type="checkbox" id="o-${id(D[x.k])}" data-c="${id(D[x.k])}" aria-label="${tr('know')}"></label><div class="al">${show(D[x.k])}</div><small>${meta(D[x.k])}</small><small><b>${tr('then')}</b>${phrase(x.s)}</small></div>`).join('')
  +'</div>'+(road.done?'':`<p>${tr('calc')}</p>`);ticks()};
 const learn=()=>{const m=mark();if(road?.mark===m)return drawRoad();
- const me=++job,g=roadmap(D.map((c,i)=>i).filter(i=>known[id(D[i])]));road={mark:m,list:[],now:g.next().value,done:false};drawRoad();
+ const me=++job,g=roadmap(D.map((c,i)=>i).filter(i=>known[id(D[i])]),par==='even'?FREQ.map((w,i)=>odd(D[i])?0:w):FREQ);road={mark:m,list:[],now:g.next().value,done:false};drawRoad();
  // work in short slices so that the page stays responsive
  const go=()=>{if(me!==job)return;const end=performance.now()+40;let x;do{x=g.next();if(x.done)road.done=true;else road.list.push(x.value)}while(!road.done&&performance.now()<end);
   if(road.done)drawRoad();else setTimeout(go)};setTimeout(go)};
@@ -203,6 +228,28 @@ const combos=list=>{const n=D.filter(c=>known[id(c)]).length,g={};for(const x of
  `<p>${tr('combointro')}</p>`)
  +Object.keys(g).map(q=>`<h2>${tr('comboh',{n:q})}<span>${tr('cases',{n:g[q].length})}</span></h2>${g[q].sort((a,b)=>k*(a.w.cost-b.w.cost)).map(comboCard).join('')}`).join('')
  +(n&&miss?`<p>${tr('lost',{n:miss})}</p>`:'')};
+// Practice: 0 setup shown, 1 looking for the case, 2 doing the algorithm, 3 result
+let times=read('ep-times',{}),q=null,raf=0;
+const sec=x=>(x/1000).toLocaleString(LANGS[lg][0],{minimumFractionDigits:2,maximumFractionDigits:2});
+const mean=(k,j)=>{const a=(times[k]||[]).slice(-5);return a.reduce((s,x)=>s+(j===undefined?x[0]+x[1]:x[j]),0)/a.length};
+const pool=()=>D.map((c,i)=>i).filter(i=>known[id(D[i])]&&fits(D[i]));
+const draw=()=>{const P=pool();if(!P.length){q=null;return}const T=P.map(i=>times[id(D[i])]?.length?mean(id(D[i])):0),done=T.filter(Boolean),m=done.reduce((a,b)=>a+b,0)/done.length;
+ // frequent, slow and untried cases are more likely; the same case does not come twice in a row
+ const w=P.map((i,j)=>P.length>1&&q?.c===i?0:Math.sqrt(FREQ[i])*(T[j]?Math.min(3,Math.max(.4,T[j]/m)):2));
+ let x=Math.random()*w.reduce((a,b)=>a+b,0),j=0;while(j<P.length-1&&(x-=w[j])>=0)j++;if(!w[j])j=w.findIndex(Boolean);q={c:P[j],s:0,set:setup(P[j])}};
+const train=()=>{if(q&&!q.s&&!pool().includes(q.c))q=null;if(!q)draw();cancelAnimationFrame(raf);
+ if(!q)return $('train').innerHTML=`<p>${tr('trnone')}</p>`;const c=D[q.c],k=id(c);
+ const rows=D.filter(x=>times[id(x)]?.length&&fits(x)).sort((a,b)=>mean(id(b))-mean(id(a)));
+ $('train').innerHTML=`<p>${tr('trintro')}</p>`+(q.s===3?`<h2>${sec(q.a+q.b)}</h2><div class="res">${duo(PT[q.c],PB[q.c])}<dl><dt>${tr('look')}</dt><dd>${sec(q.a)}</dd><dt>${tr('exec')}</dt><dd>${sec(q.b)}</dd></dl><div><div class="al">${show(c)}</div><small>${meta(c)}</small></div></div>`
+ :q.s?'<div id="clock" role="timer"></div>':`<h2>${tr('setup')}</h2><p class="setup">${moves(q.set)}</p>`)
+ +`<button id="hit">${tr(['go','rec','stop','next'][q.s])}</button>`+(q.s===3&&!q.off?`<button id="skip">${tr('drop')}</button>`:'')+(q.s?'':`<small>${tr('keys')}</small>`)
+ +(rows.length&&(q.s===0||q.s===3)?`<h2>${tr('times')}<span>${tr('timesn')}</span></h2><div class="tm">${rows.map(x=>`<div>${duo(perm(x[2],0),perm(x[3],1))}<div><b>${sec(mean(id(x)))}</b><small>${sec(mean(id(x),0))} + ${sec(mean(id(x),1))}</small></div></div>`).join('')}</div>`:'');
+ if(q.s===1||q.s===2){const go=()=>{if(!$('clock'))return;$('clock').textContent=sec(performance.now()-q.t);raf=requestAnimationFrame(go)};go()}};
+const hit=()=>{if(!q)return;const now=performance.now(),k=id(D[q.c]);
+ if(q.s===0){q.s=1;q.t=now}else if(q.s===1){q.s=2;q.a=now-q.t}else if(q.s===2){q.s=3;q.b=now-q.t-q.a;times[k]=[...(times[k]||[]),[Math.round(q.a),Math.round(q.b)]].slice(-20);keep('ep-times',times)}else draw();
+ train();$('hit')?.focus({preventScroll:true})};
+$('train').addEventListener('click',e=>{if(e.target.id==='hit')hit();else if(e.target.id==='skip'){const k=id(D[q.c]);times[k].pop();if(!times[k].length)delete times[k];keep('ep-times',times);q.off=1;train()}});
+for(const ev of['keydown','keyup'])addEventListener(ev,e=>{if(e.code!=='Space'||f!=='train'||!q||e.target.closest('select,input,a,nav,#skip'))return;e.preventDefault();if(ev==='keydown'&&!e.repeat)hit()});
 const order=()=>{const k=o==='short'?-1:1;if(o!=='std')$('flat').append(...[...D].sort((a,b)=>{const x=len(a),y=len(b);return k*(y[0]-x[0]||y[1]-x[1])}).map(c=>$(id(c))));
  else for(const s of document.querySelectorAll('section[data-g]'))s.querySelector('.list').append(...G[s.dataset.g].map(x=>$(id(x.c))));
  $('flat').hidden=o==='std';for(const b of $('order').children)b.setAttribute('aria-pressed',b.dataset.o===o)};

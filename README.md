@@ -7,6 +7,7 @@ A tracker for all 99 edge permutation (EP) algorithms of the Square-1 puzzle.
 - **Track.** Tick the algorithms you know. A 10 × 10 map shows what is left.
 - **My combos.** Solves the cases you have not learned yet by chaining algorithms you already know.
 - **Optimal learning.** Ranks what to learn next, starting from your own ticks.
+- **Practice.** Gives you a setup for a random case you know and times recognition and execution separately.
 - Filter by parity, sort by length, 9 languages, light and dark theme.
 
 It is one static HTML page. Ticks stay in your browser and are not sent anywhere.
@@ -68,22 +69,32 @@ This is a breadth-first search, so the number of algorithms is the smallest poss
 
 For a set of known algorithms `K`, the page scores all 99 cases with three numbers, compared in this order:
 
-1. cases that cannot be solved at all
-2. algorithms needed, summed over all cases
-3. moves needed, summed over all cases
+1. how often a case comes up that cannot be solved at all
+2. algorithms needed per solve
+3. moves needed per solve
+
+Each case is weighted by how often it comes up. A layer picture that looks different after every quarter turn stands for 4 of the 24 edge orders, a symmetric one for 2 or 1. The weight of a case is the product for its two layers, so it runs from 1 to 16 out of 576.
+
+If you fix parity during cubeshape (CSP), choose "No parity": the 50 parity cases get weight 0, and the plan covers the other 49.
 
 It tries adding every unknown algorithm to `K`, keeps the one with the best score, treats it as learned and repeats.
 
-This is a greedy method. Each step is the best single step, but the whole order is not guaranteed to be the best possible. Every case has the same weight, although symmetric cases come up less often in real solves.
+This is a greedy method. Each step is the best single step, but the whole order is not guaranteed to be the best possible.
 
 For comparison, the smallest set that solves every case in at most two algorithms has **6** algorithms. An exhaustive search found none with 5 or fewer. That search is not part of this repository.
+
+### Practice
+
+The setup for a case is the reverse of a two-algorithm solution that does not use the case's own algorithm, so the moves do not give the case away. A random turn of each layer is added at the end.
+
+Cases are drawn at random. Frequent, slow and untried ones have a higher chance. Times stay in your browser.
 
 ## Development
 
 No dependencies, only Node.js:
 
 ```bash
-node src/build.js
+node src/build.js && node src/test.js
 ```
 
 | File | Purpose |
@@ -92,6 +103,7 @@ node src/build.js
 | `src/template.html` | layout and logic |
 | `src/lang.js` | texts in 9 languages |
 | `src/build.js` | checks everything and writes `index.html` |
+| `src/test.js` | checks practice setups and the learning plan |
 
 The build runs every algorithm through a Square-1 simulator and fails if one does not solve its case. That is how 19 errors in the source sheet were found and corrected. It also fails if a text is missing in any language.
 
@@ -102,3 +114,5 @@ The build runs every algorithm through a Square-1 simulator and fails if one doe
 The algorithms come from a "Square-1: EP" PDF sheet whose author is not named in it. If it is yours, please open an issue so that you can be credited. The look is inspired by [CubeZone](https://www.cubezone.be/square1step5.html).
 
 Translations other than English could use a check by native speakers. Corrections to `src/lang.js` are welcome.
+
+If the site helps you, you can [buy me a coffee on Ko-fi](https://ko-fi.com/mikhailov_al).

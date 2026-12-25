@@ -27,6 +27,8 @@ function sl(a,l){const w=layer(l,F).join();for(let k=0;k<12;k++)if(rot(a,k).join
 const by={};cs.forEach(c=>by[c.row+','+c.col]=c);
 const swap={'2,7':['2,8',''],'2,8':['2,7',''],'3,0':['4,0','D2'],'4,0':['3,0','D2'],'3,7':['4,7','D'],'4,7':['3,7',''],'7,8':['8,7',''],'8,7':['7,8','']};
 const pre={'2,1':'','3,2':'U D2',"3,4":"U' D'",'3,6':'D','3,8':'D','4,3':'U D','4,6':"D'",'7,1':"U'",'8,1':"U'",'9,3':'U D2','9,5':'D'};
+// a layer turn as -5..6
+const off=x=>{x=((x%12)+12)%12;return x>6?x-12:x};
 const seen=new Set();
 const out=cs.map(c=>{const k=c.row+','+c.col,s=swap[k];const src=s?by[s[0]]:c;
  const tx=src.txt.replace(/- (\d)/g,'-$1');
@@ -52,7 +54,7 @@ const out=cs.map(c=>{const k=c.row+','+c.col,s=swap[k];const src=s?by[s[0]]:c;
  // drop the layer turn after the last slash; the case must still be solved up to layer turns
  const cut=a.slice(0,a.lastIndexOf('/')+1),y=run(layer('U',[T[2],T[1],T[0],T[3]]),layer('D',[...B]),cut);
  if(y.bad||sl(y.T,'U')<0||sl(y.B,'D')<0)throw k+' trimmed case unsolved';
- return [c.row,c.col,T,B,cut,s?1:k in pre?(old||'—'):0]});
+ return [c.row,c.col,T,B,cut,s||k in pre?1:0,[off(sl(y.T,'U')),off(-sl(y.B,'D'))]]});
 if(seen.size!==99)throw 'dupes';
 console.log('checked:',out.length,'corrected:',out.filter(x=>x[5]).length);
 // every text must exist in every language with the same placeholders
@@ -61,4 +63,4 @@ for(const[k,v]of Object.entries(L.text))if(v.length!==L.list.length||v.some(x=>!
 const tpl=fs.readFileSync(path.join(__dirname,'template.html'),'utf8');
 for(const m of tpl.matchAll(/(?:data-[ta]="|\btr\(')(\w+)/g))if(!L.text[m[1]])throw 'no text '+m[1];
 console.log('languages:',L.list.length,'texts:',Object.keys(L.text).length);
-fs.writeFileSync(path.join(__dirname,'../index.html'),fs.readFileSync(path.join(__dirname,'template.html'),'utf8').replace('/*LANGS*/',()=>JSON.stringify(L.list)).replace('/*TEXT*/',()=>JSON.stringify(L.text)).replace('/*DATA*/',out.map(x=>JSON.stringify(x)).join(',\n')));
+fs.writeFileSync(path.join(__dirname,'../index.html'),fs.readFileSync(path.join(__dirname,'template.html'),'utf8').replace('/*LANGS*/',()=>JSON.stringify(L.list)).replace('/*TEXT*/',()=>JSON.stringify(L.text)).replace('/*DATA*/',out.map(([a,b,c,d,e,,f])=>JSON.stringify([a,b,c,d,e,f])).join(',\n')));
