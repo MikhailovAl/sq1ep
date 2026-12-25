@@ -120,7 +120,7 @@ console.log('times checked');
 // the built pages: complete without the script, and the numbers in the answers are right
 const fs = require('fs'), path = require('path');
 const { texts } = require('./bundle.js');
-const file = name => fs.readFileSync(path.join(__dirname, '..', name), 'utf8');
+const file = name => fs.readFileSync(path.join(__dirname, '../docs', name), 'utf8');
 const codes = texts.list.map(([code]) => code);
 codes.forEach((code, i) => {
   const html = file(i ? `${code}/index.html` : 'index.html'), body = html.slice(html.indexOf('<body>'), html.lastIndexOf('<script>'));

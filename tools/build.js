@@ -1,4 +1,4 @@
-// Checks the algorithms and the texts, then writes one page per language, sitemap.xml, llms.txt and the single-file version
+// Checks the algorithms and the texts, then writes the site into docs (one page per language, sitemap.xml, llms.txt) and the single-file version into artifact
 const fs = require('fs'), path = require('path');
 const { bundle, texts, corrected, rejected, count, algs, SRC } = require('./bundle.js');
 console.log('checked:', count, 'corrected:', corrected, 'algorithms:', algs);
@@ -17,6 +17,7 @@ for (const [, key] of (page + script).matchAll(/(?:data-[ta]="|\btr\(')(\w+)/g))
 console.log('languages:', texts.list.length, 'texts:', Object.keys(texts.text).length);
 
 const SITE = 'https://mikhailoval.github.io/sq1ep/', ROOT = path.join(__dirname, '..');
+const DOCS = path.join(ROOT, 'docs'); // the folder GitHub Pages serves, so its paths are the addresses of the site
 const LANGS = texts.list.map(([code]) => code);
 const address = i => i ? `${SITE}${LANGS[i]}/` : SITE;
 const escape = x => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -120,25 +121,25 @@ const staticPage = i => {
     .replace('/*SCRIPT*/', () => `{\n${bundle('ui/app.js', i)}\n}`);
 };
 
-const write = (file, content) => {
-  fs.mkdirSync(path.dirname(path.join(ROOT, file)), { recursive: true });
-  fs.writeFileSync(path.join(ROOT, file), content);
+const write = (file, content, dir = DOCS) => {
+  fs.mkdirSync(path.dirname(path.join(dir, file)), { recursive: true });
+  fs.writeFileSync(path.join(dir, file), content);
 };
 LANGS.forEach((code, i) => {
-  if (!fs.existsSync(path.join(ROOT, `preview/${code}.png`))) console.warn(`no preview/${code}.png, run tools/preview.js`);
+  if (!fs.existsSync(path.join(DOCS, `preview/${code}.png`))) console.warn(`no docs/preview/${code}.png, run tools/preview.js`);
   write(i ? `${code}/index.html` : 'index.html', staticPage(i));
 });
 
 const { CASES, LISTS, caseName, defsHtml } = partsOf(0);
 
 // One file that works on its own, with all languages inside. Not part of the site.
-const icon = fs.readFileSync(path.join(ROOT, 'preview/icon.svg'), 'utf8').trim();
+const icon = fs.readFileSync(path.join(DOCS, 'preview/icon.svg'), 'utf8').trim();
 write('artifact/index.html', page.replace('/*CODE*/', 'en').replace('/*DEFS*/', defsHtml).replace('/*HEAD*/', () => `<title>Square-1 EP</title>
 <meta name="description" content="${escape(texts.preview.desc[0])}">
 <meta name="claude:search" content="Square-1 edge permutation (EP) algorithm tracker: 99 cases with diagrams and algorithms. Mark cases as learning or known on a 10 by 10 map, practice with a timer, solve cases by combining known algorithms, and see what to learn next.">
 <link rel="icon" href="data:image/svg+xml,${encodeURIComponent(icon)}">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700;800&display=swap">`)
-  .replace('/*STYLE*/', () => style.trim()).replace('/*SCRIPT*/', () => `{\n${script}\n}`));
+  .replace('/*STYLE*/', () => style.trim()).replace('/*SCRIPT*/', () => `{\n${script}\n}`), ROOT);
 
 const alternates = LANGS.map((x, n) => [x, address(n)]).concat([['x-default', SITE]])
   .map(([x, url]) => `<xhtml:link rel="alternate" hreflang="${x}" href="${url}"/>`).join('');

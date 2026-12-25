@@ -1,12 +1,12 @@
-// Draws the pictures that messengers show for a link: preview/<language>.png, and the icon preview/icon.png. Needs Chrome or Chromium; CHROME=path if it is elsewhere.
-// Also the pictures of the repository: the card for a link to it, preview/github.png, and the README screenshots in preview/readme.
+// Draws the pictures that messengers show for a link: docs/preview/<language>.png, and the icon docs/preview/icon.png. Needs Chrome or Chromium; CHROME=path if it is elsewhere.
+// Also the pictures of the repository: the card for a link to it, docs/preview/github.png, and the README screenshots in docs/preview/readme.
 // Run it after tools/build.js when the texts or the design have changed; the pictures are kept in the repository.
 const fs = require('fs'), os = require('os'), path = require('path');
 const { promisify } = require('util');
 const execFile = promisify(require('child_process').execFile);
 const { bundle, texts } = require('./bundle.js');
 const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-const OUT = path.join(__dirname, '../preview');
+const OUT = path.join(__dirname, '../docs/preview');
 
 const { CASES, layerPicture, defsHtml } = new Function(bundle('ui/static.js', 0) + ';return{CASES,layerPicture,defsHtml}')();
 const FONT = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@500;800&display=block">';

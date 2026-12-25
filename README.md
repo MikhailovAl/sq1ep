@@ -6,14 +6,14 @@ A free tracker and trainer for all 99 edge permutation (EP) algorithms of the Sq
 
 [English](https://mikhailoval.github.io/sq1ep/?lang=en) · [中文](https://mikhailoval.github.io/sq1ep/zh/) · [Deutsch](https://mikhailoval.github.io/sq1ep/de/) · [Español](https://mikhailoval.github.io/sq1ep/es/) · [Français](https://mikhailoval.github.io/sq1ep/fr/) · [Português](https://mikhailoval.github.io/sq1ep/pt/) · [Polski](https://mikhailoval.github.io/sq1ep/pl/) · [Русский](https://mikhailoval.github.io/sq1ep/ru/) · [Українська](https://mikhailoval.github.io/sq1ep/uk/)
 
-<a href="https://mikhailoval.github.io/sq1ep/"><img src="preview/readme/page.png" width="100%" alt="The start page: 30 of 99 algorithms known, and a 10 by 10 map of the cases"></a>
+<a href="https://mikhailoval.github.io/sq1ep/"><img src="docs/preview/readme/page.png" width="100%" alt="The start page: 30 of 99 algorithms known, and a 10 by 10 map of the cases"></a>
 
 ## What it does
 
 <table>
 <tr><th width="33%">My combos</th><th width="33%">Optimal learning</th><th width="33%">Practice</th></tr>
 <tr><td width="33%" valign="top">Solves cases you have not learned yet with algorithms you already know</td><td width="33%" valign="top">Ranks what to learn next, starting from your own ticks</td><td width="33%" valign="top">Sets up a random case and times you. Start with Space, stop with any key</td></tr>
-<tr><td width="33%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="preview/readme/combos-dark.png"><img src="preview/readme/combos-light.png" width="100%" alt="A case solved with two known algorithms"></picture></td><td width="33%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="preview/readme/learn-dark.png"><img src="preview/readme/learn-light.png" width="100%" alt="A numbered list of algorithms to learn next"></picture></td><td width="33%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="preview/readme/practice-dark.png"><img src="preview/readme/practice-light.png" width="100%" alt="A setup, and the Start button of the timer"></picture></td></tr>
+<tr><td width="33%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/preview/readme/combos-dark.png"><img src="docs/preview/readme/combos-light.png" width="100%" alt="A case solved with two known algorithms"></picture></td><td width="33%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/preview/readme/learn-dark.png"><img src="docs/preview/readme/learn-light.png" width="100%" alt="A numbered list of algorithms to learn next"></picture></td><td width="33%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/preview/readme/practice-dark.png"><img src="docs/preview/readme/practice-light.png" width="100%" alt="A setup, and the Start button of the timer"></picture></td></tr>
 </table>
 
 - **Track.** One click on a case means you are learning it, the second one that you know it. The map shows both.
@@ -95,12 +95,13 @@ node tools/build.js && node tools/test.js
 | `src/ui/` | the page: `app.js` ties it together, one file per tab, `pictures.js` draws the diagrams, `store.js` keeps the ticks, `settings.js` is the settings menu, `share.js` makes the picture |
 | `src/data/` | `cases.json` is what was read from Sarah Strong's sheet, `more-algs.json` has the algorithms of the other lists, `texts.js` has the texts in 9 languages |
 | `src/page.html`, `src/style.css` | markup and styles |
-| `tools/build.js` | checks everything and writes one page per language, `sitemap.xml`, `llms.txt` and `artifact/index.html`, a single file that works on its own |
+| `tools/build.js` | checks everything and writes the site into `docs/` (one page per language, `sitemap.xml`, `llms.txt`) and `artifact/index.html`, a single file that works on its own |
 | `tools/verify.js`, `tools/simulator.js` | check the algorithms on a simulated Square-1 |
 | `tools/bundle.js` | joins the modules into one script |
-| `tools/preview.js` | draws `preview/`: the pictures messengers show for a link, the card of this repository and the screenshots above (needs Chrome) |
-| `index.html`, `<language>/index.html` | generated pages with all texts and cases in the HTML; the root address leads to the visitor's language |
-| `fonts/` | [Golos Text](https://github.com/googlefonts/golos-text), SIL Open Font License |
+| `tools/preview.js` | draws `docs/preview/`: the pictures messengers show for a link, the card of this repository and the screenshots above (needs Chrome) |
+| `docs/` | the site as GitHub Pages serves it: a file here has the same path in its address |
+| `docs/index.html`, `docs/<language>/index.html` | generated pages with all texts and cases in the HTML; the root address leads to the visitor's language |
+| `docs/fonts/` | [Golos Text](https://github.com/googlefonts/golos-text), SIL Open Font License |
 | `tools/test.js` | checks the practice setups, the learning plan, the notations and the built pages |
 
 The build runs every algorithm through a Square-1 simulator and fails if one does not solve its case. That is how 19 cells of the source sheet that needed a change were found. It also fails if a text is missing in any language.
