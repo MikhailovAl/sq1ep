@@ -66,7 +66,10 @@ a.cof{display:inline-block;background:#111;color:#fff;font-weight:500;text-decor
 #hit{font:700 20px "Golos Text",system-ui,sans-serif;min-height:72px;width:min(100%,420px);border:0;border-radius:8px;background:var(--blue);color:var(--bg);cursor:pointer;touch-action:manipulation}
 #skip{font:500 16px "Golos Text",system-ui,sans-serif;min-height:44px;padding:0 14px;margin:8px 8px 0 0;border:1px solid var(--line);border-radius:6px;background:none;color:inherit;cursor:pointer}
 .res{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:0 0 20px}.res dl{grid-template-columns:auto auto;gap:2px 14px}.res dd{font-variant-numeric:tabular-nums}
-.tm{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0 28px}.tm>div{display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);padding:10px 0}.tm svg{width:44px;height:44px}.tm b{font-size:20px;font-variant-numeric:tabular-nums}
+.tm{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0 28px}.tm>*{display:flex;gap:12px;align-items:center;border:0;border-top:1px solid var(--line);padding:10px 0;min-height:70px;background:none;color:inherit;font:inherit;text-align:left}.tm>button{cursor:pointer}.tm>button:hover{background:var(--done)}
+.tm>.del{flex-wrap:wrap;gap:8px;font-size:14px}.tm>.del span{flex:1 0 100%}
+.sm{font:500 15px "Golos Text",system-ui,sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:none;color:inherit;cursor:pointer}.sm.red{background:#c8102e;border-color:#c8102e;color:#fff}
+.clr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:14px}.clr p{margin:0;flex:1 0 100%}.tm svg{width:44px;height:44px}.tm b{font-size:20px;font-variant-numeric:tabular-nums}
 #redo{font:500 16px "Golos Text",system-ui,sans-serif;min-height:44px;padding:0 16px;margin-top:16px;border:0;border-radius:6px;background:var(--blue);color:var(--bg);cursor:pointer}
 .co{border-top:1px solid var(--line);padding:16px 0}
 .co ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px 28px}
@@ -150,7 +153,7 @@ const paint=()=>{let n=0;for(const c of D){const i=id(c),on=!!known[i];n+=on;$('
  const b=$('tabs').querySelectorAll('b');const P=D.filter(fits),pn=P.filter(c=>known[id(c)]).length;const W=ways();[P.length,P.length-pn,pn,W.length].forEach((x,i)=>b[i].textContent=x);if(f==='combo')combos(W);ticks();
  for(const s of document.querySelectorAll('section[data-g]')){const a=G[s.dataset.g];s.querySelector('h2 span').textContent=a.filter(x=>known[id(x.c)]).length+' / '+a.length}};
 // filters apply when a tab is picked: a ticked row stays put, so a stray click can be undone
-const filter=()=>{picked();let any=0;const own=f==='combo'||f==='learn'||f==='train';$('train').hidden=f!=='train';if(f==='train')train();else{cancelAnimationFrame(raf);if(q?.s)q=null}$('combo').hidden=f!=='combo';$('learn').hidden=f!=='learn';if(f==='combo')combos(ways());if(f==='learn')learn();for(const s of document.querySelectorAll('section[data-g]')){let v=0;for(const{c}of G[s.dataset.g]){const on=!!known[id(c)],show=!own&&fits(c)&&(f==='all'||(f==='known')===on);$(id(c)).hidden=!show;v+=show}s.hidden=!v||o!=='std';any+=v}
+const filter=()=>{picked();let any=0;const own=f==='combo'||f==='learn'||f==='train';$('train').hidden=f!=='train';if(f==='train')train();else{cancelAnimationFrame(raf);gone='';tall=0;if(q?.s)q=null}$('combo').hidden=f!=='combo';$('learn').hidden=f!=='learn';if(f==='combo')combos(ways());if(f==='learn')learn();for(const s of document.querySelectorAll('section[data-g]')){let v=0;for(const{c}of G[s.dataset.g]){const on=!!known[id(c)],show=!own&&fits(c)&&(f==='all'||(f==='known')===on);$(id(c)).hidden=!show;v+=show}s.hidden=!v||o!=='std';any+=v}
  $('none').hidden=!!any||own;$('none').textContent=tr(f==='known'?'empty':'done');
  for(const b of $('par').children)b.setAttribute('aria-pressed',b.dataset.p===par);
  for(const b of $('tabs').children){b.setAttribute('aria-pressed',b.dataset.f===f);if(b.dataset.f===f)$('tabs').scrollLeft=b.offsetLeft-$('tabs').offsetLeft-60}};
@@ -235,7 +238,11 @@ const combos=list=>{const n=D.filter(c=>known[id(c)]).length,g={};for(const x of
  +Object.keys(g).map(q=>`<h2>${tr('comboh',{n:q})}<span>${tr('cases',{n:g[q].length})}</span></h2>${g[q].sort((a,b)=>k*(a.w.cost-b.w.cost)).map(comboCard).join('')}`).join('')
  +(n&&miss?`<p>${tr('lost',{n:miss})}</p>`:'')};
 // Practice: 0 setup shown, 1 looking for the case, 2 doing the algorithm, 3 result
-let times=read('ep-times',{}),q=null,raf=0;
+let times=read('ep-times',{}),q=null,raf=0,gone=''; // gone: whose times are about to be deleted, a case id or 'all'
+// the tab never gets shorter while practicing, so the bands below it stay still
+let tall=0;
+const level=fresh=>{const e=$('train');if(fresh)tall=0;e.style.minHeight='';tall=Math.max(tall,e.offsetHeight);e.style.minHeight=tall+'px'};
+addEventListener('resize',()=>{if(f==='train'&&q&&(!q.s||q.s===3))level(true)});
 const sec=x=>(x/1000).toLocaleString(LANGS[lg][0],{minimumFractionDigits:2,maximumFractionDigits:2});
 const mean=(k,j)=>{const a=(times[k]||[]).slice(-5);return a.reduce((s,x)=>s+(j===undefined?x[0]+x[1]:x[j]),0)/a.length};
 const pool=()=>D.map((c,i)=>i).filter(i=>known[id(D[i])]&&fits(D[i]));
@@ -248,14 +255,24 @@ const train=()=>{if(q&&!q.s&&!pool().includes(q.c))q=null;if(!q)draw();cancelAni
  const rows=D.filter(x=>times[id(x)]?.length&&fits(x)).sort((a,b)=>mean(id(b))-mean(id(a)));
  $('train').innerHTML=`<p>${tr('trintro')}</p>`+(q.s===3?`<h2>${sec(q.a+q.b)}</h2><div class="res">${duo(PT[q.c],PB[q.c])}<dl><dt>${tr('look')}</dt><dd>${sec(q.a)}</dd><dt>${tr('exec')}</dt><dd>${sec(q.b)}</dd></dl><div><div class="al">${show(c)}</div><small>${meta(c)}</small></div></div>`
  :q.s?'<div id="clock" role="timer"></div>':`<h2>${tr('setup')}</h2><p class="setup">${moves(q.set)}</p>`)
- +`<button id="hit">${tr(['go','rec','stop','next'][q.s])}</button>`+(q.s===3&&!q.off?`<button id="skip">${tr('drop')}</button>`:'')+(q.s?'':`<small>${tr('keys')}</small>`)
- +(rows.length&&(q.s===0||q.s===3)?`<h2>${tr('times')}<span>${tr('timesn')}</span></h2><div class="tm">${rows.map(x=>`<div>${duo(perm(x[2],0),perm(x[3],1))}<div><b>${sec(mean(id(x)))}</b><small>${sec(mean(id(x),0))} + ${sec(mean(id(x),1))}</small></div></div>`).join('')}</div>`:'');
+ +`<button id="hit">${tr(['go','rec','stop','next'][q.s])}</button>`+(q.s===3&&!q.off?`<button id="skip">${tr('drop')}</button>`:'')+(q.s===3?'':`<small>${tr(q.s?'anykey':'keys')}</small>`)
+ +(rows.length&&(q.s===0||q.s===3)?`<h2>${tr('times')}<span>${tr('timesn')}</span></h2><div class="tm">${rows.map(x=>gone===id(x)?`<div class="del"><span>${tr('delone',{n:times[id(x)].length})}</span><button class="sm red" data-d="${id(x)}">${tr('del')}</button><button class="sm" data-d="">${tr('no')}</button></div>`
+ :`<button data-g="${id(x)}">${duo(perm(x[2],0),perm(x[3],1))}<div><b>${sec(mean(id(x)))}</b><small>${sec(mean(id(x),0))} + ${sec(mean(id(x),1))}</small></div></button>`).join('')}</div><div class="clr">${gone==='all'?`<p>${tr('delall')}</p><button class="sm red" data-d="all">${tr('del')}</button><button class="sm" data-d="">${tr('no')}</button>`:`<button class="sm" data-g="all">${tr('clear')}</button>`}</div>`:'');
+ level();
  if(q.s===1||q.s===2){const go=()=>{if(!$('clock'))return;$('clock').textContent=sec(performance.now()-q.t);raf=requestAnimationFrame(go)};go()}};
-const hit=()=>{if(!q)return;const now=performance.now(),k=id(D[q.c]);
+const hit=()=>{if(!q)return;gone='';const now=performance.now(),k=id(D[q.c]);
  if(q.s===0){q.s=1;q.t=now}else if(q.s===1){q.s=2;q.a=now-q.t}else if(q.s===2){q.s=3;q.b=now-q.t-q.a;times[k]=[...(times[k]||[]),[Math.round(q.a),Math.round(q.b)]].slice(-20);keep('ep-times',times)}else draw();
  train();$('hit')?.focus({preventScroll:true})};
-$('train').addEventListener('click',e=>{if(e.target.id==='hit')hit();else if(e.target.id==='skip'){const k=id(D[q.c]);times[k].pop();if(!times[k].length)delete times[k];keep('ep-times',times);q.off=1;train()}});
-for(const ev of['keydown','keyup'])addEventListener(ev,e=>{if(e.code!=='Space'||f!=='train'||!q||e.target.closest('select,input,a,nav,#skip'))return;e.preventDefault();if(ev==='keydown'&&!e.repeat)hit()});
+$('train').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if('g'in b.dataset||'d'in b.dataset){const v=b.dataset.d,back=gone;if(v){if(v==='all')times={};else delete times[v];keep('ep-times',times);if(q?.s===3&&(v==='all'||v===id(D[q.c])))q.off=1}
+  gone=b.dataset.g||'';train();if(v)level(true);(gone?$('train').querySelector('[data-d=""]'):$('train').querySelector(`[data-g="${back}"]`)||$('hit'))?.focus({preventScroll:true});return}
+ if(e.target.id==='hit')hit();else if(e.target.id==='skip'){const k=id(D[q.c]);times[k].pop();if(!times[k].length)delete times[k];keep('ep-times',times);q.off=1;train()}});
+// Space starts and goes on; while the clock runs any key counts. Keys within 250 ms are one slap of the hands.
+let last=0;
+addEventListener('keydown',e=>{if(f!=='train'||!q||e.metaKey||e.ctrlKey||e.altKey)return;const run=q.s===1||q.s===2;
+ if(!run&&(e.code!=='Space'||e.target.closest?.('select,input,a,nav,footer,button:not(#hit)')))return;e.preventDefault();if(e.repeat||e.timeStamp-last<250)return;last=e.timeStamp;hit()});
+// a button would also fire on the release of Space
+addEventListener('keyup',e=>{if(e.code==='Space'&&e.target.id==='hit')e.preventDefault()});
 // the button names what is switched on, so an active filter is never hidden
 const picked=()=>{const a=[par&&tr(par==='odd'?'parity':'even'),o!=='std'&&tr(o)].filter(Boolean);$('picked').textContent=a.join(', ')||tr('filters');$('filt').classList.toggle('on',!!a.length);$('filt').firstElementChild.setAttribute('aria-label',[tr('filters'),...a].join(', '))};
 addEventListener('click',e=>{if(!$('filt').contains(e.target))$('filt').open=false});
@@ -278,7 +295,7 @@ $('reset').addEventListener('click',()=>{ask(true);$('no').focus()});
 $('no').addEventListener('click',()=>{ask(false);$('reset').focus()});
 $('yes').addEventListener('click',()=>{for(const k in known)pend[k]=false;known={};keep('ep-known',known);keep('ep-pend',pend);ask(false);paint();filter();flush()});
 const pad=new ResizeObserver(()=>document.documentElement.style.scrollPaddingTop=document.querySelector('nav').offsetHeight+4+'px');pad.observe(document.querySelector('nav'));
-const speak=()=>{texts();ask(false);$('ten').innerHTML=D.filter(c=>c[0]===2).map(c=>pic(cycles(c[2],0),0)).join('');say(said);order();paint();filter()};
+const speak=()=>{tall=0;texts();ask(false);$('ten').innerHTML=D.filter(c=>c[0]===2).map(c=>pic(cycles(c[2],0),0)).join('');say(said);order();paint();filter()};
 $('lang').addEventListener('change',e=>{lg=+e.target.value;try{localStorage.setItem('ep-lang',LANGS[lg][0])}catch{}speak()});
 speak();
 (async()=>{try{const db=await window.claude?.use('db'),user=db&&await window.claude.use('user'),me=user&&await user.id();
