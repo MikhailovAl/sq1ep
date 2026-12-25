@@ -49,57 +49,108 @@ The settings also have a short notation. Only whole moves are replaced, all othe
 
 The move `M` has nothing to do with the `M` in the label.
 
-## The math
+## The math under the hood
 
-### Why 99 cases
+Six old ideas do all the work:
 
-Write what is wrong with one layer as a permutation `p` of its 4 edges: the edge at position `i` has to go to `p(i)`. There are 4! = 24 of them.
+| Idea | Who | What it does here |
+|---|---|---|
+| Counting up to symmetry | Augustin-Louis Cauchy 1845, Georg Frobenius 1887, William Burnside 1897 | there are exactly 99 cases |
+| Orbits | Joseph-Louis Lagrange 1770–71 | how often each case comes up |
+| The sign of a permutation | Gabriel Cramer 1750, Cauchy 1815 | parity: 50 cases with it, 49 without |
+| Breadth-first search | Konrad Zuse 1945, Edward F. Moore 1959 | My combos |
+| Shortest paths | Alfonso Shimbel 1955, Lester Ford 1956, Richard Bellman 1958 | the quickest way to solve each case |
+| Expected value | Christiaan Huygens 1657, after Blaise Pascal and Pierre de Fermat 1654 | the average that Optimal learning brings down |
 
-Turning the whole layer by a quarter, `r`, changes `p` into `r p r⁻¹`. To the solver this is the same case seen from another side. Burnside's lemma counts the cases that remain different, by averaging how many permutations each of the 4 turns leaves unchanged:
+### Why 99 cases: Cauchy, Frobenius, Burnside
 
-```
-(24 + 4 + 8 + 4) / 4 = 10
-```
+Write what is wrong with one layer as a permutation $p$ of its 4 edges: the edge at position $i$ has to go to $p(i)$. There are $4! = 24$ of them.
 
-A case is a pair of layers, so there are 10 × 10 pairs, minus the solved one: **99**.
+Turning the whole layer by a quarter, $r$, changes $p$ into $r\,p\,r^{-1}$. To the solver this is the same case seen from another side. The number of cases that remain different is the average number of permutations that a turn leaves unchanged:
 
-### My combos
-
-An algorithm is a fixed pair of permutations, one per layer. Applied to a case it was not made for, it produces another case.
-
-Before an algorithm each layer can be turned 4 ways, which gives 4 × 4 = 16 starting positions. The page builds one table of results:
-
-```
-next[case][turn][algorithm]      99 × 16 × 99 = 156,816 entries
-```
-
-Then it works backwards from the solved state:
-
-1. A case whose algorithm you know takes 1 algorithm.
-2. A case takes `n` algorithms if one known algorithm turns it into a case that takes `n − 1`, and no shorter way exists.
-3. Among the ways with the same number of algorithms, the one with the fewest moves is kept:
-
-```
-moves(case) = min over turn, algorithm of  length(algorithm) + moves(next[case][turn][algorithm])
+```math
+\frac{1}{|G|}\sum_{g \in G} |X^g| = \frac{24 + 4 + 8 + 4}{4} = 10
 ```
 
-4. Stop when a pass adds nothing. Cases still without a route cannot be reached with your algorithms. For example, algorithms without parity can never solve a case with parity.
+A case is a pair of layers, so there are $10 \times 10 - 1 = 99$ of them without the solved one.
+
+The formula is known as Burnside's lemma, but Cauchy and Frobenius had it first. Peter Neumann wrote a paper about that in 1979, called "A lemma that is not Burnside's".
+
+### How often a case comes up: Lagrange
+
+A layer picture that looks different after every quarter turn stands for 4 of the 24 permutations, a symmetric one for 2 or 1:
+
+```math
+|\mathrm{Orb}(p)| = \frac{|G|}{|\mathrm{Stab}(p)|} = \frac{4}{|\mathrm{Stab}(p)|}
+\qquad
+w(\mathrm{case}) = |\mathrm{Orb}(\mathrm{top})| \cdot |\mathrm{Orb}(\mathrm{bottom})|
+```
+
+The weight $w$ runs from 1 to 16, out of $24 \times 24 = 576$.
+
+### Parity: Cramer, Cauchy
+
+A permutation is even or odd, depending on the number of swaps it is made of. Signs multiply:
+
+```math
+\mathrm{sgn}(p\,q) = \mathrm{sgn}(p)\,\mathrm{sgn}(q)
+\qquad
+\mathrm{parity\ case} \iff \mathrm{sgn}(\mathrm{top}) \cdot \mathrm{sgn}(\mathrm{bottom}) = -1
+```
+
+So algorithms without parity never solve a case with parity, however many you chain: a product of $+1$ stays $+1$. Of the 99 cases 50 have parity, and they make up exactly half of the weight, 288 of 576.
+
+### My combos: Zuse, Moore
+
+An algorithm is a fixed pair of permutations, one per layer. Applied to a case it was not made for, it produces another case. Before an algorithm each layer can be turned 4 ways, which gives $4 \times 4 = 16$ starting positions. The page builds one table of results, $99 \times 16 \times 99 = 156{,}816$ entries:
+
+```math
+\mathrm{next}(\mathrm{case}, \mathrm{turn}, \mathrm{algorithm})
+```
+
+Then it works backwards from the solved state. $K$ is the set of algorithms you know, $n(c)$ the number of algorithms that case $c$ takes:
+
+```math
+n(c) = \begin{cases} 1 & c \in K \\ 1 + \min\limits_{t,\; a \in K} n(\mathrm{next}(c, t, a)) & \mathrm{otherwise} \end{cases}
+```
+
+Among the ways with the same number of algorithms, the one with the fewest moves is kept. The search stops when a pass adds nothing: the cases still without a route cannot be reached with your algorithms.
 
 This is a breadth-first search, so the number of algorithms is the smallest possible, and so is the number of moves for that number of algorithms. Layer turns between two algorithms are not counted.
 
-### Optimal learning
+Zuse described the search in 1945 in a thesis that was published only in 1972. Moore found it again and used it to get out of a maze.
 
-The goal is the lowest average EP time with as few new algorithms as possible. All times are counted in moves:
+### Optimal learning: Shimbel, Ford, Bellman, Huygens
 
+The goal is the lowest average EP time with as few new algorithms as possible. All times are counted in moves. $T(c)$ is the quickest way to solve case $c$, $\ell(a)$ the length of algorithm $a$, $R(c)$ the time to recognise the case:
+
+```math
+T(c) = \min \begin{cases} R(c) + \ell(c) & c \in K \\ \min\limits_{t,\; a \in K} \left( \ell(a) + 4 + T(\mathrm{next}(c, t, a)) \right) \end{cases}
 ```
-time(case) = the smaller of
-    recognise(case) + length(own algorithm)                 if you know it
-    length(algorithm) + 4 + time(case that it leaves)       over all known algorithms and layer turns
+
+The 4 is the break between two algorithms: stop, look again, turn the layers. This is a shortest path problem. The page solves it by improving the times until nothing changes, as in the Bellman–Ford method.
+
+What gets compared is the expected time of a random EP:
+
+```math
+E[T] = \frac{1}{576} \sum_{c} w(c)\,T(c)
 ```
 
-The 4 is the break between two algorithms: stop, look again, turn the layers.
+The page tries adding every unknown algorithm, keeps the one that saves the most, treats it as learned and repeats:
 
-Recognition is counted per layer and added up, so it runs from 0 to 8:
+```math
+a^{*} = \arg\min_{a \notin K} E[T_{K \cup \{a\}}]
+```
+
+While some cases cannot be solved at all, making them solvable comes first. The algorithms that together give 80% of the possible saving are shown at once, the rest are folded. If you fix parity during cubeshape (CSP), choose "No parity": the 50 parity cases get weight 0, and the plan covers the other 49.
+
+This is a greedy method. Each step is the best single step, but the whole order is not guaranteed to be the best possible. George Nemhauser, Laurence Wolsey and Marshall Fisher proved in 1978 that for one class of problems (submodular ones) such a choice reaches at least $1 - 1/e \approx 63\%$ of the best result. It has not been checked whether this problem belongs to that class, so no such promise is made here.
+
+For comparison, the smallest set that solves every case in at most two algorithms has **6** algorithms. An exhaustive search found none with 5 or fewer. That search is not part of this repository. It is a relative of set covering, one of the 21 problems that Richard Karp proved NP-complete in 1972: no fast method is known for the general case, but 99 cases are few enough to check.
+
+#### Recognition
+
+It is counted per layer and added up, so $R$ runs from 0 to 8:
 
 | Layer | Cost | Why |
 |---|---|---|
@@ -111,21 +162,21 @@ Recognition is counted per layer and added up, so it runs from 0 to 8:
 
 The order comes from these guides, the numbers and the break are estimates. No measured recognition times per case were found.
 
-Each case is weighted by how often it comes up. A layer picture that looks different after every quarter turn stands for 4 of the 24 edge orders, a symmetric one for 2 or 1. The weight of a case is the product for its two layers, so it runs from 1 to 16 out of 576.
-
-If you fix parity during cubeshape (CSP), choose "No parity": the 50 parity cases get weight 0, and the plan covers the other 49.
-
-The page tries adding every unknown algorithm to the ones you know, keeps the one that saves the most time, treats it as learned and repeats. While some cases cannot be solved at all, making them solvable comes first. The algorithms that together give 80% of the possible saving are shown at once, the rest are folded.
-
-This is a greedy method. Each step is the best single step, but the whole order is not guaranteed to be the best possible.
-
-For comparison, the smallest set that solves every case in at most two algorithms has **6** algorithms. An exhaustive search found none with 5 or fewer. That search is not part of this repository.
-
 ### Practice
 
 The setup for a case is the reverse of a two-algorithm solution that does not use the case's own algorithm, so the moves do not give the case away. A random turn of each layer is added at the end.
 
 Cases are drawn at random. Frequent, slow and untried ones have a higher chance. Times stay in your browser.
+
+### Where the names and dates come from
+
+- [Burnside's lemma](https://en.wikipedia.org/wiki/Burnside%27s_lemma) and [Cauchy–Frobenius lemma](https://mathworld.wolfram.com/Cauchy-FrobeniusLemma.html)
+- [Lagrange](https://ncatlab.org/nlab/show/Joseph-Louis+Lagrange), whose memoir of 1770–71 is the origin of his theorem on groups
+- [Parity of a permutation](https://en.wikipedia.org/wiki/Parity_of_a_permutation), and [a history of determinants](https://arxiv.org/pdf/1204.4716) for the rule of signs
+- [Breadth-first search](https://en.wikipedia.org/wiki/Breadth-first_search)
+- [On the history of the shortest path problem](https://ems.press/content/book-chapter-files/27360) by Alexander Schrijver
+- [Expected value](https://en.wikipedia.org/wiki/Expected_value)
+- [Nemhauser, Wolsey, Fisher 1978](https://doi.org/10.1007/BF01588971) and [Karp 1972](https://doi.org/10.1007/978-1-4684-2001-2_9)
 
 ## Development
 
