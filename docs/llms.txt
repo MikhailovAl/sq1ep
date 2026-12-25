@@ -1,6 +1,6 @@
-# Square-1 EP
+# Square-1 EP (SQ1 EP algs)
 
-> Track all 99 Square-1 EP algorithms, combine the ones you know, practice, and see what to learn next. Made by a three-time former national record holder in Square-1.
+> All 99 Square-1 EP algs (edge permutation) with diagrams and a trainer. Track, combine, practice. By a three-time former national record holder.
 
 Site: https://mikhailoval.github.io/sq1ep/
 Source code: https://github.com/MikhailovAl/sq1ep
@@ -19,9 +19,17 @@ The last step of the solve: edge permutation. The corners are already in place, 
 
 No. 6 well-chosen algorithms solve every case in at most two steps. More algorithms make the solve shorter.
 
+### Which EP algorithms should I learn first?
+
+Without parity, 5 are enough: Adj/Adj, Opp/Opp, cw U/cw U, ccw U/ccw U and W/Adj (top/bottom). They solve all 49 cases, with at most two algorithms per case.
+
 ### What is parity in EP?
 
 An odd number of edge swaps is left. It happens in half of all solves. If you fix it in cubeshape (CSP), 49 algorithms are enough.
+
+### What do Adj, Opp, U, Z, H, O and W mean?
+
+They name what the edges of one layer do. Adj: two neighbours swap. Opp: two opposite edges swap. U: three edges cycle, clockwise (cw) or counterclockwise (ccw). Z: two pairs of neighbours swap. H: both opposite pairs swap. O: all four move in a circle. W: all four move in a zigzag.
 
 ## Notation
 

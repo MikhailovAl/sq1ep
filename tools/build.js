@@ -22,7 +22,7 @@ const LANGS = texts.list.map(([code]) => code);
 const address = i => i ? `${SITE}${LANGS[i]}/` : SITE;
 const escape = x => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const LOCALES = { en: 'en_US', zh: 'zh_CN', de: 'de_DE', es: 'es_ES', fr: 'fr_FR', pt: 'pt_BR', pl: 'pl_PL', ru: 'ru_RU', uk: 'uk_UA' };
-const QUESTIONS = [1, 2, 3, 4];
+const QUESTIONS = [1, 2, 3, 5, 4, 6]; // in the order of the page
 
 // In China people pay with WeChat or Alipay, which Ko-fi does not offer: both buttons lead to Afdian, Ko-fi stays as a link in the footer
 const KOFI = 'https://ko-fi.com/mikhailov_al', AFDIAN = 'https://afdian.com/a/sq1ep';
@@ -39,7 +39,7 @@ const structuredData = i => ({
   '@context': 'https://schema.org',
   '@graph': [
     {
-      '@type': 'WebApplication', '@id': address(i) + '#app', name: 'Square-1 EP', url: address(i), inLanguage: LANGS[i],
+      '@type': 'WebApplication', '@id': address(i) + '#app', name: 'Square-1 EP', alternateName: ['SQ1 EP', 'Square One EP'], url: address(i), inLanguage: LANGS[i],
       description: texts.preview.desc[i], image: `${SITE}preview/${LANGS[i]}.png`,
       applicationCategory: 'EducationalApplication', operatingSystem: 'Any', isAccessibleForFree: true,
       offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
@@ -76,7 +76,7 @@ const headTags = i => {
     // before the first picture is drawn
     `<script>try{document.documentElement.dataset.colors=JSON.parse(localStorage.getItem('ep-colors'))||'wy'}catch{}</script>`,
     `<title>${escape(title)}</title>`,
-    ...meta('name', [['description', description], ['theme-color', '#ffe500']]),
+    ...meta('name', [['description', description], ['theme-color', '#ffe500'], ['robots', 'max-image-preview:large']]),
     `<link rel="canonical" href="${address(i)}">`,
     ...LANGS.map((x, n) => `<link rel="alternate" hreflang="${x}" href="${address(n)}">`),
     `<link rel="alternate" hreflang="x-default" href="${SITE}">`,
@@ -125,9 +125,15 @@ const write = (file, content, dir = DOCS) => {
   fs.mkdirSync(path.dirname(path.join(dir, file)), { recursive: true });
   fs.writeFileSync(path.join(dir, file), content);
 };
+// lastmod in the sitemap is the day the page last changed: a page that comes out the same keeps its day
+const existing = file => fs.existsSync(path.join(DOCS, file)) ? fs.readFileSync(path.join(DOCS, file), 'utf8') : '';
+const oldDays = Object.fromEntries([...existing('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)</g)].map(m => [m[1], m[2]]));
+const today = new Date().toISOString().slice(0, 10), days = [];
 LANGS.forEach((code, i) => {
   if (!fs.existsSync(path.join(DOCS, `preview/${code}.png`))) console.warn(`no docs/preview/${code}.png, run tools/preview.js`);
-  write(i ? `${code}/index.html` : 'index.html', staticPage(i));
+  const file = i ? `${code}/index.html` : 'index.html', html = staticPage(i);
+  days[i] = existing(file) === html && oldDays[address(i)] || today;
+  write(file, html);
 });
 
 const { CASES, LISTS, caseName, defsHtml } = partsOf(0);
@@ -145,13 +151,13 @@ const alternates = LANGS.map((x, n) => [x, address(n)]).concat([['x-default', SI
   .map(([x, url]) => `<xhtml:link rel="alternate" hreflang="${x}" href="${url}"/>`).join('');
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${LANGS.map((_, i) => `<url><loc>${address(i)}</loc>${alternates}</url>`).join('\n')}
+${LANGS.map((_, i) => `<url><loc>${address(i)}</loc><lastmod>${days[i]}</lastmod>${alternates}</url>`).join('\n')}
 </urlset>
 `);
 
 // Plain text for language models: the answers and all algorithms
 const inBrackets = alg => alg.replace(/(-?\d+,-?\d+)/g, '($1)');
-write('llms.txt', `# Square-1 EP
+write('llms.txt', `# Square-1 EP (SQ1 EP algs)
 
 > ${texts.preview.desc[0]}
 

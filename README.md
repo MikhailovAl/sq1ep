@@ -1,6 +1,6 @@
 # Square-1 EP
 
-A free tracker and trainer for all 99 edge permutation (EP) algorithms of the Square-1 puzzle. It works in the browser, without an account.
+A free tracker and trainer for all 99 edge permutation (EP) algorithms of the Square-1 puzzle (SQ1 EP algs). It works in the browser, without an account.
 
 ### [Open the site →](https://mikhailoval.github.io/sq1ep/)
 
@@ -102,6 +102,7 @@ node tools/build.js && node tools/test.js
 | `docs/` | the site as GitHub Pages serves it: a file here has the same path in its address |
 | `docs/index.html`, `docs/<language>/index.html` | generated pages with all texts and cases in the HTML; the root address leads to the visitor's language |
 | `docs/fonts/` | [Golos Text](https://github.com/googlefonts/golos-text), SIL Open Font License |
+| `tools/indexnow.js` | tells Bing and Yandex that the pages have changed, run after publishing |
 | `tools/test.js` | checks the practice setups, the learning plan, the notations and the built pages |
 
 The build runs every algorithm through a Square-1 simulator and fails if one does not solve its case. That is how 19 cells of the source sheet that needed a change were found. It also fails if a text is missing in any language.

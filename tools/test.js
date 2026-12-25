@@ -87,6 +87,12 @@ for (const c of CASES) {
 }
 console.log('algorithms checked:', variants);
 
+// the answer about what to learn first: five cases solve all 49 without parity, two algorithms at most
+const five = [[1, 1], [2, 2], [3, 3], [4, 4], [9, 1]].map(([col, row]) => PLAN_CASES.find(c => c.col === col && c.row === row).index);
+const byFive = solveWith(five);
+check(noParity.every((weight, i) => !weight || byFive[i]?.algs <= 2), 'five algorithms are not enough for the 49 cases');
+console.log('first five checked');
+
 // picking other algorithms changes the lengths, never what can be reached
 const reach = () => solveWith(known17).map(w => w.algs).join();
 const reachBefore = reach(), totalBefore = rateSet(known17).time;
@@ -126,6 +132,7 @@ codes.forEach((code, i) => {
   const html = file(i ? `${code}/index.html` : 'index.html'), body = html.slice(html.indexOf('<body>'), html.lastIndexOf('<script>'));
   const count = pattern => (body.match(pattern) || []).length;
   check(html.includes(`<html lang="${code}">`), code + ': lang');
+  check(texts.preview.title[i].length <= 65 && texts.preview.desc[i].length <= 160 && /SQ1/.test(texts.preview.title[i] + texts.text.about[i]), code + ': title or description');
   check(count(/<article /g) === 99 && count(/id="m-c/g) === 99, code + ': cases are missing');
   check(!/data-t="\w+"[^>]*><\//.test(body) && !/\{\w\}|undefined|\/\*[A-Z]+\*\//.test(body), code + ': unfilled text');
   for (const c of CASES) check(body.includes(c.alg.split(' ').find(x => x !== '/').replace(/-/g, '−')), code + ': no algorithm of ' + c.id);
@@ -134,7 +141,7 @@ codes.forEach((code, i) => {
   const ids = [...body.matchAll(/ id="([^"]+)"/g)].map(m => m[1]);
   check(new Set(ids).size === ids.length, code + ': an id is used twice');
   JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
-  for (const [key, numbers] of [['a2', [99, 49, 50]], ['a3', [6]], ['a4', [49]]])
+  for (const [key, numbers] of [['a2', [99, 49, 50]], ['a3', [6]], ['a4', [49]], ['a5', [5, 49]]])
     for (const n of numbers) check(texts.text[key][i].includes(n), `${code}: ${key} does not say ${n}`);
 });
 console.log('pages checked:', codes.length);
