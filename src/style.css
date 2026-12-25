@@ -125,7 +125,7 @@ h2 .ms{color:var(--ink);font-size:22px;font-weight:800;font-variant-numeric:tabu
 .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 48px}
 .how p{margin:0 0 12px;max-width:62ch}
 .how .fig{font-size:23px;line-height:1.2;font-weight:800}
-.how ol{margin:0 0 12px;padding-left:1.4em;font-weight:500}
+.how ul{margin:0 0 12px;padding-left:1.4em}
 .how li{padding-left:4px;margin-bottom:4px}
 #ten{display:grid;grid-template-columns:repeat(5,minmax(0,56px));gap:6px;margin-bottom:14px}
 #ten svg{width:100%;height:auto}
@@ -152,12 +152,12 @@ dialog h2{margin:0 0 12px}
 #wipe .red{background:#c8102e;border-color:#c8102e;color:#fff}
 #wipe .red:disabled{opacity:.4;cursor:default}
 footer.in{margin-top:64px;padding-block:0 48px}
-footer details{border-top:1px solid var(--line)}
-footer summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:8px 0;font-size:18px;font-weight:500;cursor:pointer}
-footer summary::-webkit-details-marker{display:none}
-footer summary::after{content:"";flex:none;width:9px;height:9px;margin-right:6px;border:solid;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
-footer details[open]>summary::after{transform:translateY(2px) rotate(225deg)}
-footer details[open]{padding-bottom:20px}
+:is(footer,#learn) details{border-top:1px solid var(--line)}
+:is(footer,#learn) summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:8px 0;font-size:18px;font-weight:500;cursor:pointer}
+:is(footer,#learn) summary::-webkit-details-marker{display:none}
+:is(footer,#learn) summary::after{content:"";flex:none;width:9px;height:9px;margin-right:6px;border:solid;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+:is(footer,#learn) details[open]>summary::after{transform:translateY(2px) rotate(225deg)}
+:is(footer,#learn) details[open]{padding-bottom:20px}
 .credits{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;border-top:1px solid var(--line);padding-top:24px}
 footer a{color:var(--blue)}
 footer p{max-width:68ch;margin:0 0 10px}

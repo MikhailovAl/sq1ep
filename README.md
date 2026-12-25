@@ -68,17 +68,34 @@ This is a breadth-first search, so the number of algorithms is the smallest poss
 
 ### Optimal learning
 
-For a set of known algorithms `K`, the page scores all 99 cases with three numbers, compared in this order:
+The goal is the lowest average EP time with as few new algorithms as possible. All times are counted in moves:
 
-1. how often a case comes up that cannot be solved at all
-2. algorithms needed per solve
-3. moves needed per solve
+```
+time(case) = the smaller of
+    recognise(case) + length(own algorithm)                 if you know it
+    length(algorithm) + 4 + time(case that it leaves)       over all known algorithms and layer turns
+```
+
+The 4 is the break between two algorithms: stop, look again, turn the layers.
+
+Recognition is counted per layer and added up for the two layers, so it runs from 0 to 8. It follows [Andrew Nelson's way of reading blocks](http://andrewknelson.com/2012/03/25/square-1-permutation-recognition/), edges that already stand between their corners:
+
+| Layer | Blocks | Cost |
+|---|---|---|
+| solved | 4 | 0 |
+| Adj, Opp: one swap | 2 | 1 |
+| H | 0, but the same from every side | 1 |
+| U | 1 | 2 |
+| Z | 0 | 2 |
+| O, W: all four edges in a cycle | 0 | 4 |
+
+Both the break and these costs are estimates, no measured times per EP case were found. For one set of 17 known algorithms, breaks of 2 to 8 moves and recognition from ignored to doubled kept at least 16 of the 19 algorithms suggested first.
 
 Each case is weighted by how often it comes up. A layer picture that looks different after every quarter turn stands for 4 of the 24 edge orders, a symmetric one for 2 or 1. The weight of a case is the product for its two layers, so it runs from 1 to 16 out of 576.
 
 If you fix parity during cubeshape (CSP), choose "No parity": the 50 parity cases get weight 0, and the plan covers the other 49.
 
-It tries adding every unknown algorithm to `K`, keeps the one with the best score, treats it as learned and repeats.
+The page tries adding every unknown algorithm to the ones you know, keeps the one that saves the most time, treats it as learned and repeats. While some cases cannot be solved at all, making them solvable comes first. The algorithms that together give 80% of the possible saving are shown at once, the rest are folded.
 
 This is a greedy method. Each step is the best single step, but the whole order is not guaranteed to be the best possible.
 

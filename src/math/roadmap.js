@@ -1,105 +1,86 @@
+import { swapCount, viewCount } from './layers.js';
 import { CASES, COUNT, WEIGHTS } from './cases.js';
-import { TURNS, caseAfter, solveWith } from './combos.js';
+import { TURNS, caseAfter } from './combos.js';
 
+// All times are counted in moves. Estimates, not measurements:
+// a break between two algorithms (stop, look again, turn the layers) costs as much as PAUSE moves
+const PAUSE = 4;
+// How long it takes to recognise a layer. It is read by its blocks, edges that already stand between their corners:
+// one swap leaves two blocks, three edges leave one, four edges leave none.
+// H has no blocks either but looks the same from every side.
+const lookAt = p => [0, 1, viewCount(p) === 1 ? 1 : 2, 4][swapCount(p)];
+export const LOOKS = CASES.map(c => lookAt(c.top) + lookAt(c.bottom));
 
-// pairs[a][b] = cases solved by algorithm a followed by algorithm b
-let pairs = null;
-const buildPairs = () => {
+// before[alg][next] = cases that algorithm alg turns into case next
+let before = null;
+const buildBefore = () => {
   const out = CASES.map(() => CASES.map(() => []));
   for (let i = 0; i < COUNT; i++) for (let alg = 0; alg < COUNT; alg++) {
-    const left = new Set();
-    for (let turn = 0; turn < TURNS; turn++) left.add(caseAfter(i, turn, alg));
-    left.delete(-1);
-    for (const next of left) out[alg][next].push(i);
+    const next = new Set();
+    for (let turn = 0; turn < TURNS; turn++) next.add(caseAfter(i, turn, alg));
+    next.delete(-1);
+    for (const n of next) out[alg][n].push(i);
   }
   return out;
 };
 
-// How good a set of solutions is. Weighted by how often a case comes up:
-// lostWeight (unreachable cases), algs, moves. Plain counts: lost, far (three or more algorithms).
-export const rate = (solutions, weights) => {
-  const s = { lost: 0, lostWeight: 0, far: 0, algs: 0, moves: 0 };
-  let reached = 0;
-  weights.forEach((weight, i) => {
-    if (!weight) return;
-    const way = solutions[i];
-    if (!way) { s.lost++; s.lostWeight += weight; return; }
-    reached += weight;
-    s.algs += weight * way.algs;
-    s.moves += weight * way.moves;
-    if (way.algs > 2) s.far++;
-  });
-  s.average = s.moves / Math.max(1, reached);
-  return s;
+// times[i] = the quickest way to solve case i with the algorithms in set, Infinity if there is none.
+// Returns new times for the set with x added; x must not be in it yet.
+const withAlg = (times, set, x) => {
+  const out = times.slice(), queue = [];
+  const improve = (i, time) => { if (time < out[i]) { out[i] = time; queue.push(i); } };
+  improve(x, LOOKS[x] + CASES[x].moves);
+  for (let next = 0; next < COUNT; next++) if (out[next] < Infinity)
+    for (const i of before[x][next]) improve(i, CASES[x].moves + PAUSE + out[next]);
+  // a quicker case makes the cases that lead to it quicker as well
+  for (const next of queue) for (const alg of [...set, x])
+    for (const i of before[alg][next]) improve(i, CASES[alg].moves + PAUSE + out[next]);
+  return out;
 };
 
-export const isBetter = (a, b) => !b || (a.lostWeight - b.lostWeight || a.algs - b.algs || a.moves - b.moves) < 0;
+// Weighted by how often a case comes up. lost = unreachable cases, time = the sum over the others
+const rate = (times, weights) => {
+  const s = { lost: 0, lostWeight: 0, time: 0 };
+  weights.forEach((weight, i) => {
+    if (!weight) return;
+    if (times[i] < Infinity) s.time += weight * times[i]; else { s.lost++; s.lostWeight += weight; }
+  });
+  return s;
+};
+export const isBetter = (a, b) => !b || (a.lostWeight - b.lostWeight || a.time - b.time) < 0;
+
+// The rating of a set of algorithms
+export const rateSet = (set, weights = WEIGHTS) => {
+  before ??= buildBefore();
+  return rate(set.reduce((times, x, n) => withAlg(times, set.slice(0, n), x), Array(COUNT).fill(Infinity)), weights);
+};
 
 // What to learn next. Yields the current rating, then { alg, rating } of the best next algorithm again and again.
 // Cases with weight 0 are neither counted nor suggested.
 export const learningPlan = function* (known, weights = WEIGHTS) {
-  pairs ??= buildPairs();
-  const total = weights.reduce((a, b) => a + b, 0);
-  const goal = weights.filter(Boolean).length + known.filter(k => !weights[k]).length;
-  const set = [], learned = new Uint8Array(COUNT);
-  const viaTwo = new Float64Array(COUNT).fill(Infinity); // fewest moves with exactly two known algorithms
+  before ??= buildBefore();
+  const set = [], open = new Set(CASES.map(c => c.index).filter(i => weights[i]));
+  let times = Array(COUNT).fill(Infinity);
+  const learn = (x, result) => { times = result; set.push(x); open.delete(x); };
+  for (const x of known) learn(x, withAlg(times, set, x));
+  yield rate(times, weights);
 
-  // Calls visit(case, moves) for every two-algorithm solution that algorithm x adds to the set
-  const newPairs = (x, visit) => {
-    for (const k of [...set, x]) {
-      const moves = CASES[x].moves + CASES[k].moves;
-      for (const i of pairs[x][k]) visit(i, moves);
-      if (k !== x) for (const i of pairs[k][x]) visit(i, moves);
+  while (open.size) {
+    let best = null;
+    for (const x of open) {
+      const result = withAlg(times, set, x), rating = rate(result, weights);
+      if (isBetter(rating, best?.rating)) best = { alg: x, rating, result };
     }
-  };
-  const learn = x => {
-    newPairs(x, (i, moves) => { if (moves < viaTwo[i]) viaTwo[i] = moves; });
-    set.push(x);
-    learned[x] = 1;
-  };
-
-  known.forEach(learn);
-  yield rate(solveWith(set), weights);
-
-  while (set.length < goal) {
-    let open = 0, algs = 0, moves = 0; // open = weight of the cases that two algorithms do not solve
-    for (let i = 0; i < COUNT; i++) {
-      if (learned[i]) { algs += weights[i]; moves += weights[i] * CASES[i].moves; }
-      else if (viaTwo[i] < Infinity) { algs += 2 * weights[i]; moves += weights[i] * viaTwo[i]; }
-      else open += weights[i];
-    }
-
-    // The rating with x added. When two algorithms are enough for everything, only the changes are summed up.
-    const rateWith = x => {
-      const gains = new Map();
-      newPairs(x, (i, m) => {
-        if (i !== x && weights[i] && !learned[i] && m < (gains.get(i) ?? viaTwo[i])) gains.set(i, m);
-      });
-      const hadTwo = viaTwo[x] < Infinity;
-      let left = open - (hadTwo ? 0 : weights[x]);
-      for (const i of gains.keys()) if (viaTwo[i] === Infinity) left -= weights[i];
-      if (left) return rate(solveWith([...set, x]), weights);
-
-      const s = {
-        lost: 0, lostWeight: 0, far: 0,
-        algs: algs + weights[x] * (hadTwo ? -1 : 1),
-        moves: moves + weights[x] * (CASES[x].moves - (hadTwo ? viaTwo[x] : 0)),
-      };
-      for (const [i, m] of gains) {
-        if (viaTwo[i] === Infinity) { s.algs += 2 * weights[i]; s.moves += weights[i] * m; }
-        else s.moves += weights[i] * (m - viaTwo[i]);
-      }
-      s.average = s.moves / total;
-      return s;
-    };
-
-    let alg = null, rating = null;
-    for (let x = 0; x < COUNT; x++) {
-      if (learned[x] || !weights[x]) continue;
-      const s = rateWith(x);
-      if (isBetter(s, rating)) { rating = s; alg = x; }
-    }
-    learn(alg);
-    yield { alg, rating };
+    learn(best.alg, best.result);
+    yield { alg: best.alg, rating: best.rating };
   }
+};
+
+// How many picks are worth learning first: together they give this share of all the time the plan can save
+const CORE = 0.8;
+export const coreSize = (now, picks) => {
+  const reached = [now, ...picks.map(p => p.rating)], start = reached.findIndex(r => !r.lost);
+  if (start < 0) return picks.length;
+  const goal = reached[start].time - CORE * (reached[start].time - reached.at(-1).time);
+  return Math.max(start, reached.findIndex((r, i) => i >= start && r.time <= goal));
 };
