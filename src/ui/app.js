@@ -9,6 +9,7 @@ import { mapCardHtml, paintPlanTicks, redrawPlan, showPlan } from './learn-tab.j
 import { forgetHeight, leavePractice, setupPractice, showPractice } from './practice-tab.js';
 import { paintFilterMenu, setupMenu } from './filter-menu.js';
 import { hideTip, setupTip, showTip } from './tip.js';
+import { setupEdges } from './edges.js';
 import { setupSettings, usesDefaultMoves } from './settings.js';
 import { setupShare } from './share.js';
 import { askReset, setupReset } from './reset.js';
@@ -121,4 +122,5 @@ new ResizeObserver(() => { document.documentElement.style.scrollPaddingTop = nav
 
 if ($('main').firstElementChild && usesDefaultMoves()) for (const c of CASES) { if (c.alg !== c.algs[0].alg) redrawCard(c); } else if ($('main').firstElementChild) drawList(); else drawPage();
 redraw();
+setupEdges();
 connect(first => { paint(); if (first) showTab(); });

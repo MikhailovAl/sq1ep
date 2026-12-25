@@ -60,7 +60,9 @@ if(c&&c!=='en'&&!document.referrer.startsWith(location.origin+location.pathname)
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+html{background:var(--y)}
+html.down{background:var(--bg)}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip}
 
 /* Header and map */
 header{background:var(--y);color:#111}
@@ -1289,6 +1291,22 @@ const setupTip = (map, show) => {
   addEventListener('pointerdown', e => { if (!tip.contains(e.target) && !map.contains(e.target)) hideTip(); });
 };
 
+// ---- ui/edges.js
+// The area behind the page shows when it is pulled past its end, and some browsers color their toolbar like it:
+// yellow like the header at the top, the color of the page further down
+const paintEdges = () => {
+  const header = document.querySelector('header'), end = document.documentElement.scrollHeight - innerHeight;
+  const down = scrollY >= header.offsetHeight || (end > 1 && scrollY >= end - 1);
+  document.documentElement.classList.toggle('down', down);
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', getComputedStyle(down ? document.body : header).backgroundColor);
+};
+
+const setupEdges = () => {
+  paintEdges();
+  for (const event of ['scroll', 'resize']) addEventListener(event, paintEdges, { passive: true });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paintEdges);
+};
+
 // ---- ui/settings.js
 // The settings menu: colors of the layers, notation, turns after the last slash
 
@@ -1560,6 +1578,7 @@ new ResizeObserver(() => { document.documentElement.style.scrollPaddingTop = nav
 
 if ($('main').firstElementChild && usesDefaultMoves()) for (const c of CASES) { if (c.alg !== c.algs[0].alg) redrawCard(c); } else if ($('main').firstElementChild) drawList(); else drawPage();
 redraw();
+setupEdges();
 connect(first => { paint(); if (first) showTab(); });
 }
 </script></body></html>
