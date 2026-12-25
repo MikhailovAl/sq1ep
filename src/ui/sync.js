@@ -1,12 +1,7 @@
 // Online copy of the ticks. Exists only when the page runs as a Claude artifact; elsewhere the browser keeps them.
-import { $ } from './dom.js';
 import { save, saveTicks, state } from './store.js';
-import { tr } from './text.js';
 
-let online = null, sending = false, status = '';
-
-export const paintStatus = () => { $('save').textContent = status && tr(status); };
-const setStatus = key => { status = key; paintStatus(); };
+let online = null, sending = false;
 
 export const sendTicks = async () => {
   if (!online || sending) return;
@@ -14,13 +9,11 @@ export const sendTicks = async () => {
   try {
     for (let id; (id = Object.keys(state.unsent)[0]);) {
       const mark = state.unsent[id];
-      setStatus('saving');
       await online.doc(id).set({ known: mark === 'known', learning: mark === 'doing' });
       if (state.unsent[id] === mark) delete state.unsent[id]; // unless it changed meanwhile
       save('ep-pend', state.unsent);
     }
-    setStatus('saved');
-  } catch { setStatus('fail'); }
+  } catch { /* the marks stay in the browser and are sent with the next one */ }
   sending = false;
 };
 
@@ -28,7 +21,7 @@ export const sendTicks = async () => {
 export const connect = async onTicks => {
   try {
     const db = await window.claude?.use('db'), user = db && await window.claude.use('user'), me = user && await user.id();
-    if (!me) return setStatus('local');
+    if (!me) return;
     online = db.collection('data/users/' + me);
     let first = true;
     online.onSnapshot(snapshot => {
@@ -45,7 +38,7 @@ export const connect = async onTicks => {
       }
       saveTicks();
       onTicks(first);
-      if (first) { first = false; setStatus('saved'); sendTicks(); }
-    }, () => setStatus('off'));
-  } catch { setStatus('local'); }
+      if (first) { first = false; sendTicks(); }
+    }, () => {});
+  } catch { /* no online copy, the browser keeps the marks */ }
 };

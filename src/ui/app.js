@@ -12,7 +12,7 @@ import { hideTip, setupTip, showTip } from './tip.js';
 import { setupSettings, usesDefaultMoves } from './settings.js';
 import { setupShare } from './share.js';
 import { askReset, setupReset } from './reset.js';
-import { connect, paintStatus, sendTicks } from './sync.js';
+import { connect, sendTicks } from './sync.js';
 
 const nav = document.querySelector('nav');
 
@@ -65,7 +65,6 @@ const drawPage = () => {
 const redraw = () => {
   forgetHeight();
   askReset(false);
-  paintStatus();
   sortList();
   paint();
   showTab();

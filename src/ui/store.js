@@ -20,7 +20,7 @@ export const state = {
   // settings
   colors: load('ep-colors', 'yw'), // top and bottom layer: yw, wy, kw, wk (k = black)
   notation: load('ep-notation', 'std'), // std: (3,0), short: U
-  finish: load('ep-finish', 'hide'), // hide or show the turns after the last slash
+  finish: load('ep-finish', 'show'), // show or hide the turns after the last slash
 };
 // Older versions stored true and false
 for (const id in state.unsent) if (typeof state.unsent[id] !== 'string') state.unsent[id] = state.unsent[id] ? 'known' : '';

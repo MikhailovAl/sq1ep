@@ -152,7 +152,7 @@ ${QUESTIONS.map(n => `### ${texts.text['q' + n][0]}\n\n${texts.text['a' + n][0]}
 
 ## Notation
 
-(a,b) turns the top layer by a and the bottom layer by b twelfths of a circle, / turns the right half. Turns after the last slash are left out.
+(a,b) turns the top layer by a and the bottom layer by b twelfths of a circle, / turns the right half. The turns after the last slash realign the layers and are not counted as moves.
 
 ## Sources
 
@@ -160,5 +160,5 @@ Every algorithm comes from a published list and was checked by simulation: ${LIS
 
 ## All ${CASES.length} cases, shortest algorithm first
 
-${CASES.map(c => `- [${caseName(c)}](${SITE}#${c.id}): ${c.algs.map(x => `${inBrackets(x.alg)} [${x.moves} moves]`).join('; ')}`).join('\n')}
+${CASES.map(c => `- [${caseName(c)}](${SITE}#${c.id}): ${c.algs.map(x => `${inBrackets(x.finish.some(Boolean) ? `${x.alg} ${x.finish}` : x.alg)} [${x.moves} moves]`).join('; ')}`).join('\n')}
 `);

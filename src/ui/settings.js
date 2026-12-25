@@ -10,7 +10,7 @@ const paintSettings = () => {
 };
 
 // The cards in the HTML are written with the default settings
-export const usesDefaultMoves = () => state.notation === 'std' && state.finish === 'hide';
+export const usesDefaultMoves = () => state.notation === 'std' && state.finish === 'show';
 
 // onMoves is called when the algorithms have to be written anew
 export const setupSettings = onMoves => {

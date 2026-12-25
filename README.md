@@ -37,7 +37,7 @@ Under every algorithm there is a label such as `[13|26|P|M]`:
 | `P` | parity: the case needs an odd number of edge swaps |
 | `M` | odd number of slashes, so the middle layer changes shape |
 
-Turns after the last slash are hidden by default: you have to realign the layers at the end anyway. The settings can show them; the label never counts them.
+The turns after the last slash only realign the layers. The label does not count them, and the settings can hide them.
 
 The settings also have a short notation. Only whole moves are replaced, all others stay as numbers, and slashes stay too:
 
