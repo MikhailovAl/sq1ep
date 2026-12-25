@@ -3,7 +3,7 @@ const { bundle } = require('./bundle.js');
 const { layer, turn, run, offset } = require('./simulator.js');
 const load = (entry, names) => new Function(`${bundle(entry)};return{${names}}`)();
 const { CASES, practiceSetup } = load('math/setup.js', 'CASES,practiceSetup');
-const { CASES: PLAN_CASES, chooseAlg, solveWith, WEIGHTS, LOOKS, caseAfter, rateSet, isBetter, learningPlan, coreSize } = load('math/roadmap.js', 'CASES,chooseAlg,solveWith,WEIGHTS,LOOKS,caseAfter,rateSet,isBetter,learningPlan,coreSize');
+const { CASES: PLAN_CASES, chooseAlg, solveWith, WEIGHTS, LOOKS, caseAfter, rateSet, isBetter, learningPlan, stageOf } = load('math/roadmap.js', 'CASES,chooseAlg,solveWith,WEIGHTS,LOOKS,caseAfter,rateSet,isBetter,learningPlan,stageOf');
 const check = (ok, message) => { if (!ok) { console.error('FAILED:', message); process.exit(1); } };
 const solved = p => offset(p.top, 'U') >= 0 && offset(p.bottom, 'D') >= 0;
 
@@ -43,31 +43,25 @@ const recount = (set, weights) => {
   weights.forEach((w, i) => { if (w && times[i] === Infinity) { s.lost++; s.lostWeight += w; } else if (w) s.time += w * times[i]; });
   return s;
 };
-for (const [name, known, weights] of [
-  ['none known', [], WEIGHTS],
-  ['10 known', [0, 2, 3, 4, 9, 10, 20, 29, 39, 49], WEIGHTS],
-  ['no parity', [3, 4, 10], noParity],
-]) {
-  const plan = learningPlan(known, weights), set = [...known], now = plan.next().value, picks = [...plan];
-  check(picks.length === CASES.filter(c => weights[c.index] && !known.includes(c.index)).length, name + ': every case once');
-  picks.forEach(({ alg, rating }, n) => {
-    check(weights[alg] && !set.includes(alg), name + ': wrong pick');
-    if (n < 3 || n % 25 === 0) for (const c of CASES)
-      if (weights[c.index] && !set.includes(c.index))
-        check(!isBetter(rateSet([...set, c.index], weights), rating), `${name}: pick ${n} is not the best`);
+for (const [name, known] of [['none known', []], ['10 known', [0, 2, 3, 4, 9, 10, 20, 29, 39, 49]]]) {
+  const picks = [...learningPlan(known)], set = [...known], cases = picks.map(x => PLAN_CASES[x.alg]);
+  check(new Set([...known, ...picks.map(x => x.alg)]).size === 99 && picks.length === 99 - known.length, name + ': every case once');
+  // base, no parity, parity; short ones first in each
+  cases.forEach((c, n) => {
+    const next = cases[n + 1];
+    check(!next || (stageOf(c) - stageOf(next) || c.moves - next.moves) <= 0, `${name}: wrong order at ${n}`);
+  });
+  picks.forEach(({ alg, stage, rating }, n) => {
+    const weights = stage === 2 ? WEIGHTS : noParity;
+    if (n % 5 === 0) for (const c of cases.slice(n + 1)) if (stageOf(c) === stage && c.moves === cases[n].moves)
+      check(!isBetter(rateSet([...set, c.index], weights), rating), `${name}: pick ${n} is not the best of its length`);
     set.push(alg);
     const full = recount(set, weights);
     for (const k of ['lost', 'lostWeight', 'time']) check(full[k] === rating[k], `${name}: ${k} at pick ${n}`);
   });
-  const core = coreSize(now, picks);
-  check(core > 0 && core < picks.length, name + ': core size');
-  console.log('plan checked:', name, picks.length, 'picks, first', core);
+  console.log('plan checked:', name, picks.length, 'picks');
 }
-
-// a frequent case that is easy to recognise goes before a rare long one: Adj/Opp before H/W
 const known17 = '0-1 0-3 0-4 0-5 0-6 1-0 1-1 2-2 2-7 2-8 3-0 4-0 5-0 6-0 7-0 7-2 8-2'.split(' ').map(x => CASES.findIndex(c => c.id === 'c' + x));
-const steps = learningPlan(known17), first = steps.next().value, all = [...steps], place = id => all.findIndex(p => CASES[p.alg].id === id);
-check(place('c2-1') < coreSize(first, all) && place('c9-6') >= coreSize(first, all), 'easy before rare');
 
 // every listed algorithm must solve its own case, the shortest comes first
 let variants = 0;
@@ -88,9 +82,10 @@ for (const c of CASES) {
 console.log('algorithms checked:', variants);
 
 // the answer about what to learn first: five cases solve all 49 without parity, two algorithms at most
-const five = [[1, 1], [2, 2], [3, 3], [4, 4], [9, 1]].map(([col, row]) => PLAN_CASES.find(c => c.col === col && c.row === row).index);
+const five = [...learningPlan([])].slice(0, 5).map(x => x.alg);
 const byFive = solveWith(five);
 check(noParity.every((weight, i) => !weight || byFive[i]?.algs <= 2), 'five algorithms are not enough for the 49 cases');
+check(five.map(i => PLAN_CASES[i].id).sort().join() === 'c1-1,c1-9,c2-2,c3-3,c4-4', 'the five of the answer');
 console.log('first five checked');
 
 // picking other algorithms changes the lengths, never what can be reached

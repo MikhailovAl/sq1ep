@@ -3,7 +3,7 @@ import { CASES } from '../math/cases.js';
 import { practiceSetup } from '../math/setup.js';
 import { timeText } from '../math/time.js';
 import { $, onButton } from './dom.js';
-import { fitsParity, load, save, setPracticeSet, state, statusOf } from './store.js';
+import { load, save, setPracticeSet, state, statusOf } from './store.js';
 import { tr } from './text.js';
 import { algHtml, movesHtml, pictures, titleHtml } from './pictures.js';
 
@@ -24,7 +24,7 @@ const average = c => {
 };
 const saveTimes = () => save('ep-times', times);
 const running = () => !!round?.startedAt;
-const casesOf = set => CASES.filter(c => statusOf(c) === set && fitsParity(c));
+const casesOf = set => CASES.filter(c => statusOf(c) === set);
 const pool = () => casesOf(state.practiceSet);
 
 // Frequent, slow and untried cases are more likely; the same case does not come twice in a row
@@ -53,7 +53,7 @@ const timeHtml = c => deleting === c.id
   ? `<div class="del">${confirmHtml(`<span>${tr('delone', { n: times[c.id].length })}</span>`, c.id)}</div>`
   : `<button data-ask="${c.id}">${pictures(c.top, c.bottom)}<b>${timeText(Math.round(average(c) / 10) * 10)}</b></button>`;
 const timesHtml = () => {
-  const cases = CASES.filter(c => times[c.id]?.length && fitsParity(c)).sort((a, b) => average(b) - average(a));
+  const cases = CASES.filter(c => times[c.id]?.length).sort((a, b) => average(b) - average(a));
   if (!cases.length) return '';
   return `<h2>${tr('times')}<span>${tr('timesn')}</span></h2><div class="tm">${cases.map(timeHtml).join('')}</div><div class="clr">`
     + (deleting === 'all' ? confirmHtml(`<p>${tr('delall')}</p>`, 'all') : `<button class="sm" data-ask="all">${tr('clear')}</button>`) + '</div>';

@@ -12,7 +12,7 @@ A free tracker and trainer for all 99 edge permutation (EP) algorithms of the Sq
 
 <table>
 <tr><th width="33%">My combos</th><th width="33%">Optimal learning</th><th width="33%">Practice</th></tr>
-<tr><td width="33%" valign="top">Solves cases you have not learned yet with algorithms you already know</td><td width="33%" valign="top">Ranks what to learn next, starting from your own ticks</td><td width="33%" valign="top">Sets up a random case and times you. Start with Space, stop with any key</td></tr>
+<tr><td width="33%" valign="top">Solves cases you have not learned yet with algorithms you already know</td><td width="33%" valign="top">What to learn next: short algorithms first, parity last</td><td width="33%" valign="top">Sets up a random case and times you. Start with Space, stop with any key</td></tr>
 <tr><td width="33%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/preview/readme/combos-dark.png"><img src="docs/preview/readme/combos-light.png" width="100%" alt="A case solved with two known algorithms"></picture></td><td width="33%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/preview/readme/learn-dark.png"><img src="docs/preview/readme/learn-light.png" width="100%" alt="A numbered list of algorithms to learn next"></picture></td><td width="33%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/preview/readme/practice-dark.png"><img src="docs/preview/readme/practice-light.png" width="100%" alt="A setup, and the Start button of the timer"></picture></td></tr>
 </table>
 
@@ -20,7 +20,7 @@ A free tracker and trainer for all 99 edge permutation (EP) algorithms of the Sq
 - **Choose.** 93 of the 99 cases have more than one published algorithm. The one with the fewest moves is shown first, the others open from the small triangle under the tick.
 - **Settings.** Layer colors (white, yellow or black), `M U D` instead of `(1,1) (3,0) (0,3)`, turns after the last slash, names of the cases (`Adj / Opp`, top layer first) and the label `[13|26|P|M]` shown or hidden.
 - **Share.** Sends a picture of your map with the score and a link.
-- **Also.** Parity filter, sorting by length, light and dark theme.
+- **Also.** Parity filter and sorting by length in the lists, light and dark theme.
 
 Every language is one static HTML page that can be read without scripts. Ticks and times stay in your browser and are not sent anywhere.
 
@@ -77,7 +77,7 @@ The average over all cases is the [expected value](https://en.wikipedia.org/wiki
 E[T] = \frac{1}{576} \sum_{c} w(c)\,T(c)
 ```
 
-The next algorithm to learn is the one that lowers this average the most; cases that cannot be solved at all come first. Every step is the best single step, the whole order is not guaranteed to be the best possible.
+The order has three stages, each from short to long: five algorithms that solve all 49 cases without parity (two per case at most, fewer than five are not enough), the other cases without parity, and parity. Of equally long algorithms, the one that lowers the average the most goes first. The percentage on a card is how much it lowers the average; parity is left out of it until its stage.
 
 $R$ and the break are estimates, not measurements. The order of the cases by difficulty follows [Andrew Nelson](http://andrewknelson.com/2012/03/25/square-1-permutation-recognition/) and the [Statue PLL guide](https://stachu.cubing.net/onelookpll/StatuePLL.pdf).
 

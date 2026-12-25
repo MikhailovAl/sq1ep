@@ -1,6 +1,6 @@
 // The Filters button with parity and sorting
 import { $, press } from './dom.js';
-import { state } from './store.js';
+import { LIST_TABS, state } from './store.js';
 import { tr } from './text.js';
 
 // The button names what is switched on, so an active filter is never hidden
@@ -8,6 +8,7 @@ export const paintFilterMenu = () => {
   const { parity, sort } = state;
   const active = [parity && tr(parity === 'odd' ? 'parity' : 'even'), sort !== 'std' && tr(sort)].filter(Boolean);
   $('picked').textContent = active.join(', ') || tr('filters');
+  $('filt').hidden = !LIST_TABS.includes(state.tab);
   $('filt').classList.toggle('on', !!active.length);
   $('filt').firstElementChild.setAttribute('aria-label', [tr('filters'), ...active].join(', '));
   press($('par'), b => b.dataset.p === parity);

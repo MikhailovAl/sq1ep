@@ -114,7 +114,7 @@ const staticPage = i => {
   const counts = [CASES.length, CASES.length, 0, 0, 0];
   html = html.replace(/<b><\/b>/g, () => `<b>${counts.shift()}</b>`);
   for (const [id, content] of [['map', mapHtml()], ['main', listHtml()], ['ten', tenHtml()], ['lang', languagesHtml()],
-    ['left', text('left', { t: CASES.length, r: CASES.length })], ['picked', text('filters')]]) html = fill(html, id, content);
+    ['left', text('left', { r: CASES.length })], ['picked', text('filters')]]) html = fill(html, id, content);
   if (LANGS[i] === 'zh') html = forChina(html);
   return html.replace('/*CODE*/', LANGS[i]).replace('/*DEFS*/', defsHtml).replace('/*HEAD*/', () => headTags(i))
     .replace('/*STYLE*/', () => `${fontFaces(i ? '../' : '')}\n${style.trim()}`)

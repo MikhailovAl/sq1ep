@@ -2,7 +2,7 @@
 import { swapCount } from '../math/layers.js';
 import { CASES } from '../math/cases.js';
 import { $ } from './dom.js';
-import { fitsParity, sortSign, state, statusOf } from './store.js';
+import { LIST_TABS, fitsParity, sortSign, state, statusOf } from './store.js';
 import { tr } from './text.js';
 import { algHtml, caseName, layerPicture, paintBox, pictures, titleHtml } from './pictures.js';
 import { altsHtml } from './alts.js';
@@ -28,8 +28,6 @@ export const mapHtml = () => `<button id="egg" class="known" aria-label="${caseN
 // The ten pictures of one layer
 export const tenHtml = () => CASES.filter(c => c.row === 2).map(c => layerPicture(c.top, 0)).join('');
 export const drawMap = () => { $('map').innerHTML = mapHtml(); };
-
-const LIST_TABS = ['all', 'left', 'doing', 'known'];
 
 export const paintTicks = () => {
   for (const c of CASES) {

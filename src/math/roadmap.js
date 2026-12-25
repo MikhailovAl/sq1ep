@@ -55,32 +55,31 @@ export const rateSet = (set, weights = WEIGHTS) => {
   return rate(set.reduce((times, x, n) => withAlg(times, set.slice(0, n), x), Array(COUNT).fill(Infinity)), weights);
 };
 
-// What to learn next. Yields the current rating, then { alg, rating } of the best next algorithm again and again.
-// Cases with weight 0 are neither counted nor suggested.
-export const learningPlan = function* (known, weights = WEIGHTS) {
+// The order: short algorithms first, parity last. Five short ones come before all: they solve every case without parity,
+// two algorithms at most, and no smaller set does. The filters of the page do not change it.
+const BASE = ['c1-1', 'c2-2', 'c3-3', 'c4-4', 'c1-9']; // Adj/Adj, Opp/Opp, cw U/cw U, ccw U/ccw U, W/Adj
+export const STAGES = ['base', 'even', 'parity'];
+export const stageOf = c => BASE.includes(c.id) ? 0 : c.parity ? 2 : 1;
+const NO_PARITY = CASES.map(c => c.parity ? 0 : c.weight);
+
+// What to learn next: { alg, stage, before, rating } for every unknown case. Of equally long algorithms the one that
+// saves the most goes first. The ratings before and after leave parity out until its stage.
+export const learningPlan = function* (known) {
   before ??= buildBefore();
-  const set = [], open = new Set(CASES.map(c => c.index).filter(i => weights[i]));
+  const set = [], open = new Set(CASES.map(c => c.index));
   let times = Array(COUNT).fill(Infinity);
   const learn = (x, result) => { times = result; set.push(x); open.delete(x); };
   for (const x of known) learn(x, withAlg(times, set, x));
-  yield rate(times, weights);
 
   while (open.size) {
+    const cases = [...open].map(x => CASES[x]), stage = Math.min(...cases.map(stageOf)), staged = cases.filter(c => stageOf(c) === stage);
+    const moves = Math.min(...staged.map(c => c.moves)), weights = stage === 2 ? WEIGHTS : NO_PARITY, old = rate(times, weights);
     let best = null;
-    for (const x of open) {
-      const result = withAlg(times, set, x), rating = rate(result, weights);
-      if (isBetter(rating, best?.rating)) best = { alg: x, rating, result };
+    for (const { index } of staged.filter(c => c.moves === moves)) {
+      const result = withAlg(times, set, index), rating = rate(result, weights);
+      if (isBetter(rating, best?.rating)) best = { alg: index, rating, result };
     }
     learn(best.alg, best.result);
-    yield { alg: best.alg, rating: best.rating };
+    yield { alg: best.alg, stage, before: old, rating: best.rating };
   }
-};
-
-// How many picks are worth learning first: together they give this share of all the time the plan can save
-const CORE = 0.8;
-export const coreSize = (now, picks) => {
-  const reached = [now, ...picks.map(p => p.rating)], start = reached.findIndex(r => !r.lost);
-  if (start < 0) return picks.length;
-  const goal = reached[start].time - CORE * (reached[start].time - reached.at(-1).time);
-  return Math.max(start, reached.findIndex((r, i) => i >= start && r.time <= goal));
 };

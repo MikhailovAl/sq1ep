@@ -22,7 +22,7 @@ const nav = document.querySelector('nav');
 const paint = () => {
   const known = CASES.filter(isKnown).length, left = CASES.length - known;
   $('n').textContent = known;
-  $('left').textContent = left ? tr('left', { t: CASES.length, r: left }) : tr('alldone');
+  $('left').textContent = left ? tr('left', { r: left }) : tr('alldone');
   $('reset').disabled = CASES.every(c => statusOf(c) === 'left');
   paintTicks();
   paintPlanTicks();
@@ -43,8 +43,6 @@ const showTab = () => {
   paintTicks();
   paintFilterMenu();
   press($('tabs'), b => b.dataset.f === tab);
-  const button = $('tabs').querySelector('[aria-pressed=true]');
-  $('tabs').scrollLeft = button.offsetLeft - $('tabs').offsetLeft - 60;
 };
 
 const scrollToList = () => {

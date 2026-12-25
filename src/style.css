@@ -28,7 +28,6 @@ h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 auto 0 0;font-weight:
 #map a:hover{background:#fff}
 #map .known{background:#0b3fd6}
 #map .doing{background:linear-gradient(135deg,#0000 50%,#0b3fd6 50%)}
-.cap{font-size:14px;margin:8px 0 0}
 #flat{padding-top:24px}
 
 /* Tabs and filters */
@@ -36,10 +35,10 @@ nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:2px solid
 nav .in{display:flex;justify-content:space-between;gap:12px;padding-block:8px;position:relative}
 nav button{font:500 16px "Golos Text",system-ui,sans-serif;min-height:44px;padding:0 12px;border:0;border-radius:6px;background:none;color:inherit;cursor:pointer;flex:none;white-space:nowrap}
 nav b{font-weight:400;font-size:14px;opacity:.75;margin-left:4px}
-#tabs{display:flex;overflow-x:auto;scrollbar-width:none;flex:1}
-#tabs::-webkit-scrollbar{display:none}
+#tabs,#tabs div{display:flex}
 #tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 #filt{flex:none}
+#filt svg{display:none;width:22px;height:22px;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 #filt summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;max-width:46vw;padding:0 12px;border:1px solid var(--line);border-radius:6px;font-weight:500;cursor:pointer}
 #filt summary::-webkit-details-marker{display:none}
 #filt summary::after{content:"";flex:none;width:7px;height:7px;border:solid;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
@@ -53,15 +52,38 @@ nav b{font-weight:400;font-size:14px;opacity:.75;margin-left:4px}
 .opts button{flex:1 0 auto}
 .opts button{font-size:15px;min-height:38px;padding:0 10px}
 .opts button[aria-pressed=true]{background:var(--line)}
+/* No room for one row: the four lists with their filters, and the three tools under them */
+@media(max-width:1080px){
+  nav .in{flex-wrap:wrap;gap:4px 8px;padding-block:6px}
+  #tabs{display:contents}
+  #tabs div{flex:1;border:1px solid var(--line);border-radius:8px;padding:2px}
+  #tabs div+div{order:1;flex:1 0 100%}
+  #tabs button{flex:1 1 auto;min-height:42px;padding:0 6px}
+}
+@media(max-width:640px){
+  #tabs button{white-space:normal;font-size:14px;line-height:1.15;padding:0 4px}
+  #tabs div:first-child b{display:block;margin:0;font-size:12px}
+  #picked,#filt summary::after{display:none}
+  #filt svg{display:block}
+  #filt summary{min-height:48px;padding:0 12px}
+}
+@media(max-width:400px){
+  nav .in{padding-inline:8px;column-gap:4px}
+  #tabs button{font-size:13px;padding:0 2px}
+  #tabs button:lang(es),#tabs button:lang(pt),#tabs button:lang(pl){font-size:12px}
+  #filt summary{padding:0 10px}
+}
+@media(max-width:350px){
+  #tabs button:lang(fr){font-size:12px}
+  #tabs button:lang(es),#tabs button:lang(pt){font-size:11px}
+}
 @media(max-width:480px){
   .bar{gap:8px}
   #lang summary{padding:0 10px;gap:8px}
   .bar a{order:1;padding:10px 0}
   .bar a.cof{padding:10px 12px}
   .bar h1{font-size:26px}
-  #tabs button{padding:0 9px;font-size:15px}
   .opts button{font-size:15px;padding:0 9px;min-height:42px}
-  #filt summary{padding:0 10px;font-size:15px}
 }
 
 /* Case list */
@@ -202,12 +224,12 @@ dialog h2{margin:0 0 12px}
 #wipe .red{background:#c8102e;border-color:#c8102e;color:#fff}
 #wipe .red:disabled{opacity:.4;cursor:default}
 footer.in{margin-top:64px;padding-block:0 48px}
-:is(footer details,#learn>details){border-top:1px solid var(--line)}
-:is(footer summary,#learn>details>summary){list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:8px 0;font-size:18px;font-weight:500;cursor:pointer}
-:is(footer summary,#learn>details>summary)::-webkit-details-marker{display:none}
-:is(footer summary,#learn>details>summary)::after{content:"";flex:none;width:9px;height:9px;margin-right:6px;border:solid;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
-:is(footer details,#learn>details)[open]>summary::after{transform:translateY(2px) rotate(225deg)}
-:is(footer details,#learn>details)[open]{padding-bottom:20px}
+footer details{border-top:1px solid var(--line)}
+footer summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:8px 0;font-size:18px;font-weight:500;cursor:pointer}
+footer summary::-webkit-details-marker{display:none}
+footer summary::after{content:"";flex:none;width:9px;height:9px;margin-right:6px;border:solid;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+footer details[open]>summary::after{transform:translateY(2px) rotate(225deg)}
+footer details[open]{padding-bottom:20px}
 .credits{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;border-top:1px solid var(--line);padding-top:24px}
 .thanks ul{display:flex;flex-wrap:wrap;gap:0 28px;margin:0;padding:0;list-style:none}
 .thanks a{display:inline-flex;align-items:center;min-height:44px}

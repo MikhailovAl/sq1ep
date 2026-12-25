@@ -6,7 +6,8 @@ export const save = (key, value) => {
   try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* private mode: works until the tab is closed */ }
 };
 
-const TABS = ['all', 'left', 'doing', 'known', 'combo', 'learn', 'train'];
+export const LIST_TABS = ['all', 'left', 'doing', 'known']; // the filters work only here
+const TABS = [...LIST_TABS, 'combo', 'learn', 'train'];
 const savedTab = load('ep-filter', 'all');
 
 export const state = {
