@@ -29,7 +29,7 @@ An odd number of edge swaps is left. It happens in half of all solves. If you fi
 
 ### What do Adj, Opp, U, Z, H, O and W mean?
 
-They name what the edges of one layer do. Adj: two neighbours swap. Opp: two opposite edges swap. U: three edges cycle, clockwise (cw) or counterclockwise (ccw). Z: two pairs of neighbours swap. H: both opposite pairs swap. O: all four move in a circle. W: all four move in a zigzag.
+They name what the edges of one layer do. Adj: two neighbours swap. Opp: two opposite edges swap. U: three edges cycle, clockwise (cw) or counterclockwise (ccw). Z: two pairs of neighbours swap. H: both opposite pairs swap. O: all four move in a circle. W: all four move in a zigzag. On the cards the top layer comes first: Adj / Opp.
 
 ## Notation
 

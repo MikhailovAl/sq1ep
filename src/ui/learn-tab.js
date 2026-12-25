@@ -4,7 +4,7 @@ import { LOOKS, coreSize, learningPlan } from '../math/roadmap.js';
 import { $ } from './dom.js';
 import { fitsParity, isKnown, sortSign, state } from './store.js';
 import { decimal, tr } from './text.js';
-import { algHtml, caseName, paintBox, pictures } from './pictures.js';
+import { algHtml, caseName, paintBox, pictures, titleHtml } from './pictures.js';
 import { altsHtml } from './alts.js';
 
 let plan = null; // { basis, now, picks, core, start }: start = time per solve before the plan
@@ -36,7 +36,7 @@ const gain = ({ rating, before }) => {
 const cardOf = x =>
   `${pictures(x.c.top, x.c.bottom).replace('>', ` data-n="${x.place ?? ''}">`)}`
   + `<label><input type="checkbox" data-c="${x.c.id}" aria-label="${tr('know')}: ${caseName(x.c)}"></label>`
-  + `${algHtml(x.c)}<small>${x.place ? `<b>${gain(x)}</b>` : ''}${tr('often', { n: Math.round((noParity() ? 288 : 576) / x.c.weight) })} · ${lookName(x.c)}</small>`;
+  + `${titleHtml(x.c)}${algHtml(x.c)}<small>${x.place ? `<b>${gain(x)}</b>` : ''}${tr('often', { n: Math.round((noParity() ? 288 : 576) / x.c.weight) })} · ${lookName(x.c)}</small>`;
 const pickHtml = x => `<div>${cardOf(x)}${altsHtml(x.c)}</div>`;
 
 const picksHtml = picks => `<div class="six">${picks.filter(x => fitsParity(x.c))

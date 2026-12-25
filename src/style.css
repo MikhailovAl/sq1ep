@@ -83,6 +83,8 @@ svg{display:block;width:80px;height:80px}
 .al{margin:2px 0;font-size:17px;font-weight:500}
 .al span{white-space:nowrap}
 small{font-size:13px;color:var(--dim);display:block}
+.nm{font-size:15px;font-weight:700}
+[data-names=hide] .nm,[data-label=hide] .lb{display:none}
 label{display:grid;place-items:center;width:48px;height:48px;cursor:pointer}
 input{appearance:none;width:30px;height:30px;margin:0;border:2px solid var(--ink);border-radius:5px;background:var(--bg);cursor:pointer;display:grid;place-items:center}
 input:checked{background:var(--blue);border-color:var(--blue)}
@@ -109,7 +111,8 @@ article,.six>div{position:relative}
 .alts .al{margin:0;font-size:15px}
 .six{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 28px;margin-top:20px}
 .six>div{display:grid;align-content:start;grid-template-columns:minmax(0,1fr) 48px;border-top:1px solid var(--line);padding:14px 0}
-.six .al,.six small{grid-column:1/-1}
+.six .nm,.six .al,.six small{grid-column:1/-1}
+.six .nm{margin-top:6px}
 .six .al{margin-top:6px}
 .six small b{display:block;margin-top:6px;color:var(--ink)}
 .six .pics{align-items:center}

@@ -134,6 +134,7 @@ codes.forEach((code, i) => {
   check(html.includes(`<html lang="${code}">`), code + ': lang');
   check(texts.preview.title[i].length <= 65 && texts.preview.desc[i].length <= 160 && /SQ1/.test(texts.preview.title[i] + texts.text.about[i]), code + ': title or description');
   check(count(/<article /g) === 99 && count(/id="m-c/g) === 99, code + ': cases are missing');
+  check(count(/<div class="nm"/g) === 99 && count(/<div class="nm"[^>]*>Adj \/ cw U</g) === 1, code + ': names of the cases');
   check(!/data-t="\w+"[^>]*><\//.test(body) && !/\{\w\}|undefined|\/\*[A-Z]+\*\//.test(body), code + ': unfilled text');
   for (const c of CASES) check(body.includes(c.alg.split(' ').find(x => x !== '/').replace(/-/g, '−')), code + ': no algorithm of ' + c.id);
   for (const x of codes) check(html.includes(`<link rel="alternate" hreflang="${x}"`), `${code}: no link to ${x}`);

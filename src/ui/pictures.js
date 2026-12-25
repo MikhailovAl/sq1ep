@@ -42,11 +42,14 @@ export const movesHtml = moves => moves.split(' ').map(x => x === '/' ? x : `<sp
 export const caseLabel = c =>
   `[${[c.slashes, c.moves, ...((swapCount(c.top) + swapCount(c.bottom)) % 2 ? ['P'] : []), ...(c.slashes % 2 ? ['M'] : [])].join('|')}]`;
 // between: another algorithm follows, so there is nothing to realign yet
-export const algHtml = (c, between) => `<div class="al">${movesHtml(state.finish === 'show' && !between && c.finish.some(Boolean) ? `${c.alg} ${c.finish}` : c.alg)}</div><small>${caseLabel(c)}</small>`;
+export const algHtml = (c, between) => `<div class="al">${movesHtml(state.finish === 'show' && !between && c.finish.some(Boolean) ? `${c.alg} ${c.finish}` : c.alg)}</div><small class="lb">${caseLabel(c)}</small>`;
 
 // The case in words: 'Top layer: Adj, Bottom layer: cw U'
 const layerName = type => LAYER_NAMES[type] || tr('solvedl');
 export const caseName = c => `${tr('top')}: ${layerName(c.col)}, ${tr('bottom')}: ${layerName(c.row)}`;
+
+// The short title of a card: 'Adj / cw U', top layer first. Screen readers get caseName instead. The settings can hide it.
+export const titleHtml = c => `<div class="nm" aria-hidden="true">${layerName(c.col)} / ${layerName(c.row)}</div>`;
 
 // A checkbox with three states: empty, half (being learned), ticked
 export const paintBox = (box, c) => {

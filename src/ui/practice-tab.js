@@ -5,7 +5,7 @@ import { timeText } from '../math/time.js';
 import { $, onButton } from './dom.js';
 import { fitsParity, load, save, setPracticeSet, state, statusOf } from './store.js';
 import { tr } from './text.js';
-import { algHtml, movesHtml, pictures } from './pictures.js';
+import { algHtml, movesHtml, pictures, titleHtml } from './pictures.js';
 
 const KEEP = 20, AVERAGE_OF = 5; // times per case: how many are stored and how many count
 const SLAP = 250; // ms: keys hit within this time are one slap of the hands
@@ -60,7 +60,7 @@ const timesHtml = () => {
 };
 const lastHtml = () => !last ? ''
   : `<h2>${tr('last')}<span class="ms">${timeText(last.ms)}</span></h2><div class="res">${pictures(last.c.top, last.c.bottom)}`
-    + `<div>${algHtml(last.c)}</div><button class="sm" id="drop">${tr('drop')}</button></div>`;
+    + `<div>${titleHtml(last.c)}${algHtml(last.c)}</div><button class="sm" id="drop">${tr('drop')}</button></div>`;
 
 // The tab never gets shorter while practicing, so the bands below it stay still
 const holdHeight = () => {

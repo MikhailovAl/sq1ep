@@ -4,7 +4,7 @@ import { CASES } from '../math/cases.js';
 import { $ } from './dom.js';
 import { fitsParity, isKnown, sortSign, state, statusOf } from './store.js';
 import { tr } from './text.js';
-import { algHtml, caseName, layerPicture, paintBox, pictures } from './pictures.js';
+import { algHtml, caseName, layerPicture, paintBox, pictures, titleHtml } from './pictures.js';
 import { altsHtml } from './alts.js';
 
 // Groups by the number of swaps, 'bottom-top'
@@ -12,7 +12,7 @@ const GROUPS = {};
 for (const c of CASES) (GROUPS[`${swapCount(c.bottom)}-${swapCount(c.top)}`] ??= []).push(c);
 const sections = () => document.querySelectorAll('section[data-g]');
 
-const cardHtml = c => `<h3 class="vh">${caseName(c)}</h3>${pictures(c.top, c.bottom)}<div class="txt">${algHtml(c)}${altsHtml(c)}</div>`
+const cardHtml = c => `<h3 class="vh">${caseName(c)}</h3>${pictures(c.top, c.bottom)}<div class="txt">${titleHtml(c)}${algHtml(c)}${altsHtml(c)}</div>`
   + `<label><input type="checkbox" id="k-${c.id}" aria-label="${tr('know')}: ${caseName(c)}"></label>`;
 const card = c => `<article id="${c.id}">${cardHtml(c)}</article>`;
 // After another algorithm was picked. The tick is painted by paintTicks.

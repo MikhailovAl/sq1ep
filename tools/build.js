@@ -73,8 +73,8 @@ const headTags = i => {
   const meta = (kind, list) => list.map(([name, value]) => `<meta ${kind}="${name}" content="${escape(value)}">`);
   return [
     ...(i ? [] : [TO_LANGUAGE]),
-    // before the first picture is drawn
-    `<script>try{document.documentElement.dataset.colors=JSON.parse(localStorage.getItem('ep-colors'))||'wy'}catch{}</script>`,
+    // the settings that style.css reads, before the first card is drawn
+    `<script>for(const[k,v]of[['colors','wy'],['names','show'],['label','show']])try{document.documentElement.dataset[k]=JSON.parse(localStorage.getItem('ep-'+k))||v}catch{}</script>`,
     `<title>${escape(title)}</title>`,
     ...meta('name', [['description', description], ['theme-color', '#ffe500'], ['robots', 'max-image-preview:large']]),
     `<link rel="canonical" href="${address(i)}">`,
