@@ -10,10 +10,11 @@ A free tracker and trainer for all 99 edge permutation (EP) algorithms of the Sq
 
 ## What it does
 
-| My combos | Optimal learning | Practice |
-|---|---|---|
-| Solves cases you have not learned yet with algorithms you already know | Ranks what to learn next, starting from your own ticks | Sets up a random case and times you. Start with Space, stop with any key |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="preview/readme/combos-dark.png"><img src="preview/readme/combos-light.png" width="260" alt="A case solved with two known algorithms"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="preview/readme/learn-dark.png"><img src="preview/readme/learn-light.png" width="260" alt="A numbered list of algorithms to learn next"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="preview/readme/practice-dark.png"><img src="preview/readme/practice-light.png" width="260" alt="A setup, and the Start button of the timer"></picture> |
+<table>
+<tr><th width="33%">My combos</th><th width="33%">Optimal learning</th><th width="33%">Practice</th></tr>
+<tr><td width="33%" valign="top">Solves cases you have not learned yet with algorithms you already know</td><td width="33%" valign="top">Ranks what to learn next, starting from your own ticks</td><td width="33%" valign="top">Sets up a random case and times you. Start with Space, stop with any key</td></tr>
+<tr><td width="33%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="preview/readme/combos-dark.png"><img src="preview/readme/combos-light.png" width="100%" alt="A case solved with two known algorithms"></picture></td><td width="33%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="preview/readme/learn-dark.png"><img src="preview/readme/learn-light.png" width="100%" alt="A numbered list of algorithms to learn next"></picture></td><td width="33%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="preview/readme/practice-dark.png"><img src="preview/readme/practice-light.png" width="100%" alt="A setup, and the Start button of the timer"></picture></td></tr>
+</table>
 
 - **Track.** One click on a case means you are learning it, the second one that you know it. The map shows both.
 - **Choose.** 93 of the 99 cases have more than one published algorithm. The one with the fewest moves is shown first, the others open from the small triangle under the tick.
