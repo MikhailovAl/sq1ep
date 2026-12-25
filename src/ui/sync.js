@@ -13,10 +13,10 @@ export const sendTicks = async () => {
   sending = true;
   try {
     for (let id; (id = Object.keys(state.unsent)[0]);) {
-      const known = state.unsent[id];
+      const mark = state.unsent[id];
       setStatus('saving');
-      await online.doc(id).set({ known });
-      if (state.unsent[id] === known) delete state.unsent[id]; // unless it changed meanwhile
+      await online.doc(id).set({ known: mark === 'known', learning: mark === 'doing' });
+      if (state.unsent[id] === mark) delete state.unsent[id]; // unless it changed meanwhile
       save('ep-pend', state.unsent);
     }
     setStatus('saved');
@@ -34,9 +34,15 @@ export const connect = async onTicks => {
     online.onSnapshot(snapshot => {
       if (snapshot.metadata?.fromCache && !snapshot.docs.length) return;
       state.known = {};
-      for (const doc of snapshot.docs) if (doc.data().known) state.known[doc.id] = true;
+      state.doing = {};
+      const put = (id, mark) => { if (mark) state[mark][id] = true; };
+      for (const doc of snapshot.docs) put(doc.id, doc.data().known ? 'known' : doc.data().learning ? 'doing' : '');
       // ticks made here and not sent yet win
-      for (const id in state.unsent) if (state.unsent[id]) state.known[id] = true; else delete state.known[id];
+      for (const id in state.unsent) {
+        delete state.known[id];
+        delete state.doing[id];
+        put(id, state.unsent[id]);
+      }
       saveTicks();
       onTicks(first);
       if (first) { first = false; setStatus('saved'); sendTicks(); }

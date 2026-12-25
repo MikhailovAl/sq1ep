@@ -6,7 +6,7 @@ import { tr } from './text.js';
 export const askReset = on => {
   $('ask').hidden = !on;
   $('reset').hidden = on;
-  if (on) $('sure').textContent = tr('sure', { n: Object.keys(state.known).length });
+  if (on) $('sure').textContent = tr('sure', { n: Object.keys({ ...state.known, ...state.doing }).length });
 };
 
 export const setupReset = onReset => {

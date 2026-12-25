@@ -1,25 +1,18 @@
-// Filled in by the build from data/texts.js
-const LANGS = /*LANGS*/[], TEXT = /*TEXT*/{};
+// Filled in by the build from data/texts.js. A page of the site has the texts of its own language only and
+// PAGE_LANG is that language. The single-file version has all of them, and PAGE_LANG is -1.
+const LANGS = /*LANGS*/[], TEXT = /*TEXT*/{}, PAGE_LANG = /*PAGE_LANG*/-1;
 
 const findLang = tag => LANGS.findIndex(([code]) => code === (tag || '').slice(0, 2).toLowerCase());
-// Links shared in a language come here as ?lang=ru. A language chosen earlier in this browser wins.
-const linkLang = () => {
-  const url = new URL(location.href), code = url.searchParams.get('lang');
-  if (code === null) return null;
-  url.searchParams.delete('lang');
-  try { history.replaceState(null, '', url); } catch { /* not allowed in an embed */ }
-  return code;
-};
 const firstLang = () => {
   let saved = null;
   try { saved = localStorage.getItem('ep-lang'); } catch { /* no storage */ }
-  return Math.max(0, [saved, linkLang(), ...(navigator.languages || [])].map(findLang).find(i => i >= 0) ?? 0);
+  return Math.max(0, [saved, ...(navigator.languages || [])].map(findLang).find(i => i >= 0) ?? 0);
 };
-let lang = firstLang();
+let lang = PAGE_LANG < 0 ? firstLang() : PAGE_LANG;
 export const langCode = () => LANGS[lang][0];
 
 // The text in the current language; {n} in it is replaced by values.n
-export const tr = (key, values = {}) => TEXT[key][lang].replace(/\{(\w)\}/g, (_, name) => values[name]);
+export const tr = (key, values = {}) => TEXT[key][PAGE_LANG < 0 ? lang : 0].replace(/\{(\w)\}/g, (_, name) => values[name]);
 export const decimal = (x, digits) =>
   x.toLocaleString(LANGS[lang][0], { minimumFractionDigits: digits, maximumFractionDigits: digits });
 
@@ -33,12 +26,25 @@ export const translatePage = () => {
   }
 };
 
-export const setupLanguages = (select, onChange) => {
-  select.innerHTML = LANGS.map(([code, name], i) => `<option value="${i}" lang="${code}">${name}</option>`).join('');
-  select.value = lang;
-  select.addEventListener('change', () => {
-    lang = +select.value;
-    try { localStorage.setItem('ep-lang', LANGS[lang][0]); } catch { /* no storage */ }
+// The menu of languages: links to the pages of the other languages
+export const languagesHtml = () => {
+  const [, current] = LANGS[lang], root = PAGE_LANG > 0 ? '../' : './';
+  return `<summary aria-label="${tr('lang')}: ${current}"><span>${current}</span></summary><ul>` + LANGS.map(([code, name], i) =>
+    `<li><a href="${PAGE_LANG < 0 ? '#' : root + (i ? code + '/' : '')}" lang="${code}" hreflang="${code}"${i === lang ? ' aria-current="true"' : ''}>${name}</a></li>`).join('') + '</ul>';
+};
+export const setupLanguages = (menu, onChange) => {
+  const draw = () => { menu.innerHTML = languagesHtml(); };
+  if (PAGE_LANG < 0) draw();
+  menu.addEventListener('click', e => {
+    const link = e.target.closest('a');
+    if (!link) return;
+    try { localStorage.setItem('ep-lang', link.lang); } catch { /* no storage */ }
+    if (PAGE_LANG >= 0) return; // the link opens the page in that language
+    e.preventDefault();
+    lang = findLang(link.lang);
+    menu.open = false;
+    draw();
     onChange();
+    menu.querySelector('summary').focus();
   });
 };

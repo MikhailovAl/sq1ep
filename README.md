@@ -4,14 +4,14 @@ A tracker for all 99 edge permutation (EP) algorithms of the Square-1 puzzle.
 
 **Open it: https://mikhailoval.github.io/sq1ep/**
 
-- **Track.** Tick the algorithms you know. A 10 × 10 map shows what is left.
+- **Track.** One click on a case means you are learning it, the second one that you know it. A 10 × 10 map shows both.
 - **My combos.** Solves the cases you have not learned yet by chaining algorithms you already know.
 - **Optimal learning.** Ranks what to learn next, starting from your own ticks.
-- **Practice.** Gives you a setup for a random case, from the algorithms you know or from the ones still to learn, and times the solve. Start with Space, stop with any key.
+- **Practice.** Gives you a setup for a random case, from the algorithms you know, the ones you are learning or the ones still to learn, and times the solve. Start with Space, stop with any key.
 - **Share.** Sends a picture of your map with the score and a link.
 - Filter by parity, sort by length, 9 languages, light and dark theme.
 
-It is one static HTML page. Ticks stay in your browser and are not sent anywhere.
+Every language is one static HTML page that can be read without scripts. Ticks stay in your browser and are not sent anywhere.
 
 ## Notation
 
@@ -120,16 +120,21 @@ node tools/build.js && node tools/test.js
 | `src/ui/` | the page: `app.js` ties it together, one file per tab, `pictures.js` draws the diagrams, `store.js` keeps the ticks, `share.js` makes the picture |
 | `src/data/` | `cases.json` is what was read from Sarah Strong's sheet, `more-algs.json` has the algorithms of the other lists, `texts.js` has the texts in 9 languages |
 | `src/page.html`, `src/style.css` | markup and styles |
-| `tools/build.js` | checks everything and writes `index.html` |
+| `tools/build.js` | checks everything and writes one page per language, `sitemap.xml`, `llms.txt` and `artifact/index.html`, a single file that works on its own |
 | `tools/verify.js`, `tools/simulator.js` | check the algorithms on a simulated Square-1 |
 | `tools/bundle.js` | joins the modules into one script |
 | `tools/preview.js` | draws `preview/*.png`, the pictures messengers show for a link (needs Chrome) |
-| `<language>/index.html` | generated: the link card in that language, leads to the site |
-| `tools/test.js` | checks the practice setups and the learning plan |
+| `index.html`, `<language>/index.html` | generated pages with all texts and cases in the HTML; the root address leads to the visitor's language |
+| `fonts/` | [Golos Text](https://github.com/googlefonts/golos-text), SIL Open Font License |
+| `tools/test.js` | checks the practice setups, the learning plan and the built pages |
 
 The build runs every algorithm through a Square-1 simulator and fails if one does not solve its case. That is how 19 errors in the source sheet were found and corrected. It also fails if a text is missing in any language.
 
-`index.html` is generated, do not edit it by hand.
+The generated files are not to be edited by hand.
+
+## Accessibility
+
+The target is WCAG 2.2 AA: everything works with a keyboard, states are not shown by color alone, text contrast is at least 4.5:1, and the pages work at a width of 320 px and with text enlarged to 200%. If something is hard to use, please open an issue.
 
 ## Credits
 

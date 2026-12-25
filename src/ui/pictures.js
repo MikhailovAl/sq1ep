@@ -1,9 +1,11 @@
 import { cyclesOf, swapCount } from '../math/layers.js';
 import { tr } from './text.js';
+import { statusOf } from './store.js';
 
 // Middle of every edge in a 100 x 100 picture: top, right, bottom, left
 const EDGES = [[50, 17], [83, 50], [50, 83], [17, 50]];
-const EDGE_NAMES = [['UB', 'UR', 'UF', 'UL'], ['DF', 'DR', 'DB', 'DL']];
+// Names of the 10 pictures of a layer, in the order of the map
+const LAYER_NAMES = ['', 'Adj', 'Opp', 'cw U', 'ccw U', 'Z', 'H', 'cw O', 'ccw O', 'W'];
 const BLUE = '#0b3fd6', INK = '#111', PAPER = ['#ffe500', '#fff'];
 
 const CUTS = (() => {
@@ -23,13 +25,14 @@ const arrows = cycle => cycle.length === 2 ? arrow(...cycle, true)
 // side: 0 top layer, 1 bottom layer
 export const layerPicture = (p, side) =>
   `<svg viewBox="0 0 100 100" role="img" aria-label="${tr(side ? 'bottom' : 'top')}">`
-  + `<rect x="2" y="2" width="96" height="96" fill="${PAPER[side]}" stroke="${INK}" stroke-width="4"/>`
-  + `<g stroke="${INK}" stroke-width="2">${CUTS}</g>${cyclesOf(p).map(arrows).join('')}</svg>`;
+  + `<use href="#lay${side}"/>${cyclesOf(p).map(arrows).join('')}</svg>`;
 export const picturePair = (top, bottom) => `${layerPicture(top, 0)}${layerPicture(bottom, 1)}`;
 export const pictures = (top, bottom) => `<div class="pics">${picturePair(top, bottom)}</div>`;
 
-export const addArrowHead = () => document.body.insertAdjacentHTML('beforeend',
-  `<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${BLUE}"/></marker></defs></svg>`);
+// Shared parts of all pictures: the empty layers and the arrow head
+const paper = side => `<g id="lay${side}" stroke="${INK}"><rect x="2" y="2" width="96" height="96" fill="${PAPER[side]}" stroke-width="4"/><g stroke-width="2">${CUTS}</g></g>`;
+export const defsHtml = () =>
+  `<svg class="defs" aria-hidden="true"><defs>${paper(0)}${paper(1)}<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${BLUE}"/></marker></defs></svg>`;
 
 // '/ 3,0 /' -> '/ (3,0) /' that breaks only between moves
 export const movesHtml = moves => moves.split(' ')
@@ -39,6 +42,13 @@ export const caseLabel = c =>
   `[${[c.slashes, c.moves, ...((swapCount(c.top) + swapCount(c.bottom)) % 2 ? ['P'] : []), ...(c.slashes % 2 ? ['M'] : [])].join('|')}]`;
 export const algHtml = c => `<div class="al">${movesHtml(c.alg)}</div><small>${caseLabel(c)}</small>`;
 
-// The swaps in words, for screen readers
-export const swapNames = c => [c.top, c.bottom]
-  .flatMap((p, side) => cyclesOf(p).map(cycle => `(${cycle.map(i => EDGE_NAMES[side][i]).join(' ')})`)).join(' ');
+// The case in words: 'Top layer: Adj, Bottom layer: cw U'
+const layerName = type => LAYER_NAMES[type] || tr('solvedl');
+export const caseName = c => `${tr('top')}: ${layerName(c.col)}, ${tr('bottom')}: ${layerName(c.row)}`;
+
+// A checkbox with three states: empty, half (being learned), ticked
+export const paintBox = (box, c) => {
+  const status = statusOf(c);
+  box.checked = status === 'known';
+  box.indeterminate = status === 'doing';
+};

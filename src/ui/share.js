@@ -1,7 +1,7 @@
 // Share: a picture with the map and the score, plus the link to the site
 import { CASES } from '../math/cases.js';
 import { $ } from './dom.js';
-import { isKnown } from './store.js';
+import { isKnown, statusOf } from './store.js';
 import { langCode, tr } from './text.js';
 
 const SITE = 'https://mikhailoval.github.io/sq1ep/';
@@ -33,10 +33,15 @@ const drawResult = known => {
   // the first cell is the solved case, blue as on the page
   for (const c of [{ row: 0, col: 0 }, ...CASES]) {
     const x = MARGIN + c.col * step, y = 290 + c.row * step;
-    g.fillStyle = !c.id || known.includes(c) ? '#0b3fd6' : '#ffe500';
+    const status = c.id ? statusOf(c) : 'known';
+    g.fillStyle = status === 'known' ? '#0b3fd6' : '#ffe500';
     g.beginPath();
     g.roundRect(x + 2.5, y + 2.5, size - 5, size - 5, 5);
     g.fill();
+    if (status === 'doing') {
+      g.fillStyle = '#0b3fd6';
+      g.fill(new Path2D(`M${x + size - 3} ${y + 3}V${y + size - 3}H${x + 3}Z`));
+    }
     g.stroke();
   }
   return new Promise((resolve, reject) =>
@@ -48,6 +53,7 @@ const showDialog = () => {
   address = URL.createObjectURL(file);
   $('shot').src = $('download').href = address;
   $('download').download = file.name;
+  $('shot').alt = tr('sharetext', { n: CASES.filter(isKnown).length, t: CASES.length });
   $('copy').textContent = tr('copy');
   $('link').value = linkToSite();
   $('card').showModal();

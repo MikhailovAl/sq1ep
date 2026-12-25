@@ -96,3 +96,25 @@ check(rateSet(known17).time >= totalBefore, 'longer algorithms made the plan fas
 for (const i of known17) chooseAlg(PLAN_CASES[i], '');
 check(rateSet(known17).time === totalBefore, 'the choice was not undone');
 console.log('choice of algorithms checked');
+
+// the built pages: complete without the script, and the numbers in the answers are right
+const fs = require('fs'), path = require('path');
+const { texts } = require('./bundle.js');
+const file = name => fs.readFileSync(path.join(__dirname, '..', name), 'utf8');
+const codes = texts.list.map(([code]) => code);
+codes.forEach((code, i) => {
+  const html = file(i ? `${code}/index.html` : 'index.html'), body = html.slice(html.indexOf('<body>'), html.lastIndexOf('<script>'));
+  const count = pattern => (body.match(pattern) || []).length;
+  check(html.includes(`<html lang="${code}">`), code + ': lang');
+  check(count(/<article /g) === 99 && count(/id="m-c/g) === 99, code + ': cases are missing');
+  check(!/data-t="\w+"[^>]*><\//.test(body) && !/\{\w\}|undefined|\/\*[A-Z]+\*\//.test(body), code + ': unfilled text');
+  for (const c of CASES) check(body.includes(c.alg.split(' ').find(x => x !== '/').replace(/-/g, '−')), code + ': no algorithm of ' + c.id);
+  for (const x of codes) check(html.includes(`<link rel="alternate" hreflang="${x}"`), `${code}: no link to ${x}`);
+  const ids = [...body.matchAll(/ id="([^"]+)"/g)].map(m => m[1]);
+  check(new Set(ids).size === ids.length, code + ': an id is used twice');
+  JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
+  const lengths = CASES.map(c => c.moves), mean = CASES.reduce((n, c) => n + c.weight * c.moves, 0) / 575;
+  for (const [key, numbers] of [['a2', [99, 49, 50]], ['a3', [6]], ['a4', [49]], ['a5', [Math.min(...lengths), Math.max(...lengths), Math.round(mean)]]])
+    for (const n of numbers) check(texts.text[key][i].includes(n), `${code}: ${key} does not say ${n}`);
+});
+console.log('pages checked:', codes.length);

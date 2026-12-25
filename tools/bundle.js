@@ -12,10 +12,14 @@ const DATA = {
   '/*CASES*/[]': () => '[\n' + cases.map(c => JSON.stringify(c)).join(',\n') + ']',
   '/*LISTS*/[]': () => JSON.stringify(['Sarah Strong', ...more.map(x => x.name)]),
   '/*LANGS*/[]': () => JSON.stringify(texts.list),
-  '/*TEXT*/{}': () => JSON.stringify(texts.text),
+  // a page has the texts of its own language, the single-file version (page -1) has all of them
+  '/*TEXT*/{}': page => JSON.stringify(page < 0 ? texts.text
+    : Object.fromEntries(Object.entries(texts.text).map(([key, row]) => [key, [row[page]]]))),
+  '/*PAGE_LANG*/-1': page => String(page),
 };
 
-const bundle = entry => {
+// page: the number of the language in texts.list, or -1
+const bundle = (entry, page = -1) => {
   const files = new Map(); // file -> { code, exports, imports }
   const parts = [];
   const add = file => {
@@ -43,7 +47,7 @@ const bundle = entry => {
       throw new Error(`${name} uses ${x} without importing it from ${other.name}`);
 
   let script = parts.join('\n\n');
-  for (const [mark, value] of Object.entries(DATA)) script = script.replace(mark, value);
+  for (const [mark, value] of Object.entries(DATA)) script = script.replace(mark, () => value(page));
   return script;
 };
 

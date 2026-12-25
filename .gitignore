@@ -2,3 +2,5 @@
 .claude/
 # source sheet, author unknown, not redistributed
 ep.pdf
+# generated single-file version
+artifact/

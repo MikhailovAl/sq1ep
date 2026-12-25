@@ -1,14 +1,13 @@
 import { CASES } from '../math/cases.js';
 import { $, onButton, press } from './dom.js';
-import { fitsParity, isKnown, setKnown, setParity, setSort, setTab, state } from './store.js';
+import { fitsParity, isKnown, setParity, setSort, setTab, state, statusOf, stepStatus } from './store.js';
 import { setupLanguages, tr, translatePage } from './text.js';
-import { addArrowHead, layerPicture } from './pictures.js';
-import { drawList, drawMap, filterList, paintTicks, redrawCard, sortList } from './list.js';
+import { drawList, drawMap, filterList, paintTicks, redrawCard, sortList, tenHtml } from './list.js';
 import { pickAlg } from './alts.js';
 import { drawCombos, findCombos } from './combos-tab.js';
 import { mapCardHtml, paintPlanTicks, redrawPlan, showPlan } from './learn-tab.js';
 import { forgetHeight, leavePractice, setupPractice, showPractice } from './practice-tab.js';
-import { paintFilterMenu, setupFilterMenu } from './filter-menu.js';
+import { paintFilterMenu, setupMenu } from './filter-menu.js';
 import { hideTip, setupTip, showTip } from './tip.js';
 import { setupShare } from './share.js';
 import { askReset, setupReset } from './reset.js';
@@ -21,12 +20,12 @@ const paint = () => {
   const known = CASES.filter(isKnown).length, left = CASES.length - known;
   $('n').textContent = known;
   $('left').textContent = left ? tr('left', { t: CASES.length, r: left }) : tr('alldone');
-  $('reset').disabled = !known;
+  $('reset').disabled = CASES.every(c => statusOf(c) === 'left');
   paintTicks();
   paintPlanTicks();
 
-  const shown = CASES.filter(fitsParity), shownKnown = shown.filter(isKnown).length, combos = findCombos();
-  const counts = [shown.length, shown.length - shownKnown, shownKnown, combos.length];
+  const shown = CASES.filter(fitsParity), combos = findCombos();
+  const counts = [shown.length, ...['left', 'doing', 'known'].map(x => shown.filter(c => statusOf(c) === x).length), combos.length];
   $('tabs').querySelectorAll('b').forEach((b, i) => { b.textContent = counts[i]; });
   if (state.tab === 'combo') drawCombos(combos);
 };
@@ -38,6 +37,7 @@ const showTab = () => {
   if (tab === 'learn') showPlan();
   if (tab === 'train') showPractice(); else leavePractice();
   filterList();
+  paintTicks();
   paintFilterMenu();
   press($('tabs'), b => b.dataset.f === tab);
   const button = $('tabs').querySelector('[aria-pressed=true]');
@@ -54,22 +54,24 @@ const eggHtml = () =>
   `<b>${tr('eggh')}</b><p>${[tr('egg'), !CASES.every(isKnown) && tr('almost')].filter(Boolean).join(' ')}</p>`;
 const showCell = cell => showTip(cell, cell.id === 'egg' ? eggHtml() : mapCardHtml(CASES.find(c => 'm-' + c.id === cell.id)));
 
-const redraw = () => {
-  forgetHeight();
+// The pages of the site come with all of this already in the HTML
+const drawPage = () => {
   translatePage();
   drawMap();
   drawList();
+  $('ten').innerHTML = tenHtml();
+};
+const redraw = () => {
+  forgetHeight();
   askReset(false);
-  $('ten').innerHTML = CASES.filter(c => c.row === 2).map(c => layerPicture(c.top, 0)).join('');
   paintStatus();
   sortList();
   paint();
   showTab();
 };
 
-addArrowHead();
-setupLanguages($('lang'), redraw);
-setupFilterMenu();
+setupLanguages($('lang'), () => { drawPage(); redraw(); });
+for (const id of ['filt', 'lang']) setupMenu($(id));
 setupPractice();
 setupShare();
 setupTip($('map'), showCell);
@@ -78,7 +80,7 @@ setupReset(() => { paint(); showTab(); sendTicks(); });
 $('main').addEventListener('change', e => {
   const card = e.target.closest('article');
   if (!card) return;
-  setKnown(card.id, e.target.checked);
+  stepStatus(CASES.find(c => c.id === card.id));
   paint();
   sendTicks();
 });
@@ -116,5 +118,6 @@ for (const link of document.querySelectorAll('a[href="#math"]')) link.addEventLi
 // cards jumped to must not hide under the sticky bar
 new ResizeObserver(() => { document.documentElement.style.scrollPaddingTop = nav.offsetHeight + 4 + 'px'; }).observe(nav);
 
+if ($('main').firstElementChild) for (const c of CASES) { if (c.alg !== c.algs[0].alg) redrawCard(c); } else drawPage();
 redraw();
 connect(first => { paint(); if (first) showTab(); });

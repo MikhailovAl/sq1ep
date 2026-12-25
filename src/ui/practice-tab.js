@@ -2,7 +2,7 @@
 import { CASES } from '../math/cases.js';
 import { practiceSetup } from '../math/setup.js';
 import { $, onButton } from './dom.js';
-import { fitsParity, isKnown, load, save, setPracticeSet, state } from './store.js';
+import { fitsParity, load, save, setPracticeSet, state, statusOf } from './store.js';
 import { decimal, tr } from './text.js';
 import { algHtml, movesHtml, pictures } from './pictures.js';
 
@@ -24,7 +24,7 @@ const average = c => {
 };
 const saveTimes = () => save('ep-times', times);
 const running = () => !!round?.startedAt;
-const casesOf = set => CASES.filter(c => isKnown(c) === (set === 'known') && fitsParity(c));
+const casesOf = set => CASES.filter(c => statusOf(c) === set && fitsParity(c));
 const pool = () => casesOf(state.practiceSet);
 
 // Frequent, slow and untried cases are more likely; the same case does not come twice in a row
@@ -45,7 +45,7 @@ const nextRound = () => {
 };
 
 // Stays in place while the clock runs, but cannot be pressed
-const setsHtml = () => `<div class="sets" role="group" aria-label="${tr('train')}">${[['known', 'known'], ['left', 'todo']].map(([set, name]) =>
+const setsHtml = () => `<div class="sets" role="group" aria-label="${tr('train')}">${[['known', 'known'], ['doing', 'doing'], ['left', 'todo']].map(([set, name]) =>
   `<button data-set="${set}" aria-pressed="${set === state.practiceSet}"${running() ? ' disabled' : ''}>${tr(name)} <b>${casesOf(set).length}</b></button>`).join('')}</div>`;
 const confirmHtml = (question, id) =>
   `${question}<button class="sm red" data-delete="${id}">${tr('del')}</button><button class="sm" data-delete="">${tr('no')}</button>`;

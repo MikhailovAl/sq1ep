@@ -14,12 +14,12 @@ export const paintFilterMenu = () => {
   press($('order'), b => b.dataset.o === sort);
 };
 
-export const setupFilterMenu = () => {
-  const menu = $('filt');
+// Closes an open menu on a click elsewhere and on Escape
+export const setupMenu = menu => {
   addEventListener('click', e => { if (!menu.contains(e.target)) menu.open = false; });
   addEventListener('keydown', e => {
     if (e.key !== 'Escape' || !menu.open) return;
     menu.open = false;
-    menu.firstElementChild.focus();
+    menu.querySelector('summary').focus();
   });
 };

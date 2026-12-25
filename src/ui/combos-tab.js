@@ -36,6 +36,6 @@ export const drawCombos = combos => {
     + list.sort((a, b) => sortSign() * (a.moves - b.moves)).map(comboHtml).join('')).join('');
   const anyKnown = CASES.some(isKnown);
   const intro = !anyKnown ? 'comboempty' : !combos.length && !unreachable ? 'done' : 'combointro';
-  $('combo').innerHTML = `<p>${tr(intro)}</p>${groups}`
+  $('combo').innerHTML = `<h2 class="vh">${tr('combo')}</h2><p>${tr(intro)}</p>${groups}`
     + (anyKnown && unreachable ? `<p>${tr('lost', { n: unreachable })}</p>` : '');
 };

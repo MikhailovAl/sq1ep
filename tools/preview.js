@@ -1,4 +1,4 @@
-// Draws the pictures that messengers show for a link: preview/<language>.png. Needs Chrome or Chromium; CHROME=path if it is elsewhere.
+// Draws the pictures that messengers show for a link: preview/<language>.png, and the icon preview/icon.png. Needs Chrome or Chromium; CHROME=path if it is elsewhere.
 // Run it after changing the texts or the design; the pictures are kept in the repository.
 const fs = require('fs'), os = require('os'), path = require('path');
 const { promisify } = require('util');
@@ -26,17 +26,18 @@ i{aspect-ratio:1;border:3px solid #111;border-radius:4px}.on{background:#0b3fd6}
 (async () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'sq1ep-'));
   fs.mkdirSync(OUT, { recursive: true });
+  const icon = `<style>body{margin:0}svg{display:block;width:180px;height:180px}</style>${fs.readFileSync(path.join(OUT, 'icon.svg'), 'utf8')}`;
   const draw = async (lang, i) => {
     const page = path.join(tmp, lang[0] + '.html');
-    fs.writeFileSync(page, html(lang, i));
-    await execFile(CHROME, ['--headless', '--disable-gpu', '--hide-scrollbars', '--window-size=1200,630', '--force-device-scale-factor=1',
+    fs.writeFileSync(page, i < 0 ? icon : html(lang, i));
+    await execFile(CHROME, ['--headless', '--disable-gpu', '--hide-scrollbars', i < 0 ? '--window-size=180,180' : '--window-size=1200,630', '--force-device-scale-factor=1',
       '--virtual-time-budget=5000', `--user-data-dir=${path.join(tmp, 'profile-' + lang[0])}`,
       `--screenshot=${path.join(OUT, lang[0] + '.png')}`, 'file://' + page], { timeout: 40000 });
     console.log('drawn:', lang[0]);
   };
   try {
     // three at a time
-    const queue = texts.list.map((lang, i) => [lang, i]);
+    const queue = [...texts.list.map((lang, i) => [lang, i]), [['icon'], -1]];
     await Promise.all([1, 2, 3].map(async () => { while (queue.length) await draw(...queue.shift()); }));
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 })().catch(error => { console.error(error); process.exit(1); });
