@@ -2,10 +2,12 @@
 import { CASES } from '../math/cases.js';
 import { $ } from './dom.js';
 import { isKnown } from './store.js';
-import { tr } from './text.js';
+import { langCode, tr } from './text.js';
 
 const SITE = 'https://mikhailoval.github.io/sq1ep/';
 const WIDTH = 1080, HEIGHT = 1350, MARGIN = 90, GAP = 8;
+// Every language but English has its own address, so that messengers show the card in that language
+const linkToSite = () => langCode() === 'en' ? SITE : `${SITE}${langCode()}/`;
 let file = null, address = '';
 
 const drawResult = known => {
@@ -47,14 +49,14 @@ const showDialog = () => {
   $('shot').src = $('download').href = address;
   $('download').download = file.name;
   $('copy').textContent = tr('copy');
-  $('link').value = SITE;
+  $('link').value = linkToSite();
   $('card').showModal();
 };
 
 const share = async () => {
   const known = CASES.filter(isKnown);
   file = new File([await drawResult(known)], 'square-1-ep.png', { type: 'image/png' });
-  const message = { files: [file], text: tr('sharetext', { n: known.length, t: CASES.length }), url: SITE };
+  const message = { files: [file], text: tr('sharetext', { n: known.length, t: CASES.length }), url: linkToSite() };
   if (!navigator.canShare?.(message)) return showDialog();
   try { await navigator.share(message); } catch (error) {
     if (error.name !== 'AbortError') showDialog(); // AbortError: the person closed the menu
@@ -67,7 +69,7 @@ export const setupShare = () => {
   $('card').addEventListener('click', e => { if (e.target === $('card')) $('card').close(); });
   $('copy').addEventListener('click', async () => {
     try {
-      await navigator.clipboard.writeText(SITE);
+      await navigator.clipboard.writeText(linkToSite());
       $('copy').textContent = tr('copied');
     } catch { $('link').select(); } // no access to the clipboard: the link is ready to be copied by hand
   });

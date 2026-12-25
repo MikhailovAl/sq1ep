@@ -2,12 +2,21 @@
 const LANGS = /*LANGS*/[], TEXT = /*TEXT*/{};
 
 const findLang = tag => LANGS.findIndex(([code]) => code === (tag || '').slice(0, 2).toLowerCase());
+// Links shared in a language come here as ?lang=ru. A language chosen earlier in this browser wins.
+const linkLang = () => {
+  const url = new URL(location.href), code = url.searchParams.get('lang');
+  if (code === null) return null;
+  url.searchParams.delete('lang');
+  try { history.replaceState(null, '', url); } catch { /* not allowed in an embed */ }
+  return code;
+};
 const firstLang = () => {
   let saved = null;
   try { saved = localStorage.getItem('ep-lang'); } catch { /* no storage */ }
-  return Math.max(0, [saved, ...(navigator.languages || [])].map(findLang).find(i => i >= 0) ?? 0);
+  return Math.max(0, [saved, linkLang(), ...(navigator.languages || [])].map(findLang).find(i => i >= 0) ?? 0);
 };
 let lang = firstLang();
+export const langCode = () => LANGS[lang][0];
 
 // The text in the current language; {n} in it is replaced by values.n
 export const tr = (key, values = {}) => TEXT[key][lang].replace(/\{(\w)\}/g, (_, name) => values[name]);

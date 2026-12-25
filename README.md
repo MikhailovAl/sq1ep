@@ -107,6 +107,8 @@ node tools/build.js && node tools/test.js
 | `tools/build.js` | checks everything and writes `index.html` |
 | `tools/verify.js`, `tools/simulator.js` | check the algorithms on a simulated Square-1 |
 | `tools/bundle.js` | joins the modules into one script |
+| `tools/preview.js` | draws `preview/*.png`, the pictures messengers show for a link (needs Chrome) |
+| `<language>/index.html` | generated: the link card in that language, leads to the site |
 | `tools/test.js` | checks the practice setups and the learning plan |
 
 The build runs every algorithm through a Square-1 simulator and fails if one does not solve its case. That is how 19 errors in the source sheet were found and corrected. It also fails if a text is missing in any language.
