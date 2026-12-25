@@ -1,17 +1,27 @@
 # Square-1 EP
 
-A tracker for all 99 edge permutation (EP) algorithms of the Square-1 puzzle.
+A free tracker and trainer for all 99 edge permutation (EP) algorithms of the Square-1 puzzle. It works in the browser, without an account.
 
-**Open it: https://mikhailoval.github.io/sq1ep/**
+### [Open the site →](https://mikhailoval.github.io/sq1ep/)
 
-- **Track.** One click on a case means you are learning it, the second one that you know it. A 10 × 10 map shows both.
-- **My combos.** Solves the cases you have not learned yet by chaining algorithms you already know.
-- **Optimal learning.** Ranks what to learn next, starting from your own ticks.
-- **Practice.** Gives you a setup for a random case, from the algorithms you know, the ones you are learning or the ones still to learn, and times the solve. Start with Space, stop with any key.
+[English](https://mikhailoval.github.io/sq1ep/?lang=en) · [中文](https://mikhailoval.github.io/sq1ep/zh/) · [Deutsch](https://mikhailoval.github.io/sq1ep/de/) · [Español](https://mikhailoval.github.io/sq1ep/es/) · [Français](https://mikhailoval.github.io/sq1ep/fr/) · [Português](https://mikhailoval.github.io/sq1ep/pt/) · [Polski](https://mikhailoval.github.io/sq1ep/pl/) · [Русский](https://mikhailoval.github.io/sq1ep/ru/) · [Українська](https://mikhailoval.github.io/sq1ep/uk/)
+
+<a href="https://mikhailoval.github.io/sq1ep/"><picture><source media="(prefers-color-scheme: dark)" srcset="preview/readme/page-dark.png"><img src="preview/readme/page-light.png" width="100%" alt="The start page: 30 of 99 algorithms known, and a 10 by 10 map of the cases"></picture></a>
+
+## What it does
+
+| My combos | Optimal learning | Practice |
+|---|---|---|
+| Solves cases you have not learned yet with algorithms you already know | Ranks what to learn next, starting from your own ticks | Sets up a random case and times you. Start with Space, stop with any key |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="preview/readme/combos-dark.png"><img src="preview/readme/combos-light.png" width="260" alt="A case solved with two known algorithms"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="preview/readme/learn-dark.png"><img src="preview/readme/learn-light.png" width="260" alt="A numbered list of algorithms to learn next"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="preview/readme/practice-dark.png"><img src="preview/readme/practice-light.png" width="260" alt="A setup, and the Start button of the timer"></picture> |
+
+- **Track.** One click on a case means you are learning it, the second one that you know it. The map shows both.
+- **Choose.** 93 of the 99 cases have more than one published algorithm. The one with the fewest moves is shown first, the others open from the small triangle under the tick.
+- **Settings.** Layer colors (yellow, white or black), `M U D` instead of `(1,1) (3,0) (0,3)`, turns after the last slash shown or hidden.
 - **Share.** Sends a picture of your map with the score and a link.
-- Filter by parity, sort by length, 9 languages, light and dark theme.
+- **Also.** Parity filter, sorting by length, light and dark theme.
 
-Every language is one static HTML page that can be read without scripts. Ticks stay in your browser and are not sent anywhere.
+Every language is one static HTML page that can be read without scripts. Ticks and times stay in your browser and are not sent anywhere.
 
 ## Notation
 
@@ -26,7 +36,17 @@ Under every algorithm there is a label such as `[13|26|P|M]`:
 | `P` | parity: the case needs an odd number of edge swaps |
 | `M` | odd number of slashes, so the middle layer changes shape |
 
-Turns after the last slash are left out on purpose: you have to realign the layers at the end anyway.
+Turns after the last slash are hidden by default: you have to realign the layers at the end anyway. The settings can show them; the label never counts them.
+
+The settings also have a short notation. Only whole moves are replaced, all others stay as numbers, and slashes stay too:
+
+| Move | Short | | Move | Short |
+|---|---|---|---|---|
+| `(3,0)` | `U` | | `(-3,0)` | `U'` |
+| `(0,3)` | `D` | | `(0,-3)` | `D'` |
+| `(1,1)` | `M` | | `(-1,-1)` | `M'` |
+
+The move `M` has nothing to do with the `M` in the label.
 
 ## The math
 
@@ -117,18 +137,18 @@ node tools/build.js && node tools/test.js
 | Path | Purpose |
 |---|---|
 | `src/math/` | the math, without any page code: `layers.js` (permutations), `cases.js`, `combos.js` (My combos), `roadmap.js` (Optimal learning), `setup.js` (practice setups) |
-| `src/ui/` | the page: `app.js` ties it together, one file per tab, `pictures.js` draws the diagrams, `store.js` keeps the ticks, `share.js` makes the picture |
+| `src/ui/` | the page: `app.js` ties it together, one file per tab, `pictures.js` draws the diagrams, `store.js` keeps the ticks, `settings.js` is the settings menu, `share.js` makes the picture |
 | `src/data/` | `cases.json` is what was read from Sarah Strong's sheet, `more-algs.json` has the algorithms of the other lists, `texts.js` has the texts in 9 languages |
 | `src/page.html`, `src/style.css` | markup and styles |
 | `tools/build.js` | checks everything and writes one page per language, `sitemap.xml`, `llms.txt` and `artifact/index.html`, a single file that works on its own |
 | `tools/verify.js`, `tools/simulator.js` | check the algorithms on a simulated Square-1 |
 | `tools/bundle.js` | joins the modules into one script |
-| `tools/preview.js` | draws `preview/*.png`, the pictures messengers show for a link (needs Chrome) |
+| `tools/preview.js` | draws `preview/`: the pictures messengers show for a link, the card of this repository and the screenshots above (needs Chrome) |
 | `index.html`, `<language>/index.html` | generated pages with all texts and cases in the HTML; the root address leads to the visitor's language |
 | `fonts/` | [Golos Text](https://github.com/googlefonts/golos-text), SIL Open Font License |
-| `tools/test.js` | checks the practice setups, the learning plan and the built pages |
+| `tools/test.js` | checks the practice setups, the learning plan, the notations and the built pages |
 
-The build runs every algorithm through a Square-1 simulator and fails if one does not solve its case. That is how 19 errors in the source sheet were found and corrected. It also fails if a text is missing in any language.
+The build runs every algorithm through a Square-1 simulator and fails if one does not solve its case. That is how 19 cells of the source sheet that needed a change were found. It also fails if a text is missing in any language.
 
 The generated files are not to be edited by hand.
 
@@ -140,7 +160,7 @@ The target is WCAG 2.2 AA: everything works with a keyboard, states are not show
 
 No algorithm here was generated: all of them come from published lists.
 
-- [Sarah Strong's EP sheet](https://sarah.cubing.net/square-1/ep), one algorithm for each of the 99 cases. 19 misprints are corrected by `tools/verify.js`.
+- [Sarah Strong's EP sheet](https://sarah.cubing.net/square-1/ep), one algorithm for each of the 99 cases. 19 cells are changed by `tools/verify.js`: in 11 the turns before the algorithm did not match the picture, and 8 algorithms stood in the cell of the mirrored case. The latter may be a different convention rather than a mistake.
 - [EP list](https://docs.google.com/spreadsheets/d/16lJ3YvrVJOi6AxkrM2W4MfRVQCbJWiKd_yjCTaMs8QA/edit), a shared Google sheet
 - [SpeedCubeDB](https://speedcubedb.com/a/SQ1/SQ1EP)
 - [CubeZone](https://www.cubezone.be/square1step5.html) by Lars Vandenbergh
@@ -148,7 +168,7 @@ No algorithm here was generated: all of them come from published lists.
 
 The build runs every algorithm on a simulated Square-1, assigns it to the case it solves and leaves out those that solve none. The algorithm with the fewest moves is shown first; the others are folded under it, and picking one makes it the case's algorithm everywhere on the page.
 
-The look is inspired by [CubeZone](https://www.cubezone.be/square1step5.html).
+The look is inspired by CubeZone.
 
 Translations other than English could use a check by native speakers. Corrections to `src/data/texts.js` are welcome.
 
