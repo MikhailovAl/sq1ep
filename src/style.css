@@ -9,10 +9,11 @@
 *{box-sizing:border-box;min-width:0}
 html{background:var(--y)}
 html.down{background:var(--bg)}
-body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+/* the shadows cover the part of a pixel that is left at the right edge of some windows */
+body{margin:0;min-height:100vh;box-shadow:1px 0 var(--bg);background:var(--bg);color:var(--ink);font:16px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip}
 
 /* Header and map */
-header{background:var(--y);color:#111}
+header{background:var(--y);box-shadow:1px 0 var(--y);color:#111}
 .in{max-width:1240px;margin:auto;padding-inline:max(4vw,16px)}
 header .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:24px 48px;align-items:center;padding-block:16px 32px}
 .bar{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}

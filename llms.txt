@@ -9,7 +9,7 @@ Source code: https://github.com/MikhailovAl/sq1ep
 
 ### What is EP on Square-1?
 
-Edge permutation. The corners are already in place, and one algorithm puts the edges of both layers where they belong.
+The last step of the solve: edge permutation. The corners are already in place, and one algorithm puts the edges of both layers where they belong.
 
 ### How many EP algorithms are there?
 
@@ -22,10 +22,6 @@ No. 6 well-chosen algorithms solve every case in at most two steps. More algorit
 ### What is parity in EP?
 
 An odd number of edge swaps is left. It happens in half of all solves. If you fix it in cubeshape (CSP), 49 algorithms are enough.
-
-### How long are the algorithms?
-
-From 10 to 28 moves, about 20 on average. Slashes count as moves.
 
 ## Notation
 

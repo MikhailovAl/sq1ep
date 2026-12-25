@@ -91,7 +91,7 @@ node tools/build.js && node tools/test.js
 
 | Path | Purpose |
 |---|---|
-| `src/math/` | the math, without any page code: `layers.js` (permutations), `cases.js`, `combos.js` (My combos), `roadmap.js` (Optimal learning), `setup.js` (practice setups) |
+| `src/math/` | the math, without any page code: `layers.js` (permutations), `cases.js`, `combos.js` (My combos), `roadmap.js` (Optimal learning), `setup.js` (practice setups), `time.js` (how times are written) |
 | `src/ui/` | the page: `app.js` ties it together, one file per tab, `pictures.js` draws the diagrams, `store.js` keeps the ticks, `settings.js` is the settings menu, `share.js` makes the picture |
 | `src/data/` | `cases.json` is what was read from Sarah Strong's sheet, `more-algs.json` has the algorithms of the other lists, `texts.js` has the texts in 9 languages |
 | `src/page.html`, `src/style.css` | markup and styles |

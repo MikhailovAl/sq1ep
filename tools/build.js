@@ -21,7 +21,7 @@ const LANGS = texts.list.map(([code]) => code);
 const address = i => i ? `${SITE}${LANGS[i]}/` : SITE;
 const escape = x => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const LOCALES = { en: 'en_US', zh: 'zh_CN', de: 'de_DE', es: 'es_ES', fr: 'fr_FR', pt: 'pt_BR', pl: 'pl_PL', ru: 'ru_RU', uk: 'uk_UA' };
-const QUESTIONS = [1, 2, 3, 4, 5];
+const QUESTIONS = [1, 2, 3, 4];
 
 // Search engines and answer engines
 const structuredData = i => ({

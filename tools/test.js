@@ -111,6 +111,12 @@ for (const notation of ['std', 'short']) for (const finish of ['hide', 'show']) 
 }
 console.log('notations checked');
 
+// times as cubers write them
+const { timeText } = load('math/time.js', 'timeText');
+for (const [ms, text] of [[0, '0.00'], [9, '0.00'], [9876, '9.87'], [12340, '12.34'], [59999, '59.99'], [60000, '1:00.00'], [65300, '1:05.30'], [83456, '1:23.45'], [600050, '10:00.05']])
+  check(timeText(ms) === text, `time ${ms}: ${timeText(ms)}, expected ${text}`);
+console.log('times checked');
+
 // the built pages: complete without the script, and the numbers in the answers are right
 const fs = require('fs'), path = require('path');
 const { texts } = require('./bundle.js');

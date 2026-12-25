@@ -1,9 +1,10 @@
 // Practice: Start and Solved. After Solved the next setup is there at once, with the last time under it.
 import { CASES } from '../math/cases.js';
 import { practiceSetup } from '../math/setup.js';
+import { timeText } from '../math/time.js';
 import { $, onButton } from './dom.js';
 import { fitsParity, load, save, setPracticeSet, state, statusOf } from './store.js';
-import { decimal, tr } from './text.js';
+import { tr } from './text.js';
 import { algHtml, movesHtml, pictures } from './pictures.js';
 
 const KEEP = 20, AVERAGE_OF = 5; // times per case: how many are stored and how many count
@@ -17,7 +18,6 @@ let last = null; // { c, ms }: the solve that has just ended
 let deleting = ''; // whose times are about to be deleted: a case id or 'all'
 let clockFrame = 0, tallest = 0, stageHeight = 0, lastKey = 0;
 
-const seconds = ms => decimal(ms / 1000, 2);
 const average = c => {
   const recent = (times[c.id] || []).slice(-AVERAGE_OF);
   return recent.reduce((a, b) => a + b, 0) / recent.length;
@@ -51,7 +51,7 @@ const confirmHtml = (question, id) =>
   `${question}<button class="sm red" data-delete="${id}">${tr('del')}</button><button class="sm" data-delete="">${tr('no')}</button>`;
 const timeHtml = c => deleting === c.id
   ? `<div class="del">${confirmHtml(`<span>${tr('delone', { n: times[c.id].length })}</span>`, c.id)}</div>`
-  : `<button data-ask="${c.id}">${pictures(c.top, c.bottom)}<b>${seconds(average(c))}</b></button>`;
+  : `<button data-ask="${c.id}">${pictures(c.top, c.bottom)}<b>${timeText(Math.round(average(c) / 10) * 10)}</b></button>`;
 const timesHtml = () => {
   const cases = CASES.filter(c => times[c.id]?.length && fitsParity(c)).sort((a, b) => average(b) - average(a));
   if (!cases.length) return '';
@@ -59,7 +59,7 @@ const timesHtml = () => {
     + (deleting === 'all' ? confirmHtml(`<p>${tr('delall')}</p>`, 'all') : `<button class="sm" data-ask="all">${tr('clear')}</button>`) + '</div>';
 };
 const lastHtml = () => !last ? ''
-  : `<h2>${tr('last')}<span class="ms">${seconds(last.ms)}</span></h2><div class="res">${pictures(last.c.top, last.c.bottom)}`
+  : `<h2>${tr('last')}<span class="ms">${timeText(last.ms)}</span></h2><div class="res">${pictures(last.c.top, last.c.bottom)}`
     + `<div>${algHtml(last.c)}</div><button class="sm" id="drop">${tr('drop')}</button></div>`;
 
 // The tab never gets shorter while practicing, so the bands below it stay still
@@ -73,7 +73,7 @@ export const forgetHeight = () => { tallest = 0; };
 
 const tick = () => {
   if (!running() || !$('clock')) return;
-  $('clock').textContent = seconds(performance.now() - round.startedAt);
+  $('clock').textContent = timeText(performance.now() - round.startedAt);
   clockFrame = requestAnimationFrame(tick);
 };
 
