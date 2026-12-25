@@ -5,7 +5,7 @@ import { solveWith, splitTurn } from '../math/combos.js';
 import { $ } from './dom.js';
 import { fitsParity, isKnown, sortSign } from './store.js';
 import { tr } from './text.js';
-import { algHtml, pictures, titleHtml } from './pictures.js';
+import { algMoves, caseName, pictures, titleHtml } from './pictures.js';
 
 // Unknown cases that known algorithms solve: [{ c, steps, moves }]
 export const findCombos = () => {
@@ -18,14 +18,13 @@ export const findCombos = () => {
   });
 };
 
-const stepHtml = ({ from, turn: [top, bottom], alg }, i, steps) => {
-  const last = i === steps.length - 1;
-  return `<li><b>${tr(!i ? 's1' : last ? 's3' : 's2')}</b>${pictures(turnLayer(from.top, top), turnLayer(from.bottom, bottom))}${titleHtml(from)}${algHtml(alg, !last)}`
-    + (last ? '' : `<small class="use">${tr('algfor')} ${pictures(alg.top, alg.bottom)}${titleHtml(alg)}</small>`) + '</li>';
-};
-const comboHtml = ({ c, steps, moves }) =>
-  `<div class="co"><ol>${steps.map(stepHtml).join('')}</ol>`
-  + `<small>${tr('total', { a: moves, b: c.moves })} <a href="#${c.id}">${tr('direct')}</a></small></div>`;
+const SOLVED = [0, 1, 2, 3];
+// A case and the arrow to the next one, with the algorithm inside. Both open a card, like the cells of the map.
+const stepHtml = ({ from, turn: [top, bottom], alg }, i, steps) =>
+  `<li><a href="#${from.id}" data-c="${from.id}" aria-label="${caseName(from)}">${pictures(turnLayer(from.top, top), turnLayer(from.bottom, bottom))}${titleHtml(from)}</a>`
+  + `<a class="arrow" href="#${alg.id}" data-c="${alg.id}"><span class="vh">${caseName(alg)}:</span> ${algMoves(alg, i < steps.length - 1)}</a></li>`;
+const comboHtml = ({ steps }) =>
+  `<ol class="co">${steps.map(stepHtml).join('')}<li>${pictures(SOLVED, SOLVED)}</li></ol>`;
 
 export const drawCombos = combos => {
   const unreachable = CASES.filter(c => !isKnown(c) && fitsParity(c)).length - combos.length;

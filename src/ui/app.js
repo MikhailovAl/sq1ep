@@ -3,6 +3,7 @@ import { $, onButton, press } from './dom.js';
 import { fitsParity, isKnown, setParity, setSort, setTab, state, statusOf, stepStatus } from './store.js';
 import { setupLanguages, tr, translatePage } from './text.js';
 import { drawList, drawMap, filterList, paintTicks, redrawCard, sortList, tenHtml } from './list.js';
+import { paintBox } from './pictures.js';
 import { pickAlg } from './alts.js';
 import { drawCombos, findCombos } from './combos-tab.js';
 import { mapCardHtml, paintPlanTicks, redrawPlan, showPlan } from './learn-tab.js';
@@ -54,7 +55,12 @@ const scrollToList = () => {
 // Easter egg: the cell of the solved case
 const eggHtml = () =>
   `<b>${tr('eggh')}</b><p>${[tr('egg'), !CASES.every(isKnown) && tr('almost')].filter(Boolean).join(' ')}</p>`;
-const showCell = cell => showTip(cell, cell.id === 'egg' ? eggHtml() : mapCardHtml(CASES.find(c => 'm-' + c.id === cell.id)));
+const showCase = (cell, id) => {
+  const c = CASES.find(x => x.id === id);
+  showTip(cell, mapCardHtml(c));
+  paintBox($('tip').querySelector('input'), c);
+};
+const showCell = cell => { if (cell.id === 'egg') showTip(cell, eggHtml()); else showCase(cell, cell.id.slice(2)); };
 
 // The pages of the site come with all of this already in the HTML
 const drawPage = () => {
@@ -77,6 +83,7 @@ setupSettings(() => { drawList(); redraw(); });
 setupPractice();
 setupShare();
 setupTip($('map'), showCell);
+setupTip($('combo'), cell => showCase(cell, cell.dataset.c));
 setupReset(() => { paint(); showTab(); sendTicks(); });
 
 $('main').addEventListener('change', e => {

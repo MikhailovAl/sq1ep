@@ -53,7 +53,7 @@ const screenshot = (theme, tab, act = '') => {
   return fs.readFileSync(path.join(__dirname, '../artifact/index.html'), 'utf8').replace('<title>', () => seed + '<title>')
     .replace('</body>', () => `<style>::-webkit-scrollbar{display:none}</style><script>${act}</script></body>`);
 };
-const TO_LIST = `document.querySelector('header').hidden=true;document.querySelector('#hint').hidden=true;document.querySelector('nav').style.display='none';`;
+const TO_LIST = `document.querySelector('header').hidden=true;document.querySelector('nav').style.display='none';`;
 
 // [file, width, height, scale, html]
 const PICTURES = [

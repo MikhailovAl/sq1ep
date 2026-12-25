@@ -132,7 +132,7 @@ codes.forEach((code, i) => {
   const html = file(i ? `${code}/index.html` : 'index.html'), body = html.slice(html.indexOf('<body>'), html.lastIndexOf('<script>'));
   const count = pattern => (body.match(pattern) || []).length;
   check(html.includes(`<html lang="${code}">`), code + ': lang');
-  check(texts.preview.title[i].length <= 65 && texts.preview.desc[i].length <= 160 && /SQ1/.test(texts.preview.title[i] + texts.text.about[i]), code + ': title or description');
+  check(texts.preview.title[i].length <= 65 && texts.preview.desc[i].length <= 160 && /SQ1/.test(texts.preview.title[i]), code + ': title or description');
   check(count(/<article /g) === 99 && count(/id="m-c/g) === 99, code + ': cases are missing');
   check(count(/<div class="nm"/g) === 99 && count(/<div class="nm"[^>]*>Adj \/ cw U</g) === 1, code + ': names of the cases');
   check(!/data-t="\w+"[^>]*><\//.test(body) && !/\{\w\}|undefined|\/\*[A-Z]+\*\//.test(body), code + ': unfilled text');

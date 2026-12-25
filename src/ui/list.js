@@ -39,7 +39,6 @@ export const paintTicks = () => {
     cell.setAttribute('aria-label', `${caseName(c)}. ${tr(status === 'left' ? 'todo' : status)}`);
   }
   for (const box of $('tip').querySelectorAll('input')) paintBox(box, CASES.find(c => c.id === box.dataset.c));
-  $('hint').hidden = CASES.some(c => statusOf(c) !== 'left') || !['all', 'left'].includes(state.tab);
 };
 
 // Sorted cards move into one flat list, unsorted ones back into their groups

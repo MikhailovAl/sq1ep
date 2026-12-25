@@ -18,12 +18,13 @@ export const showTip = (cell, html) => {
   tip.style.top = (below + h <= innerHeight || at.top < h + TIP_GAP ? below : at.top - TIP_GAP - h) + 'px';
 };
 
-// show(cell) is called for every cell the mouse or the keyboard gets to
+// map: the map or the combos. show(cell) is called for every link or button in it the mouse or the keyboard gets to
 export const setupTip = (map, show) => {
   const tip = $('tip'), leave = () => { clearTimeout(leaving); leaving = setTimeout(hideTip, LEAVE); };
   map.addEventListener('pointerover', e => {
     const cell = e.target.closest('a, button');
-    if (cell && e.pointerType === 'mouse') show(cell);
+    if (e.pointerType !== 'mouse') return;
+    if (cell) show(cell); else leave();
   });
   map.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') leave(); });
   map.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) show(e.target); });
