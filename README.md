@@ -118,7 +118,7 @@ node tools/build.js && node tools/test.js
 |---|---|
 | `src/math/` | the math, without any page code: `layers.js` (permutations), `cases.js`, `combos.js` (My combos), `roadmap.js` (Optimal learning), `setup.js` (practice setups) |
 | `src/ui/` | the page: `app.js` ties it together, one file per tab, `pictures.js` draws the diagrams, `store.js` keeps the ticks, `share.js` makes the picture |
-| `src/data/` | `cases.json` is what was read from the source sheet, `texts.js` has the texts in 9 languages |
+| `src/data/` | `cases.json` is what was read from Sarah Strong's sheet, `more-algs.json` has the algorithms of the other lists, `texts.js` has the texts in 9 languages |
 | `src/page.html`, `src/style.css` | markup and styles |
 | `tools/build.js` | checks everything and writes `index.html` |
 | `tools/verify.js`, `tools/simulator.js` | check the algorithms on a simulated Square-1 |
@@ -133,7 +133,17 @@ The build runs every algorithm through a Square-1 simulator and fails if one doe
 
 ## Credits
 
-The algorithms come from a "Square-1: EP" PDF sheet whose author is not named in it. If it is yours, please open an issue so that you can be credited. The look is inspired by [CubeZone](https://www.cubezone.be/square1step5.html).
+No algorithm here was generated: all of them come from published lists.
+
+- [Sarah Strong's EP sheet](https://sarah.cubing.net/square-1/ep), one algorithm for each of the 99 cases. 19 misprints are corrected by `tools/verify.js`.
+- [EP list](https://docs.google.com/spreadsheets/d/16lJ3YvrVJOi6AxkrM2W4MfRVQCbJWiKd_yjCTaMs8QA/edit), a shared Google sheet
+- [SpeedCubeDB](https://speedcubedb.com/a/SQ1/SQ1EP)
+- [CubeZone](https://www.cubezone.be/square1step5.html) by Lars Vandenbergh
+- [Andrew Nelson's tutorial](http://andrewknelson.com/square-1-tutorial/more-edge-permutation/)
+
+The build runs every algorithm on a simulated Square-1, assigns it to the case it solves and leaves out those that solve none. The algorithm with the fewest moves is shown first; the others are folded under it, and picking one makes it the case's algorithm everywhere on the page.
+
+The look is inspired by [CubeZone](https://www.cubezone.be/square1step5.html).
 
 Translations other than English could use a check by native speakers. Corrections to `src/data/texts.js` are welcome.
 

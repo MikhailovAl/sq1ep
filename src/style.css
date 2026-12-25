@@ -76,8 +76,16 @@ input:checked::after{content:"";width:8px;height:15px;border:solid var(--bg);bor
 
 /* Combos, plan and practice */
 #combo>p,#learn>p,#train>p{max-width:68ch;margin:28px 0 0}
+.alts{grid-column:1/-1;font-size:14px}
+.alts summary{display:inline-flex;align-items:center;min-height:32px;color:var(--dim);cursor:pointer;list-style:none}
+.alts summary::-webkit-details-marker{display:none}
+.alts summary::after{content:"";width:6px;height:6px;margin-left:8px;border:solid;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+.alts[open] summary::after{transform:translateY(1px) rotate(225deg)}
+.alts button{display:block;width:100%;padding:8px 10px;margin-top:6px;border:1px solid var(--line);border-radius:6px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.alts button:hover{border-color:var(--blue)}
+.alts .al{margin:0;font-size:15px}
 .six{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 28px;margin-top:20px}
-.six>div{display:grid;grid-template-columns:minmax(0,1fr) 48px;border-top:1px solid var(--line);padding:14px 0}
+.six>div{display:grid;align-content:start;grid-template-columns:minmax(0,1fr) 48px;border-top:1px solid var(--line);padding:14px 0}
 .six .al,.six small{grid-column:1/-1}
 .six .al{margin-top:6px}
 .six small b{display:block;margin-top:6px;color:var(--ink)}
@@ -136,6 +144,15 @@ h2 .ms{color:var(--ink);font-size:22px;font-weight:800;font-variant-numeric:tabu
   .how{grid-template-columns:minmax(0,1fr)}
 }
 
+/* Card at a cell of the map */
+#tip{position:fixed;z-index:5;width:min(360px,calc(100vw - 12px));padding:14px 16px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink);box-shadow:0 8px 24px rgb(0 0 0/.35)}
+#tip[hidden]{display:none}
+#tip>b{font-size:20px}
+#tip p{margin:4px 0 0}
+#tip .six{display:block;margin:0}
+#tip .six>div{border:0;padding:0}
+#tip .pics[data-n=""]::before{content:none}
+
 /* Share dialog */
 dialog{width:min(420px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:20px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:rgb(0 0 0/.6)}
@@ -151,12 +168,12 @@ dialog h2{margin:0 0 12px}
 #wipe .red{background:#c8102e;border-color:#c8102e;color:#fff}
 #wipe .red:disabled{opacity:.4;cursor:default}
 footer.in{margin-top:64px;padding-block:0 48px}
-:is(footer,#learn) details{border-top:1px solid var(--line)}
-:is(footer,#learn) summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:8px 0;font-size:18px;font-weight:500;cursor:pointer}
-:is(footer,#learn) summary::-webkit-details-marker{display:none}
-:is(footer,#learn) summary::after{content:"";flex:none;width:9px;height:9px;margin-right:6px;border:solid;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
-:is(footer,#learn) details[open]>summary::after{transform:translateY(2px) rotate(225deg)}
-:is(footer,#learn) details[open]{padding-bottom:20px}
+:is(footer details,#learn>details){border-top:1px solid var(--line)}
+:is(footer summary,#learn>details>summary){list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:8px 0;font-size:18px;font-weight:500;cursor:pointer}
+:is(footer summary,#learn>details>summary)::-webkit-details-marker{display:none}
+:is(footer summary,#learn>details>summary)::after{content:"";flex:none;width:9px;height:9px;margin-right:6px;border:solid;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+:is(footer details,#learn>details)[open]>summary::after{transform:translateY(2px) rotate(225deg)}
+:is(footer details,#learn>details)[open]{padding-bottom:20px}
 .credits{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;border-top:1px solid var(--line);padding-top:24px}
 footer a{color:var(--blue)}
 footer p{max-width:68ch;margin:0 0 10px}

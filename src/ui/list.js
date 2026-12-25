@@ -5,15 +5,18 @@ import { $ } from './dom.js';
 import { fitsParity, isKnown, sortSign, state } from './store.js';
 import { tr } from './text.js';
 import { algHtml, pictures, swapNames } from './pictures.js';
+import { altsHtml } from './alts.js';
 
 // Groups by the number of swaps, 'bottom-top'
 const GROUPS = {};
 for (const c of CASES) (GROUPS[`${swapCount(c.bottom)}-${swapCount(c.top)}`] ??= []).push(c);
 const sections = () => document.querySelectorAll('section[data-g]');
 
-const card = c =>
-  `<article id="${c.id}">${pictures(c.top, c.bottom)}<div class="txt">${algHtml(c)}</div>`
-  + `<label><input type="checkbox" id="k-${c.id}" aria-label="${tr('know')}: ${swapNames(c)}"></label></article>`;
+const cardHtml = c => `${pictures(c.top, c.bottom)}<div class="txt">${algHtml(c)}${altsHtml(c)}</div>`
+  + `<label><input type="checkbox" id="k-${c.id}" aria-label="${tr('know')}: ${swapNames(c)}"></label>`;
+const card = c => `<article id="${c.id}">${cardHtml(c)}</article>`;
+// After another algorithm was picked. The tick is painted by paintTicks.
+export const redrawCard = c => { $(c.id).innerHTML = cardHtml(c); };
 
 export const drawList = () => {
   $('main').innerHTML = Object.keys(GROUPS).sort().map(key => {

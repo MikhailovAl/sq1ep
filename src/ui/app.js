@@ -3,11 +3,13 @@ import { $, onButton, press } from './dom.js';
 import { fitsParity, isKnown, setKnown, setParity, setSort, setTab, state } from './store.js';
 import { setupLanguages, tr, translatePage } from './text.js';
 import { addArrowHead, layerPicture } from './pictures.js';
-import { drawList, drawMap, filterList, paintTicks, sortList } from './list.js';
+import { drawList, drawMap, filterList, paintTicks, redrawCard, sortList } from './list.js';
+import { pickAlg } from './alts.js';
 import { drawCombos, findCombos } from './combos-tab.js';
-import { paintPlanTicks, showPlan } from './learn-tab.js';
+import { mapCardHtml, paintPlanTicks, redrawPlan, showPlan } from './learn-tab.js';
 import { forgetHeight, leavePractice, setupPractice, showPractice } from './practice-tab.js';
 import { paintFilterMenu, setupFilterMenu } from './filter-menu.js';
+import { hideTip, setupTip, showTip } from './tip.js';
 import { setupShare } from './share.js';
 import { askReset, setupReset } from './reset.js';
 import { connect, paintStatus, sendTicks } from './sync.js';
@@ -48,10 +50,9 @@ const scrollToList = () => {
 };
 
 // Easter egg: the cell of the solved case
-const showEgg = () => {
-  $('eggtext').textContent = [tr('egg'), !CASES.every(isKnown) && tr('almost')].filter(Boolean).join(' ');
-  $('eggcard').showModal();
-};
+const eggHtml = () =>
+  `<b>${tr('eggh')}</b><p>${[tr('egg'), !CASES.every(isKnown) && tr('almost')].filter(Boolean).join(' ')}</p>`;
+const showCell = cell => showTip(cell, cell.id === 'egg' ? eggHtml() : mapCardHtml(CASES.find(c => 'm-' + c.id === cell.id)));
 
 const redraw = () => {
   forgetHeight();
@@ -71,8 +72,7 @@ setupLanguages($('lang'), redraw);
 setupFilterMenu();
 setupPractice();
 setupShare();
-$('eggclose').addEventListener('click', () => $('eggcard').close());
-$('eggcard').addEventListener('click', e => { if (e.target === $('eggcard')) $('eggcard').close(); });
+setupTip($('map'), showCell);
 setupReset(() => { paint(); showTab(); sendTicks(); });
 
 $('main').addEventListener('change', e => {
@@ -82,15 +82,29 @@ $('main').addEventListener('change', e => {
   paint();
   sendTicks();
 });
-$('learn').addEventListener('change', e => { if (e.target.dataset.c) $('k-' + e.target.dataset.c).click(); });
-onButton($('learn'), b => { if (b.id === 'redo') { showPlan(); scrollToList(); } });
+for (const id of ['learn', 'tip']) $(id).addEventListener('change', e => { if (e.target.dataset.c) $('k-' + e.target.dataset.c).click(); });
+// Another algorithm for a case. box: the tab it was picked in
+const pick = (box, { dataset }) => {
+  const c = CASES.find(x => x.id === dataset.case);
+  pickAlg(c, dataset.alg);
+  redrawCard(c);
+  if (state.tab === 'learn') redrawPlan();
+  paint();
+  box.querySelector(`[data-case="${c.id}"]`).closest('details').querySelector('summary').focus({ preventScroll: true });
+};
+onButton($('main'), b => { if (b.dataset.alg) pick($('main'), b); });
+onButton($('learn'), b => {
+  if (b.dataset.alg) return pick($('learn'), b);
+  if (b.id === 'redo') { showPlan(); scrollToList(); }
+});
 onButton($('tabs'), b => { setTab(b.dataset.f); showTab(); scrollToList(); });
 onButton($('par'), b => { setParity(b.dataset.p); paint(); showTab(); scrollToList(); });
 onButton($('order'), b => { setSort(b.dataset.o); sortList(); showTab(); scrollToList(); });
 // a link to a card that is filtered out shows all cards first
 for (const id of ['map', 'combo']) $(id).addEventListener('click', e => {
-  if (e.target.id === 'egg') return showEgg();
+  if (e.target.id === 'egg') return showCell(e.target); // for a tap: there is no hover
   const link = e.target.closest('a');
+  if (link) hideTip();
   if (!link || !$(link.hash.slice(1)).hidden) return;
   setTab('all');
   setParity('');

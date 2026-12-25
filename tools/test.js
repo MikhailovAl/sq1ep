@@ -3,7 +3,7 @@ const { bundle } = require('./bundle.js');
 const { layer, turn, run, offset } = require('./simulator.js');
 const load = (entry, names) => new Function(`${bundle(entry)};return{${names}}`)();
 const { CASES, practiceSetup } = load('math/setup.js', 'CASES,practiceSetup');
-const { WEIGHTS, LOOKS, caseAfter, rateSet, isBetter, learningPlan, coreSize } = load('math/roadmap.js', 'WEIGHTS,LOOKS,caseAfter,rateSet,isBetter,learningPlan,coreSize');
+const { CASES: PLAN_CASES, chooseAlg, solveWith, WEIGHTS, LOOKS, caseAfter, rateSet, isBetter, learningPlan, coreSize } = load('math/roadmap.js', 'CASES,chooseAlg,solveWith,WEIGHTS,LOOKS,caseAfter,rateSet,isBetter,learningPlan,coreSize');
 const check = (ok, message) => { if (!ok) { console.error('FAILED:', message); process.exit(1); } };
 const solved = p => offset(p.top, 'U') >= 0 && offset(p.bottom, 'D') >= 0;
 
@@ -68,3 +68,31 @@ for (const [name, known, weights] of [
 const known17 = '0-1 0-3 0-4 0-5 0-6 1-0 1-1 2-2 2-7 2-8 3-0 4-0 5-0 6-0 7-0 7-2 8-2'.split(' ').map(x => CASES.findIndex(c => c.id === 'c' + x));
 const steps = learningPlan(known17), first = steps.next().value, all = [...steps], place = id => all.findIndex(p => CASES[p.alg].id === id);
 check(place('c2-1') < coreSize(first, all) && place('c9-6') >= coreSize(first, all), 'easy before rare');
+
+// every listed algorithm must solve its own case, the shortest comes first
+let variants = 0;
+const setupOf = c => run([layer('U'), layer('D')], practiceSetup(c.index));
+for (const c of CASES) {
+  check(c.algs.every(x => x.moves >= c.moves), 'the shortest algorithm is not first: ' + c.id);
+  const start = setupOf(c);
+  for (const x of c.algs) {
+    let works = false;
+    for (let t = 0; t < 4; t++) for (let b = 0; b < 4; b++) {
+      const end = run(turn([start.top, start.bottom], 3 * t, 3 * b), x.alg);
+      works ||= !end.blocked && solved(end);
+    }
+    check(works, `${x.alg} does not solve ${c.id}`);
+    variants++;
+  }
+}
+console.log('algorithms checked:', variants);
+
+// picking other algorithms changes the lengths, never what can be reached
+const reach = () => solveWith(known17).map(w => w.algs).join();
+const reachBefore = reach(), totalBefore = rateSet(known17).time;
+for (const i of known17) chooseAlg(PLAN_CASES[i], PLAN_CASES[i].algs.at(-1).alg);
+check(reach() === reachBefore, 'reach changed with the algorithm');
+check(rateSet(known17).time >= totalBefore, 'longer algorithms made the plan faster');
+for (const i of known17) chooseAlg(PLAN_CASES[i], '');
+check(rateSet(known17).time === totalBefore, 'the choice was not undone');
+console.log('choice of algorithms checked');

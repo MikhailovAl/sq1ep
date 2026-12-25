@@ -1,5 +1,5 @@
 import { applyToLayer, canonical, turnLayer } from './layers.js';
-import { CASES, COUNT } from './cases.js';
+import { CASES, COUNT, choiceCount } from './cases.js';
 
 const BY_LAYERS = {};
 for (const c of CASES) BY_LAYERS[canonical(c.top) + canonical(c.bottom)] = c.index;
@@ -8,7 +8,7 @@ for (const c of CASES) BY_LAYERS[canonical(c.top) + canonical(c.bottom)] = c.ind
 export const TURNS = 16;
 export const splitTurn = turn => [turn % 4, turn >> 2];
 
-let table = null;
+let table = null, tableFor = -1; // built again when another algorithm is chosen
 const buildTable = () => {
   const names = {}, nameOf = p => names[p.join('')] ??= canonical(p);
   const out = new Int8Array(COUNT * TURNS * COUNT);
@@ -22,7 +22,10 @@ const buildTable = () => {
 };
 
 // The case left after turning the layers and doing an algorithm, -1 when solved
-export const caseAfter = (index, turn, alg) => (table ??= buildTable())[(index * TURNS + turn) * COUNT + alg];
+export const caseAfter = (index, turn, alg) => {
+  if (tableFor !== choiceCount()) { table = buildTable(); tableFor = choiceCount(); }
+  return table[(index * TURNS + turn) * COUNT + alg];
+};
 
 // The best way to solve every case with the known algorithms: fewest algorithms first, then fewest moves.
 // Result per case: { algs, moves, turn, alg, next }, next = the case left; nothing for unreachable cases.

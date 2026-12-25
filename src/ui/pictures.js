@@ -1,4 +1,4 @@
-import { cyclesOf } from '../math/layers.js';
+import { cyclesOf, swapCount } from '../math/layers.js';
 import { tr } from './text.js';
 
 // Middle of every edge in a 100 x 100 picture: top, right, bottom, left
@@ -36,7 +36,7 @@ export const movesHtml = moves => moves.split(' ')
   .map(x => x === '/' ? x : `<span>(${x.replace(/-/g, '−')})</span>`).join(' ');
 // The label [slashes|moves|P|M]: P = parity, M = odd number of slashes, so the middle layer changes shape
 export const caseLabel = c =>
-  `[${[c.slashes, c.moves, ...(c.parity ? ['P'] : []), ...(c.slashes % 2 ? ['M'] : [])].join('|')}]`;
+  `[${[c.slashes, c.moves, ...((swapCount(c.top) + swapCount(c.bottom)) % 2 ? ['P'] : []), ...(c.slashes % 2 ? ['M'] : [])].join('|')}]`;
 export const algHtml = c => `<div class="al">${movesHtml(c.alg)}</div><small>${caseLabel(c)}</small>`;
 
 // The swaps in words, for screen readers

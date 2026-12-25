@@ -1,7 +1,8 @@
 // Checks the algorithms and the texts, then writes ../index.html
 const fs = require('fs'), path = require('path');
-const { bundle, texts, corrected, count, SRC } = require('./bundle.js');
-console.log('checked:', count, 'corrected:', corrected);
+const { bundle, texts, corrected, rejected, count, algs, SRC } = require('./bundle.js');
+console.log('checked:', count, 'corrected:', corrected, 'algorithms:', algs);
+if (rejected.length) console.log(`left out, they solve no EP case:\n  ${rejected.join('\n  ')}`);
 
 const page = fs.readFileSync(path.join(SRC, 'page.html'), 'utf8'), style = fs.readFileSync(path.join(SRC, 'style.css'), 'utf8');
 const script = bundle('ui/app.js');

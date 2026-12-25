@@ -5,12 +5,13 @@ import { $ } from './dom.js';
 import { fitsParity, isKnown, sortSign, state } from './store.js';
 import { decimal, tr } from './text.js';
 import { algHtml, pictures } from './pictures.js';
+import { altsHtml } from './alts.js';
 
 let plan = null; // { basis, now, picks, core, start }: start = time per solve before the plan
 
 const noParity = () => state.parity === 'even';
-// What the plan was made for: the known algorithms and the parity filter
-const basis = () => CASES.filter(isKnown).map(c => c.id).join() + (noParity() ? '|even' : '');
+// What the plan was made for: the known cases, the picked algorithms and the parity filter
+const basis = () => [CASES.filter(isKnown).map(c => c.id), CASES.filter(c => c.alg !== c.algs[0].alg).map(c => c.id + c.alg), noParity()].join('|');
 
 const makePlan = () => {
   const steps = learningPlan(CASES.filter(isKnown).map(c => c.index), CASES.map(c => noParity() && c.parity ? 0 : c.weight));
@@ -31,23 +32,26 @@ const gain = ({ rating, before }) => {
   return tr('gain', { p: saved < 0.0005 ? '<' + percent(0.001, 1) : percent(saved, 1) });
 };
 
-const pickHtml = x =>
-  `<div>${pictures(x.c.top, x.c.bottom).replace('>', ` data-n="${x.place}">`)}`
-  + `<label><input type="checkbox" id="o-${x.c.id}" data-c="${x.c.id}" aria-label="${tr('know')}"></label>`
-  + `${algHtml(x.c)}<small><b>${gain(x)}</b>${tr('often', { n: Math.round((noParity() ? 288 : 576) / x.c.weight) })} · ${lookName(x.c)}</small></div>`;
+// x: { c } or a pick of the plan
+const cardOf = x =>
+  `${pictures(x.c.top, x.c.bottom).replace('>', ` data-n="${x.place ?? ''}">`)}`
+  + `<label><input type="checkbox" data-c="${x.c.id}" aria-label="${tr('know')}"${isKnown(x.c) ? ' checked' : ''}></label>`
+  + `${algHtml(x.c)}<small>${x.place ? `<b>${gain(x)}</b>` : ''}${tr('often', { n: Math.round((noParity() ? 288 : 576) / x.c.weight) })} · ${lookName(x.c)}</small>`;
+const pickHtml = x => `<div>${cardOf(x)}${altsHtml(x.c)}</div>`;
 
 const listHtml = picks => `<div class="six">${picks.filter(x => fitsParity(x.c))
   .sort((a, b) => sortSign() * (a.c.moves - b.c.moves)).map(pickHtml).join('')}</div>`;
 
 const draw = () => {
   const { now, picks, core, start } = plan;
+  const open = $('learn').querySelector(':scope > details')?.open;
   const saved = core && start - picks[core - 1].rating.time;
   $('learn').innerHTML = !picks.length ? `<p>${tr('done')}</p>`
     : `${now.lost ? `<p><b>${tr('now')}: ${tr('lost', { n: now.lost })}</b></p>` : ''}`
       + (saved > 0 && state.parity !== 'odd' ? `<p><b>${tr('core', { n: core, t: percent(saved / start) })}</b></p>` : '')
       + (noParity() ? '' : `<p>${tr('csp')}</p>`)
       + `<button id="redo" hidden>${tr('redo')}</button>${listHtml(picks.slice(0, core))}`
-      + (core < picks.length ? `<details><summary>${tr('rest', { n: picks.length - core })}</summary>${listHtml(picks.slice(core))}</details>` : '');
+      + (core < picks.length ? `<details${open ? ' open' : ''}><summary>${tr('rest', { n: picks.length - core })}</summary>${listHtml(picks.slice(core))}</details>` : '');
   paintPlanTicks();
 };
 
@@ -55,6 +59,15 @@ export const showPlan = () => {
   if (plan?.basis !== basis()) plan = makePlan();
   draw();
 };
+
+// The same card for the map. The list in the open tab keeps its order, so its plan is not replaced.
+export const mapCardHtml = c => {
+  if (!plan || (state.tab !== 'learn' && plan.basis !== basis())) plan = makePlan();
+  return `<div class="six"><div>${cardOf((!isKnown(c) && plan.picks.find(x => x.c === c)) || { c })}</div></div>`;
+};
+
+// Shows a picked algorithm without reordering the plan
+export const redrawPlan = () => { if (plan) draw(); };
 
 // Ticks do not reorder the plan by themselves, a button offers to
 export const paintPlanTicks = () => {

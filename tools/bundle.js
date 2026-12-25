@@ -4,10 +4,13 @@ const fs = require('fs'), path = require('path');
 const verify = require('./verify.js');
 const SRC = path.join(__dirname, '../src');
 
-const { cases, corrected } = verify(JSON.parse(fs.readFileSync(path.join(SRC, 'data/cases.json'), 'utf8')));
+const read = file => JSON.parse(fs.readFileSync(path.join(SRC, 'data', file), 'utf8'));
+const more = read('more-algs.json');
+const { cases, corrected, rejected } = verify(read('cases.json'), more);
 const texts = require('../src/data/texts.js');
 const DATA = {
   '/*CASES*/[]': () => '[\n' + cases.map(c => JSON.stringify(c)).join(',\n') + ']',
+  '/*LISTS*/[]': () => JSON.stringify(['Sarah Strong', ...more.map(x => x.name)]),
   '/*LANGS*/[]': () => JSON.stringify(texts.list),
   '/*TEXT*/{}': () => JSON.stringify(texts.text),
 };
@@ -44,4 +47,4 @@ const bundle = entry => {
   return script;
 };
 
-module.exports = { bundle, texts, corrected, count: cases.length, SRC };
+module.exports = { bundle, texts, corrected, rejected, count: cases.length, algs: cases.reduce((n, c) => n + c[2].length, 0), SRC };
