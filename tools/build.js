@@ -23,6 +23,16 @@ const escape = x => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').repla
 const LOCALES = { en: 'en_US', zh: 'zh_CN', de: 'de_DE', es: 'es_ES', fr: 'fr_FR', pt: 'pt_BR', pl: 'pl_PL', ru: 'ru_RU', uk: 'uk_UA' };
 const QUESTIONS = [1, 2, 3, 4];
 
+// In China people pay with WeChat or Alipay, which Ko-fi does not offer: both buttons lead to Afdian, Ko-fi stays as a link in the footer
+const KOFI = 'https://ko-fi.com/mikhailov_al', AFDIAN = 'https://afdian.com/a/sq1ep';
+const forChina = html => {
+  const parts = html.split(`href="${KOFI}"`);
+  if (parts.length !== 3) throw new Error('expected two Ko-fi buttons');
+  const end = parts[2].indexOf('</a>') + 4;
+  parts[2] = `${parts[2].slice(0, end)}<span>微信 / 支付宝，或 <a href="${KOFI}" target="_blank" rel="noopener">Ko-fi</a></span>${parts[2].slice(end)}`;
+  return parts.join(`href="${AFDIAN}"`);
+};
+
 // Search engines and answer engines
 const structuredData = i => ({
   '@context': 'https://schema.org',
@@ -104,6 +114,7 @@ const staticPage = i => {
   html = html.replace(/<b><\/b>/g, () => `<b>${counts.shift()}</b>`);
   for (const [id, content] of [['map', mapHtml()], ['main', listHtml()], ['ten', tenHtml()], ['lang', languagesHtml()],
     ['left', text('left', { t: CASES.length, r: CASES.length })], ['picked', text('filters')]]) html = fill(html, id, content);
+  if (LANGS[i] === 'zh') html = forChina(html);
   return html.replace('/*CODE*/', LANGS[i]).replace('/*DEFS*/', defsHtml).replace('/*HEAD*/', () => headTags(i))
     .replace('/*STYLE*/', () => `${fontFaces(i ? '../' : '')}\n${style.trim()}`)
     .replace('/*SCRIPT*/', () => `{\n${bundle('ui/app.js', i)}\n}`);

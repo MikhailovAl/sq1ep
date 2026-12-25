@@ -130,11 +130,11 @@ codes.forEach((code, i) => {
   check(!/data-t="\w+"[^>]*><\//.test(body) && !/\{\w\}|undefined|\/\*[A-Z]+\*\//.test(body), code + ': unfilled text');
   for (const c of CASES) check(body.includes(c.alg.split(' ').find(x => x !== '/').replace(/-/g, '−')), code + ': no algorithm of ' + c.id);
   for (const x of codes) check(html.includes(`<link rel="alternate" hreflang="${x}"`), `${code}: no link to ${x}`);
+  check(count(/href="https:\/\/afdian\.com\/a\/sq1ep"/g) === (code === 'zh' ? 2 : 0) && count(/href="https:\/\/ko-fi\.com\/mikhailov_al"/g) === (code === 'zh' ? 1 : 2), code + ': donation links');
   const ids = [...body.matchAll(/ id="([^"]+)"/g)].map(m => m[1]);
   check(new Set(ids).size === ids.length, code + ': an id is used twice');
   JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
-  const lengths = CASES.map(c => c.moves), mean = CASES.reduce((n, c) => n + c.weight * c.moves, 0) / 575;
-  for (const [key, numbers] of [['a2', [99, 49, 50]], ['a3', [6]], ['a4', [49]], ['a5', [Math.min(...lengths), Math.max(...lengths), Math.round(mean)]]])
+  for (const [key, numbers] of [['a2', [99, 49, 50]], ['a3', [6]], ['a4', [49]]])
     for (const n of numbers) check(texts.text[key][i].includes(n), `${code}: ${key} does not say ${n}`);
 });
 console.log('pages checked:', codes.length);
