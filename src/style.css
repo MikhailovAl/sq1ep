@@ -76,11 +76,15 @@ input:checked::after{content:"";width:8px;height:15px;border:solid var(--bg);bor
 
 /* Combos, plan and practice */
 #combo>p,#learn>p,#train>p{max-width:68ch;margin:28px 0 0}
-.alts{grid-column:1/-1;font-size:14px}
-.alts summary{display:inline-flex;align-items:center;min-height:32px;color:var(--dim);cursor:pointer;list-style:none}
+/* Other algorithms: a small triangle under the tick, the list opens in the card */
+article,.six>div{position:relative}
+.alts{grid-column:1/-1}
+.alts summary{position:absolute;top:60px;right:8px;width:48px;height:36px;display:grid;place-items:center;color:var(--dim);cursor:pointer;list-style:none}
+.six .alts summary{top:62px;right:0}
 .alts summary::-webkit-details-marker{display:none}
-.alts summary::after{content:"";width:6px;height:6px;margin-left:8px;border:solid;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
-.alts[open] summary::after{transform:translateY(1px) rotate(225deg)}
+.alts summary::after{content:"";border:solid transparent;border-width:7px 6px 0;border-top-color:currentColor}
+.alts summary:hover{color:var(--ink)}
+.alts[open] summary::after{transform:rotate(180deg)}
 .alts button{display:block;width:100%;padding:8px 10px;margin-top:6px;border:1px solid var(--line);border-radius:6px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .alts button:hover{border-color:var(--blue)}
 .alts .al{margin:0;font-size:15px}
@@ -190,4 +194,5 @@ dd{margin:0}
 @media(max-width:480px){
   article{grid-template-columns:minmax(0,1fr) 48px;padding-inline:0}
   .txt{grid-column:1/-1;grid-row:2}
+  article .alts summary{right:0}
 }

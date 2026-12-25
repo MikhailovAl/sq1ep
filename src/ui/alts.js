@@ -16,5 +16,5 @@ export const pickAlg = (c, alg) => {
 const optionHtml = (c, x) =>
   `<button data-case="${c.id}" data-alg="${x.alg}">${algHtml(x)}<small>${x.lists.map(i => LISTS[i]).join(', ')}</small></button>`;
 export const altsHtml = c => c.algs.length < 2 ? ''
-  : `<details class="alts"><summary>${tr('alts', { n: c.algs.length - 1 })}</summary>`
+  : `<details class="alts"><summary aria-label="${tr('alts', { n: c.algs.length - 1 })}"></summary>`
     + `${c.algs.filter(x => x.alg !== c.alg).map(x => optionHtml(c, x)).join('')}</details>`;
