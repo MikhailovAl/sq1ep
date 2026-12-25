@@ -20,7 +20,7 @@ export const findCombos = () => {
 
 const stepHtml = ({ from, turn: [top, bottom], alg }, i, steps) => {
   const last = i === steps.length - 1;
-  return `<li><b>${tr(!i ? 's1' : last ? 's3' : 's2')}</b>${pictures(turnLayer(from.top, top), turnLayer(from.bottom, bottom))}${algHtml(alg)}`
+  return `<li><b>${tr(!i ? 's1' : last ? 's3' : 's2')}</b>${pictures(turnLayer(from.top, top), turnLayer(from.bottom, bottom))}${algHtml(alg, !last)}`
     + (last ? '' : `<small class="use">${tr('algfor')} ${pictures(alg.top, alg.bottom)}</small>`) + '</li>';
 };
 const comboHtml = ({ c, steps, moves }) =>

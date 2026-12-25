@@ -97,6 +97,20 @@ for (const i of known17) chooseAlg(PLAN_CASES[i], '');
 check(rateSet(known17).time === totalBefore, 'the choice was not undone');
 console.log('choice of algorithms checked');
 
+// the settings change how an algorithm is written, not what it does
+const { state, algHtml } = load('ui/pictures.js', 'state,algHtml');
+const LETTERS = { U: '3,0', D: '0,3', M: '1,1' };
+const readBack = html => html.match(/<div class="al">(.*?)<\/div>/)[1].replace(/<[^>]*>|[()]/g, '').replace(/−/g, '-')
+  .replace(/([UDM])('?)/g, (_, x, back) => back ? LETTERS[x].replace(/[13]/g, '-$&') : LETTERS[x]);
+for (const notation of ['std', 'short']) for (const finish of ['hide', 'show']) {
+  Object.assign(state, { notation, finish });
+  for (const c of CASES) for (const x of c.algs) {
+    const whole = finish === 'show' && x.finish.some(Boolean) ? `${x.alg} ${x.finish}` : x.alg;
+    check(readBack(algHtml(x)) === whole, `${notation}, ${finish}: ${whole}`);
+  }
+}
+console.log('notations checked');
+
 // the built pages: complete without the script, and the numbers in the answers are right
 const fs = require('fs'), path = require('path');
 const { texts } = require('./bundle.js');

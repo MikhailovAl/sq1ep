@@ -115,6 +115,8 @@ module.exports = (sheet, more = []) => {
     const entry = c.algs.get(alg) || { top: start[0], bottom: start[1], from: [] };
     if (!entry.from.includes(from)) entry.from.push(from);
     entry.finish = [shortTurn(offset(end.top, 'U')), shortTurn(-offset(end.bottom, 'D'))];
+    const whole = run(puzzleOf(...start), `${alg} ${entry.finish}`);
+    if (offset(whole.top, 'U') || offset(whole.bottom, 'D')) throw new Error('wrong last turns for ' + alg);
     c.algs.set(alg, entry);
     return c;
   };

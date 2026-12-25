@@ -17,6 +17,10 @@ export const state = {
   sort: load('ep-order', 'std'), // std, long, short
   parity: load('ep-parity', ''), // '', odd, even
   practiceSet: load('ep-set', 'known'), // left, doing, known
+  // settings
+  colors: load('ep-colors', 'yw'), // top and bottom layer: yw, wy, kw, wk (k = black)
+  notation: load('ep-notation', 'std'), // std: (3,0), short: U
+  finish: load('ep-finish', 'hide'), // hide or show the turns after the last slash
 };
 // Older versions stored true and false
 for (const id in state.unsent) if (typeof state.unsent[id] !== 'string') state.unsent[id] = state.unsent[id] ? 'known' : '';
@@ -31,6 +35,7 @@ export const sortSign = () => ({ short: 1, long: -1 })[state.sort] ?? 0;
 export const setTab = tab => { state.tab = tab; save('ep-filter', tab); };
 export const setSort = sort => { state.sort = sort; save('ep-order', sort); };
 export const setParity = parity => { state.parity = parity; save('ep-parity', parity); };
+export const setSetting = (name, value) => { state[name] = value; save('ep-' + name, value); };
 export const setPracticeSet = set => { state.practiceSet = set; save('ep-set', set); };
 
 export const saveTicks = () => { save('ep-known', state.known); save('ep-doing', state.doing); save('ep-pend', state.unsent); };

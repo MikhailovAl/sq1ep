@@ -9,6 +9,7 @@ import { mapCardHtml, paintPlanTicks, redrawPlan, showPlan } from './learn-tab.j
 import { forgetHeight, leavePractice, setupPractice, showPractice } from './practice-tab.js';
 import { paintFilterMenu, setupMenu } from './filter-menu.js';
 import { hideTip, setupTip, showTip } from './tip.js';
+import { setupSettings, usesDefaultMoves } from './settings.js';
 import { setupShare } from './share.js';
 import { askReset, setupReset } from './reset.js';
 import { connect, paintStatus, sendTicks } from './sync.js';
@@ -71,7 +72,8 @@ const redraw = () => {
 };
 
 setupLanguages($('lang'), () => { drawPage(); redraw(); });
-for (const id of ['filt', 'lang']) setupMenu($(id));
+for (const id of ['filt', 'lang', 'set']) setupMenu($(id));
+setupSettings(() => { drawList(); redraw(); });
 setupPractice();
 setupShare();
 setupTip($('map'), showCell);
@@ -118,6 +120,6 @@ for (const link of document.querySelectorAll('a[href="#math"]')) link.addEventLi
 // cards jumped to must not hide under the sticky bar
 new ResizeObserver(() => { document.documentElement.style.scrollPaddingTop = nav.offsetHeight + 4 + 'px'; }).observe(nav);
 
-if ($('main').firstElementChild) for (const c of CASES) { if (c.alg !== c.algs[0].alg) redrawCard(c); } else drawPage();
+if ($('main').firstElementChild && usesDefaultMoves()) for (const c of CASES) { if (c.alg !== c.algs[0].alg) redrawCard(c); } else if ($('main').firstElementChild) drawList(); else drawPage();
 redraw();
 connect(first => { paint(); if (first) showTab(); });
