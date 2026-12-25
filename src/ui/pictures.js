@@ -1,0 +1,44 @@
+import { cyclesOf } from '../math/layers.js';
+import { tr } from './text.js';
+
+// Middle of every edge in a 100 x 100 picture: top, right, bottom, left
+const EDGES = [[50, 17], [83, 50], [50, 83], [17, 50]];
+const EDGE_NAMES = [['UB', 'UR', 'UF', 'UL'], ['DF', 'DR', 'DB', 'DL']];
+const BLUE = '#0b3fd6', INK = '#111', PAPER = ['#ffe500', '#fff'];
+
+const CUTS = (() => {
+  const t = 48 * Math.tan(Math.PI / 12);
+  return [[-t, 48], [t, 48], [48, t], [48, -t]].map(([x, y]) => `<path d="M${50 - x} ${50 - y}L${50 + x} ${50 + y}"/>`).join('');
+})();
+
+const arrow = (from, to, both) => {
+  const [x, y] = EDGES[from], [u, v] = EDGES[to], gap = 5 / Math.hypot(u - x, v - y);
+  const dx = (u - x) * gap, dy = (v - y) * gap;
+  return `<line x1="${x + dx}" y1="${y + dy}" x2="${u - dx}" y2="${v - dy}" stroke="${BLUE}" stroke-width="4.5"`
+    + ` marker-end="url(#ar)"${both ? ' marker-start="url(#ar)"' : ''}/>`;
+};
+const arrows = cycle => cycle.length === 2 ? arrow(...cycle, true)
+  : cycle.map((from, i) => arrow(from, cycle[(i + 1) % cycle.length])).join('');
+
+// side: 0 top layer, 1 bottom layer
+export const layerPicture = (p, side) =>
+  `<svg viewBox="0 0 100 100" role="img" aria-label="${tr(side ? 'bottom' : 'top')}">`
+  + `<rect x="2" y="2" width="96" height="96" fill="${PAPER[side]}" stroke="${INK}" stroke-width="4"/>`
+  + `<g stroke="${INK}" stroke-width="2">${CUTS}</g>${cyclesOf(p).map(arrows).join('')}</svg>`;
+export const picturePair = (top, bottom) => `${layerPicture(top, 0)}${layerPicture(bottom, 1)}`;
+export const pictures = (top, bottom) => `<div class="pics">${picturePair(top, bottom)}</div>`;
+
+export const addArrowHead = () => document.body.insertAdjacentHTML('beforeend',
+  `<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${BLUE}"/></marker></defs></svg>`);
+
+// '/ 3,0 /' -> '/ (3,0) /' that breaks only between moves
+export const movesHtml = moves => moves.split(' ')
+  .map(x => x === '/' ? x : `<span>(${x.replace(/-/g, '−')})</span>`).join(' ');
+// The label [slashes|moves|P|M]: P = parity, M = odd number of slashes, so the middle layer changes shape
+export const caseLabel = c =>
+  `[${[c.slashes, c.moves, ...(c.parity ? ['P'] : []), ...(c.slashes % 2 ? ['M'] : [])].join('|')}]`;
+export const algHtml = c => `<div class="al">${movesHtml(c.alg)}</div><small>${caseLabel(c)}</small>`;
+
+// The swaps in words, for screen readers
+export const swapNames = c => [c.top, c.bottom]
+  .flatMap((p, side) => cyclesOf(p).map(cycle => `(${cycle.map(i => EDGE_NAMES[side][i]).join(' ')})`)).join(' ');

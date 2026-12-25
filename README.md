@@ -7,7 +7,8 @@ A tracker for all 99 edge permutation (EP) algorithms of the Square-1 puzzle.
 - **Track.** Tick the algorithms you know. A 10 × 10 map shows what is left.
 - **My combos.** Solves the cases you have not learned yet by chaining algorithms you already know.
 - **Optimal learning.** Ranks what to learn next, starting from your own ticks.
-- **Practice.** Gives you a setup for a random case you know and times recognition and execution separately.
+- **Practice.** Gives you a setup for a random case, from the algorithms you know or from the ones still to learn, and times the solve. Start with Space, stop with any key.
+- **Share.** Sends a picture of your map with the score and a link.
 - Filter by parity, sort by length, 9 languages, light and dark theme.
 
 It is one static HTML page. Ticks stay in your browser and are not sent anywhere.
@@ -94,16 +95,19 @@ Cases are drawn at random. Frequent, slow and untried ones have a higher chance.
 No dependencies, only Node.js:
 
 ```bash
-node src/build.js && node src/test.js
+node tools/build.js && node tools/test.js
 ```
 
-| File | Purpose |
+| Path | Purpose |
 |---|---|
-| `src/cases.json` | cases and algorithms read from the source sheet |
-| `src/template.html` | layout and logic |
-| `src/lang.js` | texts in 9 languages |
-| `src/build.js` | checks everything and writes `index.html` |
-| `src/test.js` | checks practice setups and the learning plan |
+| `src/math/` | the math, without any page code: `layers.js` (permutations), `cases.js`, `combos.js` (My combos), `roadmap.js` (Optimal learning), `setup.js` (practice setups) |
+| `src/ui/` | the page: `app.js` ties it together, one file per tab, `pictures.js` draws the diagrams, `store.js` keeps the ticks, `share.js` makes the picture |
+| `src/data/` | `cases.json` is what was read from the source sheet, `texts.js` has the texts in 9 languages |
+| `src/page.html`, `src/style.css` | markup and styles |
+| `tools/build.js` | checks everything and writes `index.html` |
+| `tools/verify.js`, `tools/simulator.js` | check the algorithms on a simulated Square-1 |
+| `tools/bundle.js` | joins the modules into one script |
+| `tools/test.js` | checks the practice setups and the learning plan |
 
 The build runs every algorithm through a Square-1 simulator and fails if one does not solve its case. That is how 19 errors in the source sheet were found and corrected. It also fails if a text is missing in any language.
 
@@ -113,6 +117,6 @@ The build runs every algorithm through a Square-1 simulator and fails if one doe
 
 The algorithms come from a "Square-1: EP" PDF sheet whose author is not named in it. If it is yours, please open an issue so that you can be credited. The look is inspired by [CubeZone](https://www.cubezone.be/square1step5.html).
 
-Translations other than English could use a check by native speakers. Corrections to `src/lang.js` are welcome.
+Translations other than English could use a check by native speakers. Corrections to `src/data/texts.js` are welcome.
 
 If the site helps you, you can [buy me a coffee on Ko-fi](https://ko-fi.com/mikhailov_al).
