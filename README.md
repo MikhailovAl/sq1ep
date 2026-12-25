@@ -18,7 +18,7 @@ A free tracker and trainer for all 99 edge permutation (EP) algorithms of the Sq
 
 - **Track.** One click on a case means you are learning it, the second one that you know it. The map shows both.
 - **Choose.** 93 of the 99 cases have more than one published algorithm. The one with the fewest moves is shown first, the others open from the small triangle under the tick.
-- **Settings.** Layer colors (yellow, white or black), `M U D` instead of `(1,1) (3,0) (0,3)`, turns after the last slash shown or hidden.
+- **Settings.** Layer colors (white, yellow or black), `M U D` instead of `(1,1) (3,0) (0,3)`, turns after the last slash shown or hidden.
 - **Share.** Sends a picture of your map with the score and a link.
 - **Also.** Parity filter, sorting by length, light and dark theme.
 

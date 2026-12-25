@@ -63,7 +63,7 @@ const headTags = i => {
   return [
     ...(i ? [] : [TO_LANGUAGE]),
     // before the first picture is drawn
-    `<script>try{document.documentElement.dataset.colors=JSON.parse(localStorage.getItem('ep-colors'))||'yw'}catch{}</script>`,
+    `<script>try{document.documentElement.dataset.colors=JSON.parse(localStorage.getItem('ep-colors'))||'wy'}catch{}</script>`,
     `<title>${escape(title)}</title>`,
     ...meta('name', [['description', description], ['theme-color', '#ffe500']]),
     `<link rel="canonical" href="${address(i)}">`,

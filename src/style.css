@@ -1,6 +1,6 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#141414);--ink:light-dark(#111,#f2f2f2);--dim:light-dark(#5c5c5c,#a8a8a8);--line:light-dark(#d9d9d9,#383838);--blue:light-dark(#0b3fd6,#7ea2ff);--done:light-dark(#eef2ff,#1b2342);--y:#ffe500}
-:root{--face0:#ffe500;--face1:#fff;--cut0:#111;--cut1:#111;--arrow0:#0b3fd6;--arrow1:#0b3fd6}
-:root[data-colors=wy]{--face0:#fff;--face1:#ffe500}
+:root{--face0:#fff;--face1:#ffe500;--cut0:#111;--cut1:#111;--arrow0:#0b3fd6;--arrow1:#0b3fd6}
+:root[data-colors=yw]{--face0:#ffe500;--face1:#fff}
 /* black and white: arrows in the opposite color, cuts in grey */
 :root[data-colors=kw]{--face0:#1c1c1c;--face1:#fff;--cut0:#777;--cut1:#8a8a8a;--arrow0:#fff;--arrow1:#111}
 :root[data-colors=wk]{--face0:#fff;--face1:#1c1c1c;--cut0:#8a8a8a;--cut1:#777;--arrow0:#111;--arrow1:#fff}

@@ -18,7 +18,7 @@ export const state = {
   parity: load('ep-parity', ''), // '', odd, even
   practiceSet: load('ep-set', 'known'), // left, doing, known
   // settings
-  colors: load('ep-colors', 'yw'), // top and bottom layer: yw, wy, kw, wk (k = black)
+  colors: load('ep-colors', 'wy'), // top and bottom layer: wy, yw, wk, kw (k = black)
   notation: load('ep-notation', 'std'), // std: (3,0), short: U
   finish: load('ep-finish', 'show'), // show or hide the turns after the last slash
 };
