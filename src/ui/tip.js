@@ -7,15 +7,19 @@ let leaving = 0;
 
 export const hideTip = () => { clearTimeout(leaving); $('tip').hidden = true; };
 
+// Shows a box under the element, or above it where there is no room
+export const placeAt = (box, cell) => {
+  box.hidden = false;
+  const at = cell.getBoundingClientRect(), { offsetWidth: w, offsetHeight: h } = box;
+  const below = at.bottom + TIP_GAP, wide = document.documentElement.clientWidth;
+  box.style.left = Math.max(TIP_GAP, Math.min(at.left + at.width / 2 - w / 2, wide - w - TIP_GAP)) + 'px';
+  box.style.top = (below + h <= innerHeight || at.top < h + TIP_GAP ? below : at.top - TIP_GAP - h) + 'px';
+};
+
 export const showTip = (cell, html) => {
   clearTimeout(leaving);
-  const tip = $('tip');
-  tip.innerHTML = html;
-  tip.hidden = false;
-  const at = cell.getBoundingClientRect(), { offsetWidth: w, offsetHeight: h } = tip;
-  const below = at.bottom + TIP_GAP, wide = document.documentElement.clientWidth;
-  tip.style.left = Math.max(TIP_GAP, Math.min(at.left + at.width / 2 - w / 2, wide - w - TIP_GAP)) + 'px';
-  tip.style.top = (below + h <= innerHeight || at.top < h + TIP_GAP ? below : at.top - TIP_GAP - h) + 'px';
+  $('tip').innerHTML = html;
+  placeAt($('tip'), cell);
 };
 
 // map: the map or the combos. show(cell) is called for every link or button in it the mouse or the keyboard gets to

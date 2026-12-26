@@ -202,6 +202,11 @@ h2 .ms{color:var(--ink);font-size:22px;font-weight:800;font-variant-numeric:tabu
 /* Card at a cell of the map */
 #tip{position:fixed;z-index:5;width:min(360px,calc(100vw - 12px));padding:14px 16px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink);box-shadow:0 8px 24px rgb(0 0 0/.35)}
 #tip[hidden]{display:none}
+#hint{position:fixed;z-index:6;width:max-content;max-width:calc(100vw - 12px);padding:8px 12px;border-radius:8px;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.4;pointer-events:none}
+#hint dl{gap:2px 12px}
+#hint p{margin:6px 0 0;font-weight:700}
+.lb{width:fit-content;cursor:help}
+button .lb{cursor:inherit}
 #tip>b{font-size:20px}
 #tip p{margin:4px 0 0}
 #tip .six{display:block;margin:0}

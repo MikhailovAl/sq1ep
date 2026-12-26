@@ -1,4 +1,5 @@
 import { cyclesOf, swapCount, viewCount } from '../math/layers.js';
+import { lookLevel } from '../math/roadmap.js';
 import { tr } from './text.js';
 import { state, statusOf } from './store.js';
 
@@ -41,7 +42,7 @@ export const movesHtml = moves => moves.split(' ').map(x => x === '/' ? x : `<sp
 // The label [chance|slashes|moves|P|M]: chance = 1/36 when one solve of 36 has the case, P = parity, M = odd number of slashes, so the middle layer changes shape
 export const caseLabel = c =>
   `[${['1/' + 576 / (viewCount(c.top) * viewCount(c.bottom)), c.slashes, c.moves, ...((swapCount(c.top) + swapCount(c.bottom)) % 2 ? ['P'] : []), ...(c.slashes % 2 ? ['M'] : [])].join('|')}]`;
-export const algHtml = c => `<div class="al">${movesHtml(state.finish === 'show' && c.finish.some(Boolean) ? `${c.alg} ${c.finish}` : c.alg)}</div><small class="lb">${caseLabel(c)}</small>`;
+export const algHtml = c => `<div class="al">${movesHtml(state.finish === 'show' && c.finish.some(Boolean) ? `${c.alg} ${c.finish}` : c.alg)}</div><small class="lb" data-look="${lookLevel(c)}">${caseLabel(c)}</small>`;
 
 // The case in words: 'Top layer: Adj, Bottom layer: cw U'
 const layerName = type => LAYER_NAMES[type] || tr('solvedl');

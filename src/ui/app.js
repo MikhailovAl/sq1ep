@@ -11,6 +11,7 @@ import { forgetHeight, leavePractice, setupPractice, showPractice } from './prac
 import { paintCurrentTab, setupTabMenu } from './tab-menu.js';
 import { paintFilterMenu, setupMenu } from './filter-menu.js';
 import { hideTip, setupTip, showTip } from './tip.js';
+import { setupHint } from './hint.js';
 import { setupEdges } from './edges.js';
 import { setupSettings, usesDefaultMoves } from './settings.js';
 import { setupShare } from './share.js';
@@ -86,6 +87,7 @@ setupPractice();
 setupShare();
 setupTip($('map'), showCell);
 setupTip($('combo'), cell => showCase(cell, cell.dataset.c));
+setupHint();
 setupReset(() => { paint(); showTab(); sendTicks(); });
 
 $('main').addEventListener('change', e => {

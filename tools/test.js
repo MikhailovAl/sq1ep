@@ -136,7 +136,7 @@ codes.forEach((code, i) => {
   check(texts.preview.title[i].length <= 65 && texts.preview.desc[i].length <= 160 && /SQ1/.test(texts.preview.title[i]), code + ': title or description');
   check(count(/<article /g) === 99 && count(/id="m-c/g) === 99, code + ': cases are missing');
   check(count(/<div class="nm"/g) === 99 && count(/<div class="nm"[^>]*>Adj \/ cw U</g) === 1, code + ': names of the cases');
-  check(count(/<small class="lb">\[1\/\d+\|/g) === count(/<small class="lb">/g) && body.includes('[1/144|13|26|P|M]') && body.includes('[1/36|10|21|P]'), code + ': the chance in the brackets');
+  check(count(/<small class="lb" data-look="[012]">\[1\/\d+\|/g) === count(/class="lb"/g) && count(/class="lb"/g) >= 99 && body.includes('[1/144|13|26|P|M]') && body.includes('[1/36|10|21|P]'), code + ': the chance in the brackets');
   check(!/data-t="\w+"[^>]*><\//.test(body) && !/\{\w\}|undefined|\/\*[A-Z]+\*\//.test(body), code + ': unfilled text');
   for (const c of CASES) check(body.includes(c.alg.split(' ').find(x => x !== '/').replace(/-/g, '−')), code + ': no algorithm of ' + c.id);
   for (const x of codes) check(html.includes(`<link rel="alternate" hreflang="${x}"`), `${code}: no link to ${x}`);

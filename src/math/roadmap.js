@@ -9,7 +9,10 @@ const PAUSE = 4;
 // one swap leaves two, three edges leave one. H and Z leave none but are told at a glance, O and W by exclusion.
 // Sources are in the README.
 const lookAt = p => [0, 1, viewCount(p) === 4 ? 2 : 1, 4][swapCount(p)];
-export const LOOKS = CASES.map(c => lookAt(c.top) + lookAt(c.bottom));
+const lookOf = c => lookAt(c.top) + lookAt(c.bottom);
+export const LOOKS = CASES.map(lookOf);
+// 0 easy to recognise, 1 takes a closer look, 2 hard
+export const lookLevel = c => lookOf(c) < 3 ? 0 : lookOf(c) < 5 ? 1 : 2;
 
 // before[alg][next] = cases that algorithm alg turns into case next
 let before = null;

@@ -1,6 +1,6 @@
 // Optimal learning: the programme, lesson by lesson. The filters do not apply here
 import { CASES } from '../math/cases.js';
-import { LEVELS, LOOKS, learningPlan } from '../math/roadmap.js';
+import { LEVELS, learningPlan } from '../math/roadmap.js';
 import { $ } from './dom.js';
 import { isKnown, state } from './store.js';
 import { decimal, tr } from './text.js';
@@ -18,7 +18,6 @@ const makePlan = () => ({
 });
 
 const percent = (x, digits = 0) => decimal(100 * x, digits);
-const lookName = c => tr(LOOKS[c.index] < 3 ? 'look1' : LOOKS[c.index] < 5 ? 'look2' : 'look3');
 // How much shorter EP gets on average. Averages can be compared only once every case can be solved.
 const gain = ({ rating, before }) => {
   if (before.lost) return '';
@@ -28,7 +27,7 @@ const gain = ({ rating, before }) => {
 
 const cardOf = c => `${pictures(c.top, c.bottom)}`
   + `<label><input type="checkbox" data-c="${c.id}" aria-label="${tr('know')}: ${caseName(c)}"></label>`
-  + `${titleHtml(c)}${algHtml(c)}<small>${lookName(c)}</small>`;
+  + `${titleHtml(c)}${algHtml(c)}`;
 const lessonHtml = x => `<section class="lesson"><h3>${tr('lesson', { n: x.place })}${gain(x)}</h3>`
   + `<div class="six">${x.algs.map(i => `<div>${cardOf(CASES[i])}${altsHtml(CASES[i])}</div>`).join('')}</div></section>`;
 
