@@ -56,11 +56,12 @@ export const rateSet = (set, weights = WEIGHTS) => {
 };
 
 // The programme: levels of lessons, a lesson is a family of one to four cases learned together.
-// The first four levels are set by hand. Four short algorithms solve every case without parity, one with parity opens
-// all the others, then come the easy ones. The family of Adj/U goes before the rest of parity: nothing else saves as much.
+// The first four levels are set by hand. Four short algorithms solve every case without parity. Adj/solved and
+// solved/Adj are the first parity for everyone: long, but the easiest to see, and with them every case can be solved.
+// Then come the easy ones. The family of Adj/U goes before the rest of parity: nothing else saves as much.
 const FIRST = [
   ['1-1', '2-2', '3-3 4-4'],
-  ['3-1'], // Adj/cw U
+  ['0-1 1-0'],
   ['6-6', '1-2 2-1', '5-5', '2-7 2-8 7-2 8-2', '0-5 5-0', '0-6 6-0'],
   ['3-1 1-3 4-1 1-4'],
 ].map(level => level.map(lesson => lesson.split(' ').map(id => CASES.find(c => c.id === 'c' + id))));
@@ -91,8 +92,7 @@ const restOf = level => {
 export const LESSONS = LEVELS.map((_, level) => FIRST[level] ?? restOf(level));
 const NO_PARITY = CASES.map(c => c.parity ? 0 : c.weight);
 
-// The lessons left for someone who knows these cases: { level, algs, before, rating }. Known cases are skipped, and so is
-// the single parity algorithm for those who have another one: with Adj/Adj any of them solves every case.
+// The lessons left for someone who knows these cases: { level, algs, before, rating }. Known cases are skipped.
 // csp: parity is fixed before EP, so it is left out. The ratings leave parity out as well until the second level.
 export const learningPlan = function* (known, csp = false) {
   before ??= buildBefore();
@@ -103,7 +103,6 @@ export const learningPlan = function* (known, csp = false) {
   const knowsParity = known.some(x => CASES[x].parity);
 
   for (const [level, lessons] of LESSONS.entries()) {
-    if (level === 1 && knowsParity) continue;
     const weights = csp || level === 0 && !knowsParity ? NO_PARITY : WEIGHTS;
     for (const lesson of lessons) {
       const algs = lesson.filter(c => !set.includes(c.index) && !(csp && c.parity)).map(c => c.index);

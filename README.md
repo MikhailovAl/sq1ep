@@ -12,7 +12,7 @@ A free tracker and trainer for all 99 edge permutation (EP) algorithms of the Sq
 
 <table>
 <tr><th width="33%">My combos</th><th width="33%">Optimal learning</th><th width="33%">Practice</th></tr>
-<tr><td width="33%" valign="top">Solves cases you have not learned yet with algorithms you already know</td><td width="33%" valign="top">What to learn next: five algorithms that solve every case, then lessons from easy to hard</td><td width="33%" valign="top">Sets up a random case and times you. Start with Space, stop with any key</td></tr>
+<tr><td width="33%" valign="top">Solves cases you have not learned yet with algorithms you already know</td><td width="33%" valign="top">What to learn next: six algorithms that solve every case, then lessons from easy to hard</td><td width="33%" valign="top">Sets up a random case and times you. Start with Space, stop with any key</td></tr>
 <tr><td width="33%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/preview/readme/combos-dark.png"><img src="docs/preview/readme/combos-light.png" width="100%" alt="A case solved with two known algorithms"></picture></td><td width="33%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/preview/readme/learn-dark.png"><img src="docs/preview/readme/learn-light.png" width="100%" alt="A numbered list of algorithms to learn next"></picture></td><td width="33%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/preview/readme/practice-dark.png"><img src="docs/preview/readme/practice-light.png" width="100%" alt="A setup, and the Start button of the timer"></picture></td></tr>
 </table>
 
@@ -81,15 +81,15 @@ E[T] = \frac{1}{576} \sum_{c} w(c)\,T(c)
 The programme has eight levels:
 
 1. Four short algorithms: all 49 cases without parity, three algorithms per case at most.
-2. Adj/cw U: all 50 cases with parity, still three at most.
+2. Adj/solved and solved/Adj, the first parity for everyone: all 50 cases with parity, still three at most. They are long but the easiest to see.
 3. The easy ones.
-4. The other three cases of Adj with U. They save the most of all, so they go before the rest of parity.
+4. The four cases of Adj with U. They save the most of all, so they go before the rest of parity.
 5. The rest without parity.
 6. Parity without W and O.
 7. W and pairs of O without parity. They are hard to recognise.
 8. Parity with W and O.
 
-A lesson is a family of one to four cases: a case, its mirror image, and both with the layers swapped. From level 5 on the lessons go from the fewest moves plus slashes to the most. Known cases are skipped, and so is level 2 for those who know another parity algorithm. The percentage of a lesson is how much it lowers the average; the first level leaves parity out of it.
+A lesson is a family of one to four cases: a case, its mirror image, and both with the layers swapped. From level 5 on the lessons go from the fewest moves plus slashes to the most. Known cases are skipped. The percentage of a lesson is how much it lowers the average; the first level leaves parity out of it.
 
 $R$ and the break are estimates, not measurements. The order of the cases by difficulty follows [Andrew Nelson](http://andrewknelson.com/2012/03/25/square-1-permutation-recognition/) and the [Statue PLL guide](https://stachu.cubing.net/onelookpll/StatuePLL.pdf).
 

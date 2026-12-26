@@ -45,7 +45,7 @@ const recount = (set, weights) => {
 };
 // the programme: every case has a place, the rest of it runs from easy to hard
 const listed = LESSONS.flat(2);
-check(new Set(listed).size === 99 && listed.length === 100, 'the lessons do not have every case once and Adj/cw U twice');
+check(new Set(listed).size === 99 && listed.length === 99, 'the lessons do not have every case once');
 check(LESSONS.flat().every(x => x.length >= 1 && x.length <= 4), 'a lesson is too long');
 for (const level of LESSONS.slice(4)) check(level.every((x, n) => !n || effort(level[n - 1][0]) <= effort(x[0])), 'lessons are not sorted by effort');
 check(LESSONS.every((level, n) => level.flat().every(c => c.parity === [1, 3, 5, 7].includes(n))), 'parity is in a wrong level');
@@ -56,7 +56,8 @@ for (const [name, known, csp] of [['none known', []], ['10 known', [0, 2, 3, 4, 
   const all = [...new Set([...known, ...lessons.flatMap(x => x.algs)])];
   check(all.length === known.length + lessons.flatMap(x => x.algs).length, name + ': a case comes twice');
   check(csp ? lessons.every(x => x.algs.every(i => !PLAN_CASES[i].parity)) && PLAN_CASES.every(c => c.parity || all.includes(c.index)) : all.length === 99, name + ': wrong cases');
-  check(lessons.some(x => x.level === 1) === !(csp || knowsParity), name + ': the first parity algorithm');
+  const first = ['c0-1', 'c1-0'].map(id => PLAN_CASES.find(c => c.id === id).index).filter(i => !known.includes(i));
+  check(lessons.filter(x => x.level === 1).flatMap(x => x.algs).join() === (csp ? '' : first.join()), name + ': Adj/solved and solved/Adj are the first parity');
   lessons.forEach(({ level, algs, rating }, n) => {
     set.push(...algs);
     const full = recount(set, csp || level === 0 && !knowsParity ? noParity : WEIGHTS);
@@ -84,14 +85,14 @@ for (const c of CASES) {
 }
 console.log('algorithms checked:', variants);
 
-// the answer about what to learn first: four cases solve all 49 without parity, with a fifth all 99, three algorithms at most
-const firstFive = LESSONS.slice(0, 2).flat(2).map(c => c.index), byFour = solveWith(firstFive.slice(0, 4)), byFive = solveWith(firstFive);
-check(firstFive.map(i => PLAN_CASES[i].id).join() === 'c1-1,c2-2,c3-3,c4-4,c3-1', 'the five of the answer');
+// the answer about what to learn first: four cases solve all 49 without parity, with the first two of parity all 99, three algorithms at most
+const firstSix = LESSONS.slice(0, 2).flat(2).map(c => c.index), byFour = solveWith(firstSix.slice(0, 4)), bySix = solveWith(firstSix);
+check(firstSix.map(i => PLAN_CASES[i].id).join() === 'c1-1,c2-2,c3-3,c4-4,c0-1,c1-0', 'the six of the answer');
 check(noParity.every((weight, i) => !weight || byFour[i]?.algs <= 3), 'four algorithms are not enough for the 49 cases');
-check(PLAN_CASES.every((_, i) => byFive[i]?.algs <= 3), 'five algorithms are not enough for the 99 cases');
-// whoever has a parity algorithm does not need another one
-check(PLAN_CASES.every(c => !c.parity || Object.keys(solveWith([firstFive[0], c.index])).length === 99), 'Adj/Adj and a parity algorithm do not solve everything');
-console.log('first five checked');
+check(PLAN_CASES.every((_, i) => bySix[i]?.algs <= 3), 'six algorithms are not enough for the 99 cases');
+// any parity algorithm opens the rest
+check(PLAN_CASES.every(c => !c.parity || Object.keys(solveWith([firstSix[0], c.index])).length === 99), 'Adj/Adj and a parity algorithm do not solve everything');
+console.log('first six checked');
 
 // picking other algorithms changes the lengths, never what can be reached
 const reach = () => solveWith(known17).map(w => w.algs).join();
