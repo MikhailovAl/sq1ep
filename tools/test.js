@@ -141,6 +141,8 @@ codes.forEach((code, i) => {
   for (const c of CASES) check(body.includes(c.alg.split(' ').find(x => x !== '/').replace(/-/g, '−')), code + ': no algorithm of ' + c.id);
   for (const x of codes) check(html.includes(`<link rel="alternate" hreflang="${x}"`), `${code}: no link to ${x}`);
   check(count(/href="https:\/\/afdian\.com\/a\/sq1ep"/g) === 1 && count(/href="https:\/\/ko-fi\.com\/mikhailov_al"/g) === 1 && count(/href="#coffee"/g) === 1 && count(/id="coffee"/g) === 1, code + ': donation links');
+  const intro = body.slice(body.indexOf('id="intro"'), body.indexOf('id="score"'));
+  check(/id="begin"/.test(intro) && /id="skipintro"/.test(intro) && intro.includes('49') && intro.includes(texts.text.combo[i]), code + ': the steps for a newcomer');
   const footer = body.slice(body.indexOf('<footer'));
   check(/ko-fi\.com[^>]*>Buy me a coffee /.test(footer) && /afdian\.com[^>]*>请我喝杯咖啡 /.test(footer), code + ': both donation buttons in the footer');
   const ids = [...body.matchAll(/ id="([^"]+)"/g)].map(m => m[1]);

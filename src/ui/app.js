@@ -16,6 +16,7 @@ import { setupEdges } from './edges.js';
 import { setupSettings, usesDefaultMoves } from './settings.js';
 import { setupShare } from './share.js';
 import { askReset, setupReset } from './reset.js';
+import { endIntro, setupIntro } from './intro.js';
 import { connect, sendTicks } from './sync.js';
 
 const nav = document.querySelector('nav');
@@ -25,7 +26,9 @@ const paint = () => {
   const known = CASES.filter(isKnown).length, left = CASES.length - known;
   $('n').textContent = known;
   $('left').textContent = left ? tr('left', { r: left }) : tr('alldone');
-  $('reset').disabled = CASES.every(c => statusOf(c) === 'left');
+  const untouched = CASES.every(c => statusOf(c) === 'left');
+  $('reset').disabled = untouched;
+  if (!untouched) endIntro();
   paintTicks();
   paintPlanTicks();
 
@@ -88,6 +91,12 @@ setupShare();
 setupTip($('map'), showCell);
 setupTip($('combo'), cell => showCase(cell, cell.dataset.c));
 setupHint();
+setupIntro(() => {
+  setTab('learn');
+  showTab();
+  scrollTo(0, $('main').offsetTop - nav.offsetHeight);
+  $('content').focus({ preventScroll: true });
+});
 setupReset(() => { paint(); showTab(); sendTicks(); });
 
 $('main').addEventListener('change', e => {

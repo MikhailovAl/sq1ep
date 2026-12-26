@@ -22,6 +22,20 @@ h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 auto 0 0;font-weight:
 #n{font-size:clamp(64px,12vw,120px);line-height:.95;font-weight:800;font-variant-numeric:tabular-nums}
 #left{font-size:20px;font-weight:500;margin:8px 0 0}
 #share{font:500 16px "Golos Text",system-ui,sans-serif;min-height:44px;margin-top:16px;padding:0 16px;border:2px solid #111;border-radius:6px;background:#fff;color:#111;cursor:pointer}
+/* once, for a newcomer: three steps in place of the score */
+[data-intro=seen] #intro,:root:not([data-intro=seen]) #score{display:none}
+#intro{position:relative}
+#intro h2{font-size:clamp(22px,3vw,30px);line-height:1.2;font-weight:800;margin:0;padding:0 52px 0 0;border:0}
+#intro ol{margin:16px 0 0;padding-left:22px;display:grid;gap:10px}
+#intro li::marker{font-weight:800}
+#intro button{font:500 16px "Golos Text",system-ui,sans-serif;min-height:44px;border:2px solid #111;border-radius:6px;cursor:pointer}
+#begin{margin-top:20px;padding:0 18px;background:#111;color:#fff}
+#skipintro{position:absolute;top:0;right:0;width:44px;padding:0;background:none;color:#111;font-size:24px!important;line-height:1}
+.marks{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px;font-weight:500}
+.marks i{width:24px;height:24px;border:2px solid #111;border-radius:4px}
+.marks i.doing{background:linear-gradient(135deg,#fff 50%,#0b3fd6 50%)}
+.marks i.known{display:grid;place-items:center;margin-left:12px;background:#0b3fd6}
+.marks i.known::after{content:"";width:6px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
 #map{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
 #map a,#egg{aspect-ratio:1;border:2px solid #111;border-radius:2px}
 #egg{padding:0;cursor:pointer}

@@ -64,7 +64,7 @@ const headTags = i => {
   return [
     ...(i ? [] : [TO_LANGUAGE]),
     // the settings that style.css reads, before the first card is drawn
-    `<script>for(const[k,v]of[['colors','wy'],['names','show'],['label','show']])try{document.documentElement.dataset[k]=JSON.parse(localStorage.getItem('ep-'+k))||v}catch{}</script>`,
+    `<script>for(const[k,v]of[['colors','wy'],['names','show'],['label','show'],['intro','show']])try{document.documentElement.dataset[k]=JSON.parse(localStorage.getItem('ep-'+k))||v}catch{}</script>`,
     `<title>${escape(title)}</title>`,
     ...meta('name', [['description', description], ['theme-color', '#ffe500'], ['robots', 'max-image-preview:large']]),
     `<link rel="canonical" href="${address(i)}">`,
