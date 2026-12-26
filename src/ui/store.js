@@ -24,7 +24,7 @@ export const state = {
   notation: load('ep-notation', 'std'), // std: (3,0), short: U
   finish: load('ep-finish', 'show'), // show or hide the turns after the last slash
   names: load('ep-names', 'show'), // show or hide the names of the cases
-  label: load('ep-label', 'show'), // show or hide the label [13|26|P|M]
+  label: load('ep-label', 'show'), // show or hide the label [1/144|13|26|P|M]
 };
 // Older versions stored true and false
 for (const id in state.unsent) if (typeof state.unsent[id] !== 'string') state.unsent[id] = state.unsent[id] ? 'known' : '';

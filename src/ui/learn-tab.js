@@ -28,7 +28,7 @@ const gain = ({ rating, before }) => {
 
 const cardOf = c => `${pictures(c.top, c.bottom)}`
   + `<label><input type="checkbox" data-c="${c.id}" aria-label="${tr('know')}: ${caseName(c)}"></label>`
-  + `${titleHtml(c)}${algHtml(c)}<small>${tr('often', { n: Math.round(576 / c.weight) })} · ${lookName(c)}</small>`;
+  + `${titleHtml(c)}${algHtml(c)}<small>${lookName(c)}</small>`;
 const lessonHtml = x => `<section class="lesson"><h3>${tr('lesson', { n: x.place })}${gain(x)}</h3>`
   + `<div class="six">${x.algs.map(i => `<div>${cardOf(CASES[i])}${altsHtml(CASES[i])}</div>`).join('')}</div></section>`;
 

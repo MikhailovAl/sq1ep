@@ -18,7 +18,7 @@ A free tracker and trainer for all 99 edge permutation (EP) algorithms of the Sq
 
 - **Track.** One click on a case means you are learning it, the second one that you know it. The map shows both.
 - **Choose.** 93 of the 99 cases have more than one published algorithm. The one with the fewest moves is shown first, the others open from the small triangle under the tick.
-- **Settings.** Layer colors (white, yellow or black), `M U D` instead of `(1,1) (3,0) (0,3)`, turns after the last slash, names of the cases (`Adj / Opp`, top layer first) and the label `[13|26|P|M]` shown or hidden.
+- **Settings.** Layer colors (white, yellow or black), `M U D` instead of `(1,1) (3,0) (0,3)`, turns after the last slash, names of the cases (`Adj / Opp`, top layer first) and the label `[1/144|13|26|P|M]` shown or hidden.
 - **Share.** Sends a picture of your map with the score and a link.
 - **Also.** Parity filter and sorting by length in the lists, light and dark theme.
 
@@ -28,10 +28,11 @@ Every language is one static HTML page that can be read without scripts. Ticks a
 
 `(a,b)` turns the top layer by `a` and the bottom layer by `b` twelfths of a circle, `/` turns the right half.
 
-Under every algorithm there is a label such as `[13|26|P|M]`:
+Under every algorithm there is a label such as `[1/144|13|26|P|M]`:
 
 | Part | Meaning |
 |---|---|
+| `1/144` | chance: the case comes up in 1 of 144 solves |
 | `13` | slashes |
 | `26` | all moves: slashes plus layer turns. `(3,0)` is one move, `(3,3)` is two |
 | `P` | parity: the case needs an odd number of edge swaps |

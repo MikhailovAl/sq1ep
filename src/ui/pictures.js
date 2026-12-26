@@ -1,4 +1,4 @@
-import { cyclesOf, swapCount } from '../math/layers.js';
+import { cyclesOf, swapCount, viewCount } from '../math/layers.js';
 import { tr } from './text.js';
 import { state, statusOf } from './store.js';
 
@@ -38,9 +38,9 @@ export const defsHtml = () =>
 const SHORT = { '1,1': 'M', '-1,-1': 'M\'', '3,0': 'U', '-3,0': 'U\'', '0,3': 'D', '0,-3': 'D\'' };
 const moveText = x => state.notation === 'short' && SHORT[x] || `(${x.replace(/-/g, '−')})`;
 export const movesHtml = moves => moves.split(' ').map(x => x === '/' ? x : `<span>${moveText(x)}</span>`).join(' ');
-// The label [slashes|moves|P|M]: P = parity, M = odd number of slashes, so the middle layer changes shape
+// The label [chance|slashes|moves|P|M]: chance = 1/36 when one solve of 36 has the case, P = parity, M = odd number of slashes, so the middle layer changes shape
 export const caseLabel = c =>
-  `[${[c.slashes, c.moves, ...((swapCount(c.top) + swapCount(c.bottom)) % 2 ? ['P'] : []), ...(c.slashes % 2 ? ['M'] : [])].join('|')}]`;
+  `[${['1/' + 576 / (viewCount(c.top) * viewCount(c.bottom)), c.slashes, c.moves, ...((swapCount(c.top) + swapCount(c.bottom)) % 2 ? ['P'] : []), ...(c.slashes % 2 ? ['M'] : [])].join('|')}]`;
 export const algHtml = c => `<div class="al">${movesHtml(state.finish === 'show' && c.finish.some(Boolean) ? `${c.alg} ${c.finish}` : c.alg)}</div><small class="lb">${caseLabel(c)}</small>`;
 
 // The case in words: 'Top layer: Adj, Bottom layer: cw U'
