@@ -140,7 +140,9 @@ codes.forEach((code, i) => {
   check(!/data-t="\w+"[^>]*><\//.test(body) && !/\{\w\}|undefined|\/\*[A-Z]+\*\//.test(body), code + ': unfilled text');
   for (const c of CASES) check(body.includes(c.alg.split(' ').find(x => x !== '/').replace(/-/g, '−')), code + ': no algorithm of ' + c.id);
   for (const x of codes) check(html.includes(`<link rel="alternate" hreflang="${x}"`), `${code}: no link to ${x}`);
-  check(count(/href="https:\/\/afdian\.com\/a\/sq1ep"/g) === (code === 'zh' ? 2 : 0) && count(/href="https:\/\/ko-fi\.com\/mikhailov_al"/g) === (code === 'zh' ? 1 : 2), code + ': donation links');
+  check(count(/href="https:\/\/afdian\.com\/a\/sq1ep"/g) === (code === 'zh' ? 2 : 1) && count(/href="https:\/\/ko-fi\.com\/mikhailov_al"/g) === (code === 'zh' ? 1 : 2), code + ': donation links');
+  const footer = body.slice(body.indexOf('<footer'));
+  check(/ko-fi\.com[^>]*>Buy me a coffee /.test(footer) && /afdian\.com[^>]*>请我喝杯咖啡 /.test(footer), code + ': both donation buttons in the footer');
   const ids = [...body.matchAll(/ id="([^"]+)"/g)].map(m => m[1]);
   check(new Set(ids).size === ids.length, code + ': an id is used twice');
   JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);

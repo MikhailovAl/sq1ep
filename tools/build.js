@@ -24,14 +24,13 @@ const escape = x => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').repla
 const LOCALES = { en: 'en_US', zh: 'zh_CN', de: 'de_DE', es: 'es_ES', fr: 'fr_FR', pt: 'pt_BR', pl: 'pl_PL', ru: 'ru_RU', uk: 'uk_UA' };
 const QUESTIONS = [1, 2, 3, 5, 4, 6]; // in the order of the page
 
-// In China people pay with WeChat or Alipay, which Ko-fi does not offer: both buttons lead to Afdian, Ko-fi stays as a link in the footer
+// In China people pay with WeChat or Alipay, which Ko-fi does not offer. The footer has a button for each in every language;
+// on the Chinese page the button in the header leads to Afdian as well
 const KOFI = 'https://ko-fi.com/mikhailov_al', AFDIAN = 'https://afdian.com/a/sq1ep';
 const forChina = html => {
-  const parts = html.split(`href="${KOFI}"`);
-  if (parts.length !== 3) throw new Error('expected two Ko-fi buttons');
-  const end = parts[2].indexOf('</a>') + 4;
-  parts[2] = `${parts[2].slice(0, end)}<span>微信 / 支付宝，或 <a href="${KOFI}" target="_blank" rel="noopener">Ko-fi</a></span>${parts[2].slice(end)}`;
-  return parts.join(`href="${AFDIAN}"`);
+  if (html.split(`href="${KOFI}"`).length !== 3 || html.split(`href="${AFDIAN}"`).length !== 2) throw new Error('expected two Ko-fi buttons and one of Afdian');
+  const end = html.indexOf('</a>', html.indexOf(`href="${AFDIAN}"`)) + 4;
+  return `${html.slice(0, end)}<span>微信 / 支付宝</span>${html.slice(end)}`.replace(`href="${KOFI}"`, `href="${AFDIAN}"`);
 };
 
 // Search engines and answer engines
