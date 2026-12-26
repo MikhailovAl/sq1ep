@@ -253,9 +253,10 @@ h2 .ms{color:var(--ink);font-size:22px;font-weight:800;font-variant-numeric:tabu
 /* Card at a cell of the map */
 #tip{position:fixed;z-index:5;width:min(360px,calc(100vw - 12px));padding:14px 16px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink);box-shadow:0 8px 24px rgb(0 0 0/.35)}
 #tip[hidden]{display:none}
-#hint{position:fixed;z-index:6;width:max-content;max-width:calc(100vw - 12px);padding:8px 12px;border-radius:8px;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.4;pointer-events:none}
-#hint dl{gap:2px 12px}
-#hint p{margin:6px 0 0;font-weight:700}
+#hint{position:fixed;z-index:6;width:max-content;max-width:210px;padding:6px 9px;border-radius:6px;background:var(--ink);color:var(--bg);font-size:12px;line-height:1.3;pointer-events:none}
+#hint dl{gap:0 8px}
+#hint dd{margin:0}
+#hint p{margin:2px 0 0}
 .lb{width:fit-content;cursor:help}
 button .lb{cursor:inherit}
 #tip>b{font-size:20px}
@@ -619,7 +620,7 @@ const forgetAll = () => {
 // ---- ui/text.js
 // Filled in by the build from data/texts.js. A page of the site has the texts of its own language only and
 // PAGE_LANG is that language. The single-file version has all of them, and PAGE_LANG is -1.
-const LANGS = [["en","English"],["zh","中文"],["de","Deutsch"],["es","Español"],["fr","Français"],["pt","Português"],["pl","Polski"],["ru","Русский"],["uk","Українська"]], TEXT = {"doing":["学习中"],"skip":["跳到公式列表"],"solvedl":["已还原"],"emptydo":["这里还没有内容。开始学习某个情况时，点一次它的方框。"],"faqh":["常见问题"],"q1":["Square-1 的 EP 是什么？"],"a1":["还原的最后一步：棱块排列。此时角块已经归位，用一个公式把上下两层的棱块都放到正确位置。"],"q2":["EP 一共有多少个公式？"],"a2":["共 99 种情况，每种一个公式：49 种无奇偶，50 种有奇偶。"],"q3":["需要全部学完 99 个吗？"],"a3":["不需要。选对 6 个公式，任何情况最多两步即可解决。学得越多，还原越短。"],"q4":["EP 中的奇偶是什么？"],"a4":["剩下奇数次棱块交换，一半的还原会遇到。如果在复形阶段处理奇偶（CSP），49 个公式就够了。"],"q5":["应该先学哪些 EP 公式？"],"a5":["4 个短公式就能解决全部 49 种无奇偶情况：Adj/Adj、Opp/Opp、cw U/cw U、ccw U/ccw U（顶层/底层）。再加最先要学的两个奇偶公式 Adj/已还原 和 已还原/Adj，就能解决全部 99 种情况，每种最多用三个公式。"],"q6":["Adj、Opp、U、Z、H、O、W 是什么意思？"],"a6":["它们表示一层中棱块的移动方式。Adj：两个相邻棱块互换。Opp：两个相对棱块互换。U：三个棱块轮换，顺时针（cw）或逆时针（ccw）。Z：两对相邻棱块互换。H：两对相对棱块互换。O：四个棱块依次绕圈。W：四个棱块按之字形轮换。卡片上先写顶层：Adj / Opp。"],"settings":["设置"],"colors":["上下层颜色"],"cyw":["顶黄底白"],"cwy":["顶白底黄"],"ckw":["顶黑底白"],"cwk":["顶白底黑"],"notation":["记号"],"finish":["最后一个斜杠后的转动"],"hide":["隐藏"],"show":["显示"],"names":["情况名称"],"label":["标注 [1/144|13|26|P|M]"],"lang":["语言"],"left":["已掌握，还剩 {r}"],"alldone":["所有公式都已掌握"],"all":["全部"],"todo":["待学"],"known":["已掌握"],"combo":["我的组合"],"learn":["最优学习顺序"],"parity":["奇偶"],"even":["无奇偶"],"order":["按长度排序"],"std":["默认"],"long":["长"],"short":["短"],"longf":["最长优先"],"shortf":["最短优先"],"legh":["方括号的含义"],"leg0":["概率：每 144 次还原出现 1 次"],"leg1":["斜杠数：右半边翻转的次数"],"leg2":["总步数：斜杠数加上每一次层的转动。(3,0) 算一步，(3,3) 算两步"],"leg3":["奇偶：该情况需要奇数次棱块交换"],"leg4":["中层：斜杠数为奇数，因此中层形状会改变。方括号中的 M 不是简写记号里的 M = (1,1)。"],"mathh":["工作原理"],"m1h":["99 种情况从何而来"],"m1":["一层的棱块有 4! = 24 种排列，旋转后相同的算一种，剩 10 种。两层共 10 × 10 种搭配，减去已还原的一种。"],"m2":["只用你已学会的公式，解决每种情况的最佳方法。"],"m3":["四个短公式解决所有无奇偶情况，再加 Adj/已还原 和 已还原/Adj 就能解决所有奇偶情况。这两个公式较长，但很容易识别，所以是最先要学的奇偶。然后学简单的：斜杠少、步数少。Adj 配 U 的情况先于其他奇偶，因为节省最多。W 和成对的 O 难以识别，放在后面。相似的情况组成一课。EP −5% 表示：学完这一课后，EP 平均缩短 5%。"],"code":["GitHub 上的源代码"],"coffee":["请我喝杯咖啡"],"train":["练习"],"trintro":["常见的和你较慢的情况出现得更多。"],"trnone":["该组合中没有情况。请选择其他组合。"],"setup":["在已还原的魔方上做这些转动"],"go":["开始"],"stop":["已还原"],"last":["上一次"],"drop":["不计入"],"keys":["也可以按空格键。"],"times":["你的成绩"],"wca":["作者的 WCA 主页"],"reset":["清除全部已掌握"],"sure":["清除全部勾选（{n}）？此操作无法撤销。练习成绩会保留。"],"yes":["确定清除"],"no":["取消"],"filters":["筛选"],"anykey":["按任意键即可。"],"del":["删除"],"delone":["删除该情况的成绩（{n}）？"],"clear":["清除全部练习"],"delall":["删除全部练习成绩？此操作无法撤销。"],"timesn":["最近 5 次平均，最慢的在前。点击情况可删除其成绩"],"share":["分享你的成果"],"sharetext":["我已掌握 {t} 个 Square-1 EP 公式中的 {n} 个。"],"download":["下载图片"],"copy":["复制链接"],"copied":["链接已复制"],"close":["关闭"],"eggh":["恭喜！"],"egg":["这种情况永远是已还原的，所以你一开始就会了。"],"almost":["只剩一点点了。"],"thanksh":["特别感谢"],"thanks":["感谢收集并发布本站所用公式的各位："],"top":["顶层"],"bottom":["底层"],"know":["我已掌握这个公式"],"empty":["这里还没有内容。如果已经会某个公式，请点两次它的方框。"],"done":["这里的内容都已掌握。"],"lost":["无法解决的情况：{n}。"],"alts":["其他公式：{n}"],"base":["从这里开始：足以解决所有无奇偶情况"],"onepar":["然后是必学的第一组奇偶：足以解决所有奇偶情况"],"easy":["然后学简单的"],"withw":["W 和成对的 O，较难识别"],"four":["最有用的奇偶：Adj 配 U"],"plain":["其余无奇偶情况"],"plainpar":["容易识别的奇偶"],"restpar":["带 W 和 O 的奇偶"],"lesson":["第 {n} 课"],"csp":["我在 EP 之前处理奇偶（CSP）"],"gain":["EP −{p}%"],"hchance":["这个 EP 的概率"],"hslash":["斜杠数"],"hmoves":["步数"],"hpar":["奇偶情况"],"hmid":["做完公式后中层会被转动"],"look1":["容易识别"],"look2":["需要仔细看，但能分辨出来"],"look3":["难以识别"],"redo":["更新计划"],"comboempty":["勾选你会的公式，这里会显示其他情况的组合解法。"],"brief":["简短版"],"combointro":["转动上下层使其与图一致，做箭头中已会的公式，依此继续。"],"comboh":["每种情况的公式数：{n}"],"cases":["情况数：{n}"]}, PAGE_LANG = 1;
+const LANGS = [["en","English"],["zh","中文"],["de","Deutsch"],["es","Español"],["fr","Français"],["pt","Português"],["pl","Polski"],["ru","Русский"],["uk","Українська"]], TEXT = {"doing":["学习中"],"skip":["跳到公式列表"],"solvedl":["已还原"],"emptydo":["这里还没有内容。开始学习某个情况时，点一次它的方框。"],"faqh":["常见问题"],"q1":["Square-1 的 EP 是什么？"],"a1":["还原的最后一步：棱块排列。此时角块已经归位，用一个公式把上下两层的棱块都放到正确位置。"],"q2":["EP 一共有多少个公式？"],"a2":["共 99 种情况，每种一个公式：49 种无奇偶，50 种有奇偶。"],"q3":["需要全部学完 99 个吗？"],"a3":["不需要。选对 6 个公式，任何情况最多两步即可解决。学得越多，还原越短。"],"q4":["EP 中的奇偶是什么？"],"a4":["剩下奇数次棱块交换，一半的还原会遇到。如果在复形阶段处理奇偶（CSP），49 个公式就够了。"],"q5":["应该先学哪些 EP 公式？"],"a5":["4 个短公式就能解决全部 49 种无奇偶情况：Adj/Adj、Opp/Opp、cw U/cw U、ccw U/ccw U（顶层/底层）。再加最先要学的两个奇偶公式 Adj/已还原 和 已还原/Adj，就能解决全部 99 种情况，每种最多用三个公式。"],"q6":["Adj、Opp、U、Z、H、O、W 是什么意思？"],"a6":["它们表示一层中棱块的移动方式。Adj：两个相邻棱块互换。Opp：两个相对棱块互换。U：三个棱块轮换，顺时针（cw）或逆时针（ccw）。Z：两对相邻棱块互换。H：两对相对棱块互换。O：四个棱块依次绕圈。W：四个棱块按之字形轮换。卡片上先写顶层：Adj / Opp。"],"settings":["设置"],"colors":["上下层颜色"],"cyw":["顶黄底白"],"cwy":["顶白底黄"],"ckw":["顶黑底白"],"cwk":["顶白底黑"],"notation":["记号"],"finish":["最后一个斜杠后的转动"],"hide":["隐藏"],"show":["显示"],"names":["情况名称"],"label":["标注 [1/144|13|26|P|M]"],"lang":["语言"],"left":["已掌握，还剩 {r}"],"alldone":["所有公式都已掌握"],"all":["全部"],"todo":["待学"],"known":["已掌握"],"combo":["我的组合"],"learn":["最优学习顺序"],"parity":["奇偶"],"even":["无奇偶"],"order":["按长度排序"],"std":["默认"],"long":["长"],"short":["短"],"longf":["最长优先"],"shortf":["最短优先"],"legh":["方括号的含义"],"leg0":["概率：每 144 次还原出现 1 次"],"leg1":["斜杠数：右半边翻转的次数"],"leg2":["总步数：斜杠数加上每一次层的转动。(3,0) 算一步，(3,3) 算两步"],"leg3":["奇偶：该情况需要奇数次棱块交换"],"leg4":["中层：斜杠数为奇数，因此中层形状会改变。方括号中的 M 不是简写记号里的 M = (1,1)。"],"mathh":["工作原理"],"m1h":["99 种情况从何而来"],"m1":["一层的棱块有 4! = 24 种排列，旋转后相同的算一种，剩 10 种。两层共 10 × 10 种搭配，减去已还原的一种。"],"m2":["只用你已学会的公式，解决每种情况的最佳方法。"],"m3":["四个短公式解决所有无奇偶情况，再加 Adj/已还原 和 已还原/Adj 就能解决所有奇偶情况。这两个公式较长，但很容易识别，所以是最先要学的奇偶。然后学简单的：斜杠少、步数少。Adj 配 U 的情况先于其他奇偶，因为节省最多。W 和成对的 O 难以识别，放在后面。相似的情况组成一课。EP −5% 表示：学完这一课后，EP 平均缩短 5%。"],"code":["GitHub 上的源代码"],"coffee":["请我喝杯咖啡"],"train":["练习"],"trintro":["常见的和你较慢的情况出现得更多。"],"trnone":["该组合中没有情况。请选择其他组合。"],"setup":["在已还原的魔方上做这些转动"],"go":["开始"],"stop":["已还原"],"last":["上一次"],"drop":["不计入"],"keys":["也可以按空格键。"],"times":["你的成绩"],"wca":["作者的 WCA 主页"],"reset":["清除全部已掌握"],"sure":["清除全部勾选（{n}）？此操作无法撤销。练习成绩会保留。"],"yes":["确定清除"],"no":["取消"],"filters":["筛选"],"anykey":["按任意键即可。"],"del":["删除"],"delone":["删除该情况的成绩（{n}）？"],"clear":["清除全部练习"],"delall":["删除全部练习成绩？此操作无法撤销。"],"timesn":["最近 5 次平均，最慢的在前。点击情况可删除其成绩"],"share":["分享你的成果"],"sharetext":["我已掌握 {t} 个 Square-1 EP 公式中的 {n} 个。"],"download":["下载图片"],"copy":["复制链接"],"copied":["链接已复制"],"close":["关闭"],"eggh":["恭喜！"],"egg":["这种情况永远是已还原的，所以你一开始就会了。"],"almost":["只剩一点点了。"],"thanksh":["特别感谢"],"thanks":["感谢收集并发布本站所用公式的各位："],"top":["顶层"],"bottom":["底层"],"know":["我已掌握这个公式"],"empty":["这里还没有内容。如果已经会某个公式，请点两次它的方框。"],"done":["这里的内容都已掌握。"],"lost":["无法解决的情况：{n}。"],"alts":["其他公式：{n}"],"base":["从这里开始：足以解决所有无奇偶情况"],"onepar":["然后是必学的第一组奇偶：足以解决所有奇偶情况"],"easy":["然后学简单的"],"withw":["W 和成对的 O，较难识别"],"four":["最有用的奇偶：Adj 配 U"],"plain":["其余无奇偶情况"],"plainpar":["容易识别的奇偶"],"restpar":["带 W 和 O 的奇偶"],"lesson":["第 {n} 课"],"csp":["我在 EP 之前处理奇偶（CSP）"],"gain":["EP −{p}%"],"hchance":["概率"],"hslash":["斜杠"],"hmoves":["步数"],"hpar":["奇偶"],"hmid":["中层最后会转动"],"look1":["容易识别"],"look2":["需细看，但可分辨"],"look3":["难以识别"],"redo":["更新计划"],"comboempty":["勾选你会的公式，这里会显示其他情况的组合解法。"],"brief":["简短版"],"combointro":["转动上下层使其与图一致，做箭头中已会的公式，依此继续。"],"comboh":["每种情况的公式数：{n}"],"cases":["情况数：{n}"]}, PAGE_LANG = 1;
 
 const findLang = tag => LANGS.findIndex(([code]) => code === (tag || '').slice(0, 2).toLowerCase());
 const firstLang = () => {
@@ -1358,12 +1359,12 @@ let leaving = 0;
 
 const hideTip = () => { clearTimeout(leaving); $('tip').hidden = true; };
 
-// Shows a box under the element, or above it where there is no room
-const placeAt = (box, cell) => {
+// Shows a box under the element, or above it where there is no room. fromLeft: they start at the same line, otherwise it is centered
+const placeAt = (box, cell, fromLeft = false) => {
   box.hidden = false;
   const at = cell.getBoundingClientRect(), { offsetWidth: w, offsetHeight: h } = box;
   const below = at.bottom + TIP_GAP, wide = document.documentElement.clientWidth;
-  box.style.left = Math.max(TIP_GAP, Math.min(at.left + at.width / 2 - w / 2, wide - w - TIP_GAP)) + 'px';
+  box.style.left = Math.max(TIP_GAP, Math.min(fromLeft ? at.left : at.left + at.width / 2 - w / 2, wide - w - TIP_GAP)) + 'px';
   box.style.top = (below + h <= innerHeight || at.top < h + TIP_GAP ? below : at.top - TIP_GAP - h) + 'px';
 };
 
@@ -1393,24 +1394,29 @@ const setupTip = (map, show) => {
 
 // ---- ui/hint.js
 // The note at the brackets of any card: what every part means and how hard the case is to recognise.
-// On hover, and on a tap where there is no mouse. It has a box of its own, because the card of the map has brackets too.
+// When the mouse rests there, so that it does not jump out at a mouse passing by, and on a tap. It has a box of its own, because the card of the map has brackets too.
 
+const REST = 600; // ms
 const LOOK_TEXTS = ['look1', 'look2', 'look3'];
 
-const hideHint = () => { $('hint').hidden = true; };
+let resting = 0;
+
+const hideHint = () => { clearTimeout(resting); $('hint').hidden = true; };
 // Every part of the brackets in words: [1/576|5|14|P|M]. P and M are there only when they apply.
 const showHint = label => {
+  clearTimeout(resting);
   const parts = label.textContent.slice(1, -1).split('|');
   const rows = parts.map((part, i) => [part, tr(['hchance', 'hslash', 'hmoves'][i] ?? (part === 'P' ? 'hpar' : 'hmid'))]);
   $('hint').innerHTML = `<dl>${rows.map(([part, text]) => `<dt>${part}</dt><dd>${text}</dd>`).join('')}</dl><p>${tr(LOOK_TEXTS[label.dataset.look])}</p>`;
-  placeAt($('hint'), label);
+  placeAt($('hint'), label, true);
 };
 
 const setupHint = () => {
   document.addEventListener('pointerover', e => {
     if (e.pointerType !== 'mouse') return;
     const label = e.target.closest('.lb');
-    if (label) showHint(label); else hideHint();
+    hideHint();
+    if (label) resting = setTimeout(showHint, REST, label);
   });
   document.documentElement.addEventListener('pointerleave', hideHint);
   // brackets inside a button belong to the button: a tap picks that algorithm

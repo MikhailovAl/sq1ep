@@ -7,12 +7,12 @@ let leaving = 0;
 
 export const hideTip = () => { clearTimeout(leaving); $('tip').hidden = true; };
 
-// Shows a box under the element, or above it where there is no room
-export const placeAt = (box, cell) => {
+// Shows a box under the element, or above it where there is no room. fromLeft: they start at the same line, otherwise it is centered
+export const placeAt = (box, cell, fromLeft = false) => {
   box.hidden = false;
   const at = cell.getBoundingClientRect(), { offsetWidth: w, offsetHeight: h } = box;
   const below = at.bottom + TIP_GAP, wide = document.documentElement.clientWidth;
-  box.style.left = Math.max(TIP_GAP, Math.min(at.left + at.width / 2 - w / 2, wide - w - TIP_GAP)) + 'px';
+  box.style.left = Math.max(TIP_GAP, Math.min(fromLeft ? at.left : at.left + at.width / 2 - w / 2, wide - w - TIP_GAP)) + 'px';
   box.style.top = (below + h <= innerHeight || at.top < h + TIP_GAP ? below : at.top - TIP_GAP - h) + 'px';
 };
 
