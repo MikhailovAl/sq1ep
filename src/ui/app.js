@@ -1,6 +1,6 @@
 import { CASES } from '../math/cases.js';
 import { $, onButton, press } from './dom.js';
-import { fitsParity, isKnown, setParity, setSort, setTab, state, statusOf, stepStatus } from './store.js';
+import { fitsParity, isKnown, setParity, setSetting, setSort, setTab, state, statusOf, stepStatus } from './store.js';
 import { setupLanguages, tr, translatePage } from './text.js';
 import { drawList, drawMap, filterList, paintTicks, redrawCard, sortList, tenHtml } from './list.js';
 import { paintBox } from './pictures.js';
@@ -96,6 +96,12 @@ $('main').addEventListener('change', e => {
   sendTicks();
 });
 for (const id of ['learn', 'tip', 'combo']) $(id).addEventListener('change', e => { if (e.target.dataset.c) $('k-' + e.target.dataset.c).click(); });
+$('learn').addEventListener('change', e => {
+  if (e.target.id !== 'csp') return;
+  setSetting('csp', e.target.checked);
+  showPlan();
+  $('csp').focus({ preventScroll: true });
+});
 // Another algorithm for a case. box: the tab it was picked in
 const pick = (box, { dataset }) => {
   const c = CASES.find(x => x.id === dataset.case);

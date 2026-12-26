@@ -129,9 +129,17 @@ article,.six>div{position:relative}
 .six .nm,.six .al,.six small{grid-column:1/-1}
 .six .nm{margin-top:6px}
 .six .al{margin-top:6px}
-.six small b{display:block;margin-top:6px;color:var(--ink)}
-.six .pics{align-items:center}
-.six .pics::before{content:attr(data-n);font-size:22px;font-weight:700;min-width:1.7em}
+.lessons{display:flex;flex-wrap:wrap;gap:16px;margin-top:20px}
+.lesson{border:1px solid var(--line);border-radius:8px;padding:12px 16px 4px}
+.lesson h3{display:flex;justify-content:space-between;gap:16px;margin:0;font-size:16px;font-weight:700}
+.lesson h3 b{color:var(--blue);font-weight:700}
+.lesson .six{display:flex;flex-wrap:wrap;gap:0 28px;margin:0}
+.lesson .six>div{width:236px;border:0;padding:12px 0}
+.csp{display:flex;gap:12px;width:auto;height:auto;min-height:48px;margin-top:16px}
+@media(max-width:560px){
+  .lesson,.lesson .six>div{width:100%}
+  .lesson .six>div+div{border-top:1px solid var(--line)}
+}
 a.cof{display:inline-block;background:#111;color:#fff;font-weight:500;text-decoration:none;padding:10px 14px;border-radius:6px;min-height:44px}
 footer a.cof{background:var(--y);color:#111;border:2px solid #111;padding:8px 12px}
 .stage .setup{font-size:20px;line-height:1.5;font-weight:500;margin:4px 0 18px}
@@ -198,7 +206,6 @@ h2 .ms{color:var(--ink);font-size:22px;font-weight:800;font-variant-numeric:tabu
 #tip p{margin:4px 0 0}
 #tip .six{display:block;margin:0}
 #tip .six>div{border:0;padding:0}
-#tip .pics[data-n=""]::before{content:none}
 
 /* Share dialog */
 dialog{width:min(420px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:20px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink)}

@@ -21,7 +21,7 @@ No. 6 well-chosen algorithms solve every case in at most two steps. More algorit
 
 ### Which EP algorithms should I learn first?
 
-Without parity, 5 are enough: Adj/Adj, Opp/Opp, cw U/cw U, ccw U/ccw U and W/Adj (top/bottom). They solve all 49 cases, with at most two algorithms per case.
+Four short ones are enough for all 49 cases without parity: Adj/Adj, Opp/Opp, cw U/cw U, ccw U/ccw U (top/bottom). Add one with parity, Adj/cw U, and you can solve all 99, with at most three algorithms per case.
 
 ### What is parity in EP?
 

@@ -3,7 +3,7 @@ const { bundle } = require('./bundle.js');
 const { layer, turn, run, offset } = require('./simulator.js');
 const load = (entry, names) => new Function(`${bundle(entry)};return{${names}}`)();
 const { CASES, practiceSetup } = load('math/setup.js', 'CASES,practiceSetup');
-const { CASES: PLAN_CASES, chooseAlg, solveWith, WEIGHTS, LOOKS, caseAfter, rateSet, isBetter, learningPlan, stageOf } = load('math/roadmap.js', 'CASES,chooseAlg,solveWith,WEIGHTS,LOOKS,caseAfter,rateSet,isBetter,learningPlan,stageOf');
+const { CASES: PLAN_CASES, chooseAlg, solveWith, WEIGHTS, LOOKS, caseAfter, rateSet, isBetter, learningPlan, LESSONS, effort } = load('math/roadmap.js', 'CASES,chooseAlg,solveWith,WEIGHTS,LOOKS,caseAfter,rateSet,isBetter,learningPlan,LESSONS,effort');
 const check = (ok, message) => { if (!ok) { console.error('FAILED:', message); process.exit(1); } };
 const solved = p => offset(p.top, 'U') >= 0 && offset(p.bottom, 'D') >= 0;
 
@@ -43,23 +43,26 @@ const recount = (set, weights) => {
   weights.forEach((w, i) => { if (w && times[i] === Infinity) { s.lost++; s.lostWeight += w; } else if (w) s.time += w * times[i]; });
   return s;
 };
-for (const [name, known] of [['none known', []], ['10 known', [0, 2, 3, 4, 9, 10, 20, 29, 39, 49]]]) {
-  const picks = [...learningPlan(known)], set = [...known], cases = picks.map(x => PLAN_CASES[x.alg]);
-  check(new Set([...known, ...picks.map(x => x.alg)]).size === 99 && picks.length === 99 - known.length, name + ': every case once');
-  // base, no parity, parity; short ones first in each
-  cases.forEach((c, n) => {
-    const next = cases[n + 1];
-    check(!next || (stageOf(c) - stageOf(next) || c.moves - next.moves) <= 0, `${name}: wrong order at ${n}`);
+// the programme: every case has a place, the rest of it runs from easy to hard
+const listed = LESSONS.flat(2);
+check(new Set(listed).size === 99 && listed.length === 100, 'the lessons do not have every case once and Adj/cw U twice');
+check(LESSONS.flat().every(x => x.length >= 1 && x.length <= 4), 'a lesson is too long');
+for (const level of LESSONS.slice(4)) check(level.every((x, n) => !n || effort(level[n - 1][0]) <= effort(x[0])), 'lessons are not sorted by effort');
+check(LESSONS.every((level, n) => level.flat().every(c => c.parity === [1, 3, 5, 7].includes(n))), 'parity is in a wrong level');
+check(LESSONS.slice(0, 6).flat(2).every(c => c.row !== 9 && c.col !== 9), 'W comes too early');
+
+for (const [name, known, csp] of [['none known', []], ['10 known', [0, 2, 3, 4, 9, 10, 20, 29, 39, 49]], ['no parity', [3, 4, 10], true]]) {
+  const lessons = [...learningPlan(known, csp)], set = [...known], knowsParity = known.some(x => PLAN_CASES[x].parity);
+  const all = [...new Set([...known, ...lessons.flatMap(x => x.algs)])];
+  check(all.length === known.length + lessons.flatMap(x => x.algs).length, name + ': a case comes twice');
+  check(csp ? lessons.every(x => x.algs.every(i => !PLAN_CASES[i].parity)) && PLAN_CASES.every(c => c.parity || all.includes(c.index)) : all.length === 99, name + ': wrong cases');
+  check(lessons.some(x => x.level === 1) === !(csp || knowsParity), name + ': the first parity algorithm');
+  lessons.forEach(({ level, algs, rating }, n) => {
+    set.push(...algs);
+    const full = recount(set, csp || level === 0 && !knowsParity ? noParity : WEIGHTS);
+    for (const k of ['lost', 'lostWeight', 'time']) check(full[k] === rating[k], `${name}: ${k} at lesson ${n + 1}`);
   });
-  picks.forEach(({ alg, stage, rating }, n) => {
-    const weights = stage === 2 ? WEIGHTS : noParity;
-    if (n % 5 === 0) for (const c of cases.slice(n + 1)) if (stageOf(c) === stage && c.moves === cases[n].moves)
-      check(!isBetter(rateSet([...set, c.index], weights), rating), `${name}: pick ${n} is not the best of its length`);
-    set.push(alg);
-    const full = recount(set, weights);
-    for (const k of ['lost', 'lostWeight', 'time']) check(full[k] === rating[k], `${name}: ${k} at pick ${n}`);
-  });
-  console.log('plan checked:', name, picks.length, 'picks');
+  console.log('plan checked:', name, lessons.length, 'lessons');
 }
 const known17 = '0-1 0-3 0-4 0-5 0-6 1-0 1-1 2-2 2-7 2-8 3-0 4-0 5-0 6-0 7-0 7-2 8-2'.split(' ').map(x => CASES.findIndex(c => c.id === 'c' + x));
 
@@ -81,11 +84,13 @@ for (const c of CASES) {
 }
 console.log('algorithms checked:', variants);
 
-// the answer about what to learn first: five cases solve all 49 without parity, two algorithms at most
-const five = [...learningPlan([])].slice(0, 5).map(x => x.alg);
-const byFive = solveWith(five);
-check(noParity.every((weight, i) => !weight || byFive[i]?.algs <= 2), 'five algorithms are not enough for the 49 cases');
-check(five.map(i => PLAN_CASES[i].id).sort().join() === 'c1-1,c1-9,c2-2,c3-3,c4-4', 'the five of the answer');
+// the answer about what to learn first: four cases solve all 49 without parity, with a fifth all 99, three algorithms at most
+const firstFive = LESSONS.slice(0, 2).flat(2).map(c => c.index), byFour = solveWith(firstFive.slice(0, 4)), byFive = solveWith(firstFive);
+check(firstFive.map(i => PLAN_CASES[i].id).join() === 'c1-1,c2-2,c3-3,c4-4,c3-1', 'the five of the answer');
+check(noParity.every((weight, i) => !weight || byFour[i]?.algs <= 3), 'four algorithms are not enough for the 49 cases');
+check(PLAN_CASES.every((_, i) => byFive[i]?.algs <= 3), 'five algorithms are not enough for the 99 cases');
+// whoever has a parity algorithm does not need another one
+check(PLAN_CASES.every(c => !c.parity || Object.keys(solveWith([firstFive[0], c.index])).length === 99), 'Adj/Adj and a parity algorithm do not solve everything');
 console.log('first five checked');
 
 // picking other algorithms changes the lengths, never what can be reached
@@ -137,7 +142,7 @@ codes.forEach((code, i) => {
   const ids = [...body.matchAll(/ id="([^"]+)"/g)].map(m => m[1]);
   check(new Set(ids).size === ids.length, code + ': an id is used twice');
   JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
-  for (const [key, numbers] of [['a2', [99, 49, 50]], ['a3', [6]], ['a4', [49]], ['a5', [5, 49]]])
+  for (const [key, numbers] of [['a2', [99, 49, 50]], ['a3', [6]], ['a4', [49]], ['a5', [4, 49, 99]]])
     for (const n of numbers) check(texts.text[key][i].includes(n), `${code}: ${key} does not say ${n}`);
 });
 console.log('pages checked:', codes.length);

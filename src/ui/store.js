@@ -18,6 +18,7 @@ export const state = {
   sort: load('ep-order', 'std'), // std, long, short
   parity: load('ep-parity', ''), // '', odd, even
   practiceSet: load('ep-set', 'known'), // left, doing, known
+  csp: load('ep-csp', false), // parity is fixed before EP, Optimal learning leaves it out
   // settings
   colors: load('ep-colors', 'wy'), // top and bottom layer: wy, yw, wk, kw (k = black)
   notation: load('ep-notation', 'std'), // std: (3,0), short: U

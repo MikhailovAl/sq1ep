@@ -55,31 +55,62 @@ export const rateSet = (set, weights = WEIGHTS) => {
   return rate(set.reduce((times, x, n) => withAlg(times, set.slice(0, n), x), Array(COUNT).fill(Infinity)), weights);
 };
 
-// The order: short algorithms first, parity last. Five short ones come before all: they solve every case without parity,
-// two algorithms at most, and no smaller set does. The filters of the page do not change it.
-const BASE = ['c1-1', 'c2-2', 'c3-3', 'c4-4', 'c1-9']; // Adj/Adj, Opp/Opp, cw U/cw U, ccw U/ccw U, W/Adj
-export const STAGES = ['base', 'even', 'parity'];
-export const stageOf = c => BASE.includes(c.id) ? 0 : c.parity ? 2 : 1;
+// The programme: levels of lessons, a lesson is a family of one to four cases learned together.
+// The first four levels are set by hand. Four short algorithms solve every case without parity, one with parity opens
+// all the others, then come the easy ones. The family of Adj/U goes before the rest of parity: nothing else saves as much.
+const FIRST = [
+  ['1-1', '2-2', '3-3 4-4'],
+  ['3-1'], // Adj/cw U
+  ['6-6', '1-2 2-1', '5-5', '2-7 2-8 7-2 8-2', '0-5 5-0', '0-6 6-0'],
+  ['3-1 1-3 4-1 1-4'],
+].map(level => level.map(lesson => lesson.split(' ').map(id => CASES.find(c => c.id === 'c' + id))));
+export const LEVELS = ['base', 'onepar', 'easy', 'four', 'plain', 'plainpar', 'withw', 'restpar'];
+
+// Slashes count twice: they are moves as well, and every slash is one more thing to remember. Of equals, fewer slashes.
+// Measured on the shortest algorithm, so that picking another one does not change the order.
+export const effort = ({ algs: [{ moves, slashes }] }) => 100 * (moves + slashes) + slashes;
+
+// Rows and columns of the map: 3 cw U, 4 ccw U, 7 cw O, 8 ccw O, 9 W
+const MIRROR = [0, 1, 2, 4, 3, 5, 6, 8, 7, 9];
+// The same for a case, its mirror image, and both with the layers swapped
+const familyOf = ({ row, col }) => {
+  const pairs = [[row, col], [col, row], [MIRROR[row], MIRROR[col]], [MIRROR[col], MIRROR[row]]];
+  return pairs.map(x => x.join()).sort()[0];
+};
+// W and pairs of O are told only by exclusion, so they wait
+const isHard = ({ row, col, parity }) => {
+  const count = test => [row, col].filter(test).length, o = count(x => x === 7 || x === 8);
+  return count(x => x === 9) > 0 || o > (parity ? 0 : 1);
+};
+const restOf = level => {
+  const families = {}, first = FIRST.flat(2);
+  for (const c of CASES.filter(x => !first.includes(x) && 4 + 2 * isHard(x) + x.parity === level).sort((a, b) => effort(a) - effort(b)))
+    (families[familyOf(c)] ??= []).push(c);
+  return Object.values(families);
+};
+export const LESSONS = LEVELS.map((_, level) => FIRST[level] ?? restOf(level));
 const NO_PARITY = CASES.map(c => c.parity ? 0 : c.weight);
 
-// What to learn next: { alg, stage, before, rating } for every unknown case. Of equally long algorithms the one that
-// saves the most goes first. The ratings before and after leave parity out until its stage.
-export const learningPlan = function* (known) {
+// The lessons left for someone who knows these cases: { level, algs, before, rating }. Known cases are skipped, and so is
+// the single parity algorithm for those who have another one: with Adj/Adj any of them solves every case.
+// csp: parity is fixed before EP, so it is left out. The ratings leave parity out as well until the second level.
+export const learningPlan = function* (known, csp = false) {
   before ??= buildBefore();
-  const set = [], open = new Set(CASES.map(c => c.index));
+  const set = [];
   let times = Array(COUNT).fill(Infinity);
-  const learn = (x, result) => { times = result; set.push(x); open.delete(x); };
-  for (const x of known) learn(x, withAlg(times, set, x));
+  const learn = x => { times = withAlg(times, set, x); set.push(x); };
+  known.forEach(learn);
+  const knowsParity = known.some(x => CASES[x].parity);
 
-  while (open.size) {
-    const cases = [...open].map(x => CASES[x]), stage = Math.min(...cases.map(stageOf)), staged = cases.filter(c => stageOf(c) === stage);
-    const moves = Math.min(...staged.map(c => c.moves)), weights = stage === 2 ? WEIGHTS : NO_PARITY, old = rate(times, weights);
-    let best = null;
-    for (const { index } of staged.filter(c => c.moves === moves)) {
-      const result = withAlg(times, set, index), rating = rate(result, weights);
-      if (isBetter(rating, best?.rating)) best = { alg: index, rating, result };
+  for (const [level, lessons] of LESSONS.entries()) {
+    if (level === 1 && knowsParity) continue;
+    const weights = csp || level === 0 && !knowsParity ? NO_PARITY : WEIGHTS;
+    for (const lesson of lessons) {
+      const algs = lesson.filter(c => !set.includes(c.index) && !(csp && c.parity)).map(c => c.index);
+      if (!algs.length) continue;
+      const old = rate(times, weights);
+      algs.forEach(learn);
+      yield { level, algs, before: old, rating: rate(times, weights) };
     }
-    learn(best.alg, best.result);
-    yield { alg: best.alg, stage, before: old, rating: best.rating };
   }
 };
