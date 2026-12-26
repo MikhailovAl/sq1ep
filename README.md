@@ -135,6 +135,8 @@ No algorithm here was generated: all of them come from published lists.
 - [CubeZone](https://www.cubezone.be/square1step5.html) by Lars Vandenbergh
 - [Andrew Nelson's tutorial](http://andrewknelson.com/square-1-tutorial/more-edge-permutation/)
 
+The [Square-1 EP Optimizer](https://mzrg.com/rubik/ep_optimizer.html) on mzrg.com came earlier: you enter the algorithms you know, and it finds the most common cases you cannot solve yet. No algorithms were taken from it.
+
 The build runs every algorithm on a simulated Square-1, assigns it to the case it solves and leaves out those that solve none. The algorithm with the fewest moves is shown first; the others are folded under it, and picking one makes it the case's algorithm everywhere on the page.
 
 The look is inspired by CubeZone.

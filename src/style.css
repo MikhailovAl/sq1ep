@@ -242,6 +242,7 @@ footer details[open]{padding-bottom:20px}
 @keyframes here{50%{outline:4px solid var(--blue);outline-offset:3px}}
 @media(prefers-reduced-motion:reduce){#coffee:target .cof{animation:none;outline:3px solid var(--blue);outline-offset:3px}}
 .credits{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;border-top:1px solid var(--line);padding-top:24px}
+.thanks ul+p{margin-top:16px}
 .thanks ul{display:flex;flex-wrap:wrap;gap:0 28px;margin:0;padding:0;list-style:none}
 .thanks a{display:inline-flex;align-items:center;min-height:44px}
 footer a{color:var(--blue)}
