@@ -142,3 +142,7 @@ The look is inspired by CubeZone.
 Translations other than English could use a check by native speakers. Corrections to `src/data/texts.js` are welcome.
 
 If the site helps you, you can [buy me a coffee on Ko-fi](https://ko-fi.com/mikhailov_al).
+
+## License
+
+The code is under the [MIT License](LICENSE). It does not cover the algorithm lists, which belong to the authors named in the credits, or the font in `docs/fonts/`, which has its own license, SIL OFL.
