@@ -17,7 +17,7 @@ The last step of the solve: edge permutation. The corners are already in place, 
 
 ### Do I need all 99?
 
-No. 6 well-chosen algorithms solve every case in at most two steps. More algorithms make the solve shorter.
+No. The 6 algorithms from the next answer solve every case, with at most three per case. More algorithms make the solve shorter.
 
 ### Which EP algorithms should I learn first?
 

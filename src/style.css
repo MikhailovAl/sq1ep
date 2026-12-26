@@ -91,6 +91,9 @@ nav b{font-weight:400;font-size:14px;opacity:.75;margin-left:4px}
   .opts button{font-size:15px;padding:0 9px;min-height:42px}
 }
 
+/* no keyboard to talk about on a touch screen */
+@media(hover:none){.kb{display:none}}
+
 /* Case list */
 #content:focus{outline:none}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}

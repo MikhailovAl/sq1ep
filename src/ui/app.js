@@ -52,6 +52,13 @@ const showTab = () => {
   paintCurrentTab();
 };
 
+const openView = (tab, parity) => {
+  setTab(tab);
+  setParity(parity);
+  paint();
+  showTab();
+};
+
 const scrollToList = () => {
   const top = $('main').offsetTop - nav.offsetHeight;
   if (scrollY > top) scrollTo(0, top);
@@ -136,10 +143,24 @@ for (const id of ['map', 'combo']) $(id).addEventListener('click', e => {
   const link = e.target.closest('a');
   if (link) hideTip();
   if (!link || !$(link.hash.slice(1)).hidden) return;
-  setTab('all');
-  setParity('');
-  paint();
-  showTab();
+  if (!(e.metaKey || e.ctrlKey || e.shiftKey)) {
+    history.replaceState({ tab: state.tab, parity: state.parity, y: scrollY }, '');
+    history.pushState(null, '', link.hash); // a step of its own even when the address already ends with this card
+  }
+  openView('all', '');
+});
+// Back returns to the tab and the place the card was opened from, Forward to the card
+addEventListener('popstate', ({ state: from }) => {
+  const card = location.hash && $(location.hash.slice(1));
+  if (from?.tab) {
+    openView(from.tab, from.parity);
+    const toPlace = () => scrollTo(0, from.y);
+    toPlace();
+    requestAnimationFrame(toPlace); // some browsers restore their own place after this event
+  } else if (card?.matches('article') && card.hidden) {
+    openView('all', '');
+    card.scrollIntoView();
+  }
 });
 // the link in the header opens the folded explanation
 for (const link of document.querySelectorAll('a[href="#math"]')) link.addEventListener('click', () => { $('math').open = true; });

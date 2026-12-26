@@ -82,7 +82,7 @@ export const showPractice = () => {
   if (!running() && !pool().includes(round?.c)) round = nextRound();
   $('train').innerHTML = `<p>${tr('trintro')}</p>${setsHtml()}` + (!round ? `<p>${tr('trnone')}</p>${timesHtml()}`
     : `<div class="stage"${running() ? ` style="min-height:${stageHeight}px"` : ''}>${running() ? '<div id="clock" role="timer"></div>' : `<h2>${tr('setup')}</h2><p class="setup">${movesHtml(round.setup)}</p>`}</div>`
-    + `<button id="hit">${tr(running() ? 'stop' : 'go')}</button><small>${tr(running() ? 'anykey' : 'keys')}</small>`
+    + `<button id="hit">${tr(running() ? 'stop' : 'go')}</button><small class="kb">${tr(running() ? 'anykey' : 'keys')}</small>`
     + (running() ? '' : lastHtml() + timesHtml()));
   holdHeight();
   tick();
